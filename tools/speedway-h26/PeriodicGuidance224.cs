@@ -7,6 +7,8 @@ internal static partial class Study191
 {
     private readonly record struct LinePoint44(double Offset, double Curvature, double ToEntry, double FromExit);
     private readonly record struct Choice44(Command215? Command, StateDecision44 Note);
+    private readonly record struct ReferenceContext44(double Station, RiderView Body, State215 State,
+        double FrontLoad, double Slip, double Aperture, double RollRate, double Floor, int Rescue);
 
     private static BendVisit Bend44(Lab38 lab, double distance, double lead)
     {
@@ -57,7 +59,8 @@ internal static partial class Study191
 
     private static Choice44 Choose44(Lab38 lab, Geometry215 g, UnifiedModel215 model, SpatialBike36 shape,
         Checkpoint38 at, Forces215? last, Activation215[] tape, Route44 p, Plan45? plan = null,
-        Action<PaceAudit45>? audit = null)
+        Action<PaceAudit45>? audit = null, Func<double, double>? customLine = null,
+        Func<ReferenceContext44, RollReference36, RollReference36>? customReference = null, bool trimRecoveryDrive = true)
     {
         var s = at.State;
         var mark = lab.Course.Mark(s, g);
@@ -71,8 +74,8 @@ internal static partial class Study191
         double slip = ContactSlip39(g, s);
         double heading = Difference38(Heading38(s), Math.Atan2(mark.Road.Tangent.Y, mark.Road.Tangent.X));
         var force = last is null ? null : ProjectForce42(g, s, last);
-        Func<double, double>? offsetAt = plan is { Line: not Line45.A }
-            ? station => Lerp44(Lane44(lab, plan.InheritedLine ?? p, station), Lane45(lab, plan, station), plan.Blend) : null;
+        Func<double, double>? offsetAt = customLine ?? (plan is { Line: not Line45.A }
+            ? station => Lerp44(Lane44(lab, plan.InheritedLine ?? p, station), Lane45(lab, plan, station), plan.Blend) : null);
         double floor = ClearanceRoll37(g, s, -Geometry215.MaxRoll, ground < .028 ? .012 : .009);
         double outwardAuthority = force is null ? 6 : Math.Clamp(force.RollMaximum / Geometry215.RollInertia, 3, 13);
         double oscillation = Math.Max(0, -rollRate);
@@ -216,8 +219,11 @@ internal static partial class Study191
             if (plan?.Ablation != Limit45.Slip)
                 free *= Math.Clamp(1 - 1.4 * Math.Max(0, slip - .23), .24, 1);
             double afterSlip = free;
-            if (rescue > 0) free = Math.Min(free, rescue == 1 ? .28 : rescue == 2 ? .14 : 0);
-            if (aperture < -.05 && rollRate < -.50) free = Math.Min(free, .15);
+            if (trimRecoveryDrive)
+            {
+                if (rescue > 0) free = Math.Min(free, rescue == 1 ? .28 : rescue == 2 ? .14 : 0);
+                if (aperture < -.05 && rollRate < -.50) free = Math.Min(free, .15);
+            }
             double phase = Math.Sin(Math.PI * Math.Clamp(local / bend.Length, 0, 1));
             double prepare = Smooth37((p.LeadMeters - distanceToTurn) / Math.Max(1, p.LeadMeters)) *
                 (1 - Smooth37(Math.Max(0, local) / 19));
@@ -240,7 +246,10 @@ internal static partial class Study191
                     rollRate, curve, ref free, ref lean, ref posture);
             audit?.Invoke(new(station - lab.Bend.Entry, available, deceleration, envelopeSpeed * 3.6,
                 targetSpeed * 3.6, afterPace, afterFloor, afterSlip, free, rawLean, lean, slip, rescue));
-            return new(curve, lean, preview, 3.6 * targetSpeed, (float)Math.Clamp(free, 0, 1), posture, .35 * phase * phase);
+            var original = new RollReference36(curve, lean, preview, 3.6 * targetSpeed,
+                (float)Math.Clamp(free, 0, 1), posture, .35 * phase * phase);
+            return customReference?.Invoke(new(station - lab.Bend.Entry, body, s, frontLoad,
+                slip, aperture, rollRate, floor, rescue), original) ?? original;
         }
     }
 }
