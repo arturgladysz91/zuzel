@@ -53,6 +53,9 @@ def validate(root):
     exits = load(root / "confirmed-exit-potential.json")["Cases"]
     assert [r["Requested"] for r in exits] == [75, 80, 85, 90]
     assert all((r["Source"] is None and r["Diagnostic"] is None) or r["SameReachedState"] for r in exits)
+    for name in ("apex-onset-40", "exit-90-straight-diagnostic"):
+        independent = load(root / f"{name}-independent-process.json")
+        assert independent["Equal"] and independent["Expected"] == independent["Result"]
     autonomous = load(root / "autonomy.json")
     assert autonomous["NativeWorlds"] == 0 and autonomous["Cases"]
     assert all(x["ArchivedCommands"] == 0 and x["Exact"] for x in autonomous["Cases"])

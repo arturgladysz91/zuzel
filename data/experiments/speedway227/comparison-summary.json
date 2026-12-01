@@ -1,0 +1,1176 @@
+{
+  "Stages": {
+    "screen": {
+      "Count": 66,
+      "Complete": 4,
+      "BestElapsed": {
+        "Proposal": {
+          "Id": "E-13",
+          "Line": {
+            "Family": "E",
+            "First": {
+              "Entry": 8.822265625,
+              "Apex": 7.072222222222222,
+              "Exit": 7.892,
+              "ApexAt": 66.64330783166176,
+              "ExitSlope": 0.09870262390670553,
+              "SettleAt": 24.011834319526628,
+              "TurnIn": 22.235294117647058
+            },
+            "Second": {
+              "Entry": 9.1767578125,
+              "Apex": 6.498148148148148,
+              "Exit": 7.5168,
+              "ApexAt": 55.354628064129066,
+              "ExitSlope": 0.059985422740524784,
+              "SettleAt": 19.65680473372781,
+              "TurnIn": 28.470588235294116
+            }
+          },
+          "Drive": null,
+          "Preview": 0.6153388822829964,
+          "Damping": -0.18522372528616038,
+          "Ablation": 0
+        },
+        "Stop": "completed requested horizon",
+        "Start": 370.5779428023352,
+        "End": 597.6038738520236,
+        "ApexSeconds": 8.618984490802006,
+        "CompleteSeconds": 12.493164991348493,
+        "ExitKph": 78.26148827954519,
+        "PeakKph": 92.41052496405777,
+        "NextEntryKph": 86.85254761968426,
+        "NextExitKph": 76.44510519720573,
+        "SpeedMarks": [
+          78.26148827954519,
+          86.90058287447695,
+          91.23741714997784,
+          92.2795599759824,
+          92.12339638701583,
+          89.9838258691179,
+          86.85254761968426
+        ],
+        "FirstAcceleration": 408.2713379494773,
+        "FullDriveAt": 409.17618067666393,
+        "Boundary": 0.7659240541855438,
+        "Ground": 0.00582278327660516,
+        "Steps": 7354,
+        "Attempts": 209,
+        "ControllerCpu": 7.609375,
+        "IntegrationCpu": 57.953125,
+        "Complete": true,
+        "PreparationAt": 451.93245238376574,
+        "ReduceAt": 451.93245238376574
+      },
+      "HighestPeak": {
+        "Proposal": {
+          "Id": "A-drive-2",
+          "Line": null,
+          "Drive": {
+            "Onset": 20,
+            "PeakKph": 108,
+            "NextEntryKph": 83,
+            "Preparation": 8,
+            "Coast": 5.357142857142858,
+            "Build": 5,
+            "Posture": 0.019615384615384618,
+            "Bank": 0.022941176470588236,
+            "Diagnostic": false
+          },
+          "Preview": 0,
+          "Damping": 0,
+          "Ablation": 0
+        },
+        "Stop": "adaptive candidate exhaustion: roll forecast: chassis-ground envelope",
+        "Start": 370.5779428023352,
+        "End": 491.71350949869304,
+        "ApexSeconds": null,
+        "CompleteSeconds": null,
+        "ExitKph": 86.7731106054841,
+        "PeakKph": 105.35284154192026,
+        "NextEntryKph": 95.89150421349477,
+        "NextExitKph": null,
+        "SpeedMarks": [
+          86.7731106054841,
+          94.5261900270718,
+          101.90977300557289,
+          105.09087647768244,
+          102.10598048916727,
+          99.2022320933585,
+          95.89150421349477
+        ],
+        "FirstAcceleration": 398.9314337508066,
+        "FullDriveAt": 401.64438213493463,
+        "Boundary": 1.3326675014385736,
+        "Ground": 0.004661429807296805,
+        "Steps": 3214,
+        "Attempts": 98,
+        "ControllerCpu": 3.703125,
+        "IntegrationCpu": 19.21875,
+        "Complete": false,
+        "PreparationAt": 437.4758132727237,
+        "ReduceAt": 416.92598665071444
+      },
+      "HighestCompletePeak": {
+        "Proposal": {
+          "Id": "D-10",
+          "Line": {
+            "Family": "D",
+            "First": {
+              "Entry": 8.78359375,
+              "Apex": 7.294444444444444,
+              "Exit": 8.228,
+              "ApexAt": 65.13819930937665,
+              "ExitSlope": 0.05951895043731778,
+              "SettleAt": 10.378698224852071,
+              "TurnIn": 15.176470588235293
+            },
+            "Second": {
+              "Entry": 8.78359375,
+              "Apex": 7.294444444444444,
+              "Exit": 8.228,
+              "ApexAt": 65.13819930937665,
+              "ExitSlope": 0.05951895043731778,
+              "SettleAt": 10.378698224852071,
+              "TurnIn": 15.176470588235293
+            }
+          },
+          "Drive": null,
+          "Preview": 1.4714625445897744,
+          "Damping": 0.7138397502601457,
+          "Ablation": 0
+        },
+        "Stop": "completed requested horizon",
+        "Start": 370.5779428023352,
+        "End": 597.5891319544406,
+        "ApexSeconds": 8.657391859971874,
+        "CompleteSeconds": 12.60000104949846,
+        "ExitKph": 77.10954914414691,
+        "PeakKph": 92.47283855304728,
+        "NextEntryKph": 86.89662567758953,
+        "NextExitKph": 76.88943685066548,
+        "SpeedMarks": [
+          77.10954914414691,
+          86.1632778318053,
+          90.78408609987594,
+          92.11776943104775,
+          92.18079300586994,
+          90.02602464043758,
+          86.89662567758953
+        ],
+        "FirstAcceleration": 408.34974971788813,
+        "FullDriveAt": 410.11249986303693,
+        "Boundary": 1.0500148416881885,
+        "Ground": 0.01006431541724748,
+        "Steps": 7147,
+        "Attempts": 211,
+        "ControllerCpu": 7.96875,
+        "IntegrationCpu": 56.71875,
+        "Complete": true,
+        "PreparationAt": 451.582627180347,
+        "ReduceAt": 451.582627180347
+      },
+      "Thresholds": [
+        {
+          "Kph": 100,
+          "Reached": 7,
+          "Complete": 0
+        },
+        {
+          "Kph": 105,
+          "Reached": 1,
+          "Complete": 0
+        },
+        {
+          "Kph": 110,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 115,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 120,
+          "Reached": 0,
+          "Complete": 0
+        }
+      ]
+    },
+    "refine": {
+      "Count": 55,
+      "Complete": 4,
+      "BestElapsed": {
+        "Proposal": {
+          "Id": "refine-baseline",
+          "Line": null,
+          "Drive": null,
+          "Preview": 0,
+          "Damping": 0,
+          "Ablation": 0,
+          "Adoption": 1,
+          "Lead": 0,
+          "ReleaseRecoveryDrive": false
+        },
+        "Stop": "completed requested horizon",
+        "Start": 299.9786931307407,
+        "End": 597.5713840754123,
+        "ApexSeconds": 8.860839976394217,
+        "CompleteSeconds": 12.78870333529568,
+        "ExitKph": 75.0153402754753,
+        "PeakKph": 90.62642343926754,
+        "NextEntryKph": 83.94789066633224,
+        "NextExitKph": 75.0350396722938,
+        "SpeedMarks": [
+          75.0153402754753,
+          84.79862587246923,
+          89.05762923354555,
+          90.41477988305634,
+          89.24517929118069,
+          87.01493069027697,
+          83.94789066633224
+        ],
+        "FirstAcceleration": 408.72690347257105,
+        "FullDriveAt": 410.52146868872194,
+        "Boundary": 1.9165807229787597,
+        "Ground": 0.008500791227021643,
+        "Steps": 10858,
+        "Attempts": 280,
+        "ControllerCpu": 12.328125,
+        "IntegrationCpu": 84.296875,
+        "Complete": true,
+        "PreparationAt": 430.7582773001285,
+        "ReduceAt": 430.7582773001285
+      },
+      "HighestPeak": {
+        "Proposal": {
+          "Id": "refine-24",
+          "Line": {
+            "Family": "D",
+            "First": {
+              "Entry": 8.107667824074074,
+              "Apex": 6.997644444444444,
+              "Exit": 7.84534693877551,
+              "ApexAt": 57.92832276616677,
+              "ExitSlope": 0.03724622316459051,
+              "SettleAt": 13.751479289940828,
+              "TurnIn": 14.265359477124182
+            },
+            "Second": {
+              "Entry": 8.107667824074074,
+              "Apex": 6.997644444444444,
+              "Exit": 7.84534693877551,
+              "ApexAt": 57.92832276616677,
+              "ExitSlope": 0.03724622316459051,
+              "SettleAt": 13.751479289940828,
+              "TurnIn": 14.265359477124182
+            }
+          },
+          "Drive": {
+            "Onset": 20,
+            "PeakKph": 107.6786703601108,
+            "NextEntryKph": 84.43396226415095,
+            "Preparation": 13.368000000000002,
+            "Coast": 5.202127659574468,
+            "Build": 3.1487603305785123,
+            "Posture": 0.046775147928994086,
+            "Bank": 0.12280276816608998,
+            "Diagnostic": false
+          },
+          "Preview": 3.3633544364816665,
+          "Damping": 2.0748153600162436,
+          "Ablation": 0,
+          "Adoption": 0.6106976744186046,
+          "Lead": 1.7627118644067803,
+          "ReleaseRecoveryDrive": false
+        },
+        "Stop": "adaptive candidate exhaustion: roll forecast: chassis-ground envelope",
+        "Start": 299.9786931307407,
+        "End": 494.12141658537575,
+        "ApexSeconds": null,
+        "CompleteSeconds": null,
+        "ExitKph": 88.31536788059297,
+        "PeakKph": 104.61686277605442,
+        "NextEntryKph": 94.57028906030457,
+        "NextExitKph": null,
+        "SpeedMarks": [
+          88.31536788059297,
+          96.23594677592973,
+          103.36033568680192,
+          103.46603825548382,
+          100.63466651741734,
+          97.8955746421866,
+          94.57028906030457
+        ],
+        "FirstAcceleration": 398.30131471155687,
+        "FullDriveAt": 399.15503770763985,
+        "Boundary": 1.9796421180686186,
+        "Ground": 0.0016074205521877188,
+        "Steps": 6903,
+        "Attempts": 167,
+        "ControllerCpu": 10.21875,
+        "IntegrationCpu": 57.953125,
+        "Complete": false,
+        "PreparationAt": 434.6579412252994,
+        "ReduceAt": 420.1218427450748
+      },
+      "HighestCompletePeak": {
+        "Proposal": {
+          "Id": "refine-baseline",
+          "Line": null,
+          "Drive": null,
+          "Preview": 0,
+          "Damping": 0,
+          "Ablation": 0,
+          "Adoption": 1,
+          "Lead": 0,
+          "ReleaseRecoveryDrive": false
+        },
+        "Stop": "completed requested horizon",
+        "Start": 299.9786931307407,
+        "End": 597.5713840754123,
+        "ApexSeconds": 8.860839976394217,
+        "CompleteSeconds": 12.78870333529568,
+        "ExitKph": 75.0153402754753,
+        "PeakKph": 90.62642343926754,
+        "NextEntryKph": 83.94789066633224,
+        "NextExitKph": 75.0350396722938,
+        "SpeedMarks": [
+          75.0153402754753,
+          84.79862587246923,
+          89.05762923354555,
+          90.41477988305634,
+          89.24517929118069,
+          87.01493069027697,
+          83.94789066633224
+        ],
+        "FirstAcceleration": 408.72690347257105,
+        "FullDriveAt": 410.52146868872194,
+        "Boundary": 1.9165807229787597,
+        "Ground": 0.008500791227021643,
+        "Steps": 10858,
+        "Attempts": 280,
+        "ControllerCpu": 12.328125,
+        "IntegrationCpu": 84.296875,
+        "Complete": true,
+        "PreparationAt": 430.7582773001285,
+        "ReduceAt": 430.7582773001285
+      },
+      "Thresholds": [
+        {
+          "Kph": 100,
+          "Reached": 3,
+          "Complete": 0
+        },
+        {
+          "Kph": 105,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 110,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 115,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 120,
+          "Reached": 0,
+          "Complete": 0
+        }
+      ]
+    },
+    "pace": {
+      "Count": 50,
+      "Complete": 0,
+      "BestElapsed": null,
+      "HighestPeak": {
+        "Proposal": {
+          "Id": "pace-115-08",
+          "Line": null,
+          "Drive": {
+            "Onset": 20,
+            "PeakKph": 115,
+            "NextEntryKph": 80,
+            "Preparation": 16,
+            "Coast": 7.050000000000001,
+            "Build": 4.0954169797145,
+            "Posture": 0.04375739644970415,
+            "Bank": 0.033737024221453284,
+            "Diagnostic": false
+          },
+          "Preview": 1.246165084002922,
+          "Damping": 0.48506841165972625,
+          "Ablation": 0,
+          "Adoption": 1,
+          "Lead": -5.825912094225798,
+          "ReleaseRecoveryDrive": false
+        },
+        "Stop": "adaptive candidate exhaustion: roll forecast: chassis-ground envelope",
+        "Start": 299.9786931307407,
+        "End": 491.51342036534743,
+        "ApexSeconds": null,
+        "CompleteSeconds": null,
+        "ExitKph": 86.63284877371183,
+        "PeakKph": 104.06476232688463,
+        "NextEntryKph": 93.9214894258743,
+        "NextExitKph": null,
+        "SpeedMarks": [
+          86.63284877371183,
+          94.63204648806149,
+          101.89309957663201,
+          103.18352179194136,
+          100.13767309508647,
+          97.23975052743276,
+          93.9214894258743
+        ],
+        "FirstAcceleration": 398.54614347703796,
+        "FullDriveAt": 400.2898405519235,
+        "Boundary": 1.5429858346745855,
+        "Ground": 0.00360512454195571,
+        "Steps": 6866,
+        "Attempts": 166,
+        "ControllerCpu": 9.90625,
+        "IntegrationCpu": 56.703125,
+        "Complete": false,
+        "PreparationAt": 426.8339856894107,
+        "ReduceAt": 417.704688432941
+      },
+      "HighestCompletePeak": null,
+      "Thresholds": [
+        {
+          "Kph": 100,
+          "Reached": 7,
+          "Complete": 0
+        },
+        {
+          "Kph": 105,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 110,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 115,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 120,
+          "Reached": 0,
+          "Complete": 0
+        }
+      ]
+    },
+    "reserve": {
+      "Count": 50,
+      "Complete": 21,
+      "BestElapsed": {
+        "Proposal": {
+          "Id": "reserve-115-07",
+          "Line": {
+            "Family": "C",
+            "First": {
+              "Entry": 8.8609375,
+              "Apex": 6.627777777777777,
+              "Exit": 8.564,
+              "ApexAt": 38.40038908995872,
+              "ExitSlope": 0.03153061224489796,
+              "SettleAt": 6.491124260355029,
+              "TurnIn": 25.058823529411768
+            },
+            "Second": {
+              "Entry": 8.8609375,
+              "Apex": 6.627777777777777,
+              "Exit": 8.564,
+              "ApexAt": 38.40038908995872,
+              "ExitSlope": 0.03153061224489796,
+              "SettleAt": 6.491124260355029,
+              "TurnIn": 25.058823529411768
+            }
+          },
+          "Drive": {
+            "Onset": -12,
+            "PeakKph": 115,
+            "NextEntryKph": 77.8,
+            "Preparation": 3,
+            "Coast": 3.52,
+            "Build": 6,
+            "Posture": 0.060000000000000005,
+            "Bank": 0.06,
+            "Diagnostic": false,
+            "UseMeasuredReserve": true
+          },
+          "Preview": 2.3275862068965516,
+          "Damping": 1.6129032258064515,
+          "Ablation": 0,
+          "Adoption": 1,
+          "Lead": 0,
+          "ReleaseRecoveryDrive": false,
+          "Opening": null
+        },
+        "Stop": "completed requested horizon",
+        "Start": 370.5779428023352,
+        "End": 597.5735150606723,
+        "ApexSeconds": 8.606268725091375,
+        "CompleteSeconds": 12.562458810242937,
+        "ExitKph": 76.04793182121104,
+        "PeakKph": 96.35158915999303,
+        "NextEntryKph": 87.71693482656627,
+        "NextExitKph": 75.79514987785454,
+        "SpeedMarks": [
+          76.04793182121104,
+          85.50841529560446,
+          92.11234198841139,
+          96.15986176770585,
+          93.59129434975728,
+          90.94156516882867,
+          87.71693482656627
+        ],
+        "FirstAcceleration": 408.99843211187607,
+        "FullDriveAt": 409.8611283659354,
+        "Boundary": 0.8074764306942381,
+        "Ground": 0.004645884289768889,
+        "Steps": 7457,
+        "Attempts": 210,
+        "ControllerCpu": 10.953125,
+        "IntegrationCpu": 72.546875,
+        "Complete": true,
+        "PreparationAt": 417.17889345003084,
+        "ReduceAt": 437.0655502112003
+      },
+      "HighestPeak": {
+        "Proposal": {
+          "Id": "reserve-105-10",
+          "Line": {
+            "Family": "D",
+            "First": {
+              "Entry": 8.78359375,
+              "Apex": 7.294444444444444,
+              "Exit": 8.228,
+              "ApexAt": 65.13819930937665,
+              "ExitSlope": 0.05951895043731778,
+              "SettleAt": 10.378698224852071,
+              "TurnIn": 15.176470588235293
+            },
+            "Second": {
+              "Entry": 8.78359375,
+              "Apex": 7.294444444444444,
+              "Exit": 8.228,
+              "ApexAt": 65.13819930937665,
+              "ExitSlope": 0.05951895043731778,
+              "SettleAt": 10.378698224852071,
+              "TurnIn": 15.176470588235293
+            }
+          },
+          "Drive": {
+            "Onset": 20,
+            "PeakKph": 105,
+            "NextEntryKph": 86.2,
+            "Preparation": 9.899999999999999,
+            "Coast": 4.48,
+            "Build": 5,
+            "Posture": 0.078,
+            "Bank": 0.06,
+            "Diagnostic": false,
+            "UseMeasuredReserve": true
+          },
+          "Preview": 1.4714625445897744,
+          "Damping": 0.7138397502601457,
+          "Ablation": 0,
+          "Adoption": 1,
+          "Lead": 0,
+          "ReleaseRecoveryDrive": false,
+          "Opening": null
+        },
+        "Stop": "adaptive candidate exhaustion: swept hard-part ground",
+        "Start": 370.5779428023352,
+        "End": 493.2000857481913,
+        "ApexSeconds": null,
+        "CompleteSeconds": null,
+        "ExitKph": 77.0574240793488,
+        "PeakKph": 101.18579236951189,
+        "NextEntryKph": 93.37923861760477,
+        "NextExitKph": null,
+        "SpeedMarks": [
+          77.0574240793488,
+          86.55259588877328,
+          94.66824468526731,
+          100.94070724771002,
+          99.4018602240554,
+          96.68021272006324,
+          93.37923861760477
+        ],
+        "FirstAcceleration": 408.34955982371036,
+        "FullDriveAt": 410.1117384587276,
+        "Boundary": 1.05208957594477,
+        "Ground": 0.005856789708415802,
+        "Steps": 3395,
+        "Attempts": 103,
+        "ControllerCpu": 4.953125,
+        "IntegrationCpu": 25.390625,
+        "Complete": false,
+        "PreparationAt": 439.6951020987125,
+        "ReduceAt": 439.6951020987125
+      },
+      "HighestCompletePeak": {
+        "Proposal": {
+          "Id": "reserve-115-07",
+          "Line": {
+            "Family": "C",
+            "First": {
+              "Entry": 8.8609375,
+              "Apex": 6.627777777777777,
+              "Exit": 8.564,
+              "ApexAt": 38.40038908995872,
+              "ExitSlope": 0.03153061224489796,
+              "SettleAt": 6.491124260355029,
+              "TurnIn": 25.058823529411768
+            },
+            "Second": {
+              "Entry": 8.8609375,
+              "Apex": 6.627777777777777,
+              "Exit": 8.564,
+              "ApexAt": 38.40038908995872,
+              "ExitSlope": 0.03153061224489796,
+              "SettleAt": 6.491124260355029,
+              "TurnIn": 25.058823529411768
+            }
+          },
+          "Drive": {
+            "Onset": -12,
+            "PeakKph": 115,
+            "NextEntryKph": 77.8,
+            "Preparation": 3,
+            "Coast": 3.52,
+            "Build": 6,
+            "Posture": 0.060000000000000005,
+            "Bank": 0.06,
+            "Diagnostic": false,
+            "UseMeasuredReserve": true
+          },
+          "Preview": 2.3275862068965516,
+          "Damping": 1.6129032258064515,
+          "Ablation": 0,
+          "Adoption": 1,
+          "Lead": 0,
+          "ReleaseRecoveryDrive": false,
+          "Opening": null
+        },
+        "Stop": "completed requested horizon",
+        "Start": 370.5779428023352,
+        "End": 597.5735150606723,
+        "ApexSeconds": 8.606268725091375,
+        "CompleteSeconds": 12.562458810242937,
+        "ExitKph": 76.04793182121104,
+        "PeakKph": 96.35158915999303,
+        "NextEntryKph": 87.71693482656627,
+        "NextExitKph": 75.79514987785454,
+        "SpeedMarks": [
+          76.04793182121104,
+          85.50841529560446,
+          92.11234198841139,
+          96.15986176770585,
+          93.59129434975728,
+          90.94156516882867,
+          87.71693482656627
+        ],
+        "FirstAcceleration": 408.99843211187607,
+        "FullDriveAt": 409.8611283659354,
+        "Boundary": 0.8074764306942381,
+        "Ground": 0.004645884289768889,
+        "Steps": 7457,
+        "Attempts": 210,
+        "ControllerCpu": 10.953125,
+        "IntegrationCpu": 72.546875,
+        "Complete": true,
+        "PreparationAt": 417.17889345003084,
+        "ReduceAt": 437.0655502112003
+      },
+      "Thresholds": [
+        {
+          "Kph": 100,
+          "Reached": 5,
+          "Complete": 0
+        },
+        {
+          "Kph": 105,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 110,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 115,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 120,
+          "Reached": 0,
+          "Complete": 0
+        }
+      ]
+    },
+    "opening": {
+      "Count": 50,
+      "Complete": 33,
+      "BestElapsed": {
+        "Proposal": {
+          "Id": "opening-17",
+          "Line": null,
+          "Drive": null,
+          "Preview": 0,
+          "Damping": -1.4896193771626298,
+          "Ablation": 0,
+          "Adoption": 1,
+          "Lead": 0,
+          "ReleaseRecoveryDrive": false,
+          "Opening": {
+            "PeakKph": 80.03125,
+            "TurnAcceleration": 8.185185185185185,
+            "LeanScale": 0.9524,
+            "Support": 0.15020408163265306,
+            "Preview": 17.537190082644628,
+            "Lead": 28.390532544378697,
+            "Handoff": 278.77874994277954
+          }
+        },
+        "Stop": "completed requested horizon",
+        "Start": -64,
+        "End": 278.8215996058078,
+        "ApexSeconds": 15.991367814859663,
+        "CompleteSeconds": 20.068141391036068,
+        "ExitKph": 74.08824272503291,
+        "PeakKph": 83.38091101238707,
+        "NextEntryKph": 78.79826688789569,
+        "NextExitKph": 74.12929387156208,
+        "SpeedMarks": [
+          74.08824272503291,
+          80.3307868548035,
+          82.78399239030696,
+          83.16144921519222,
+          82.79385507378784,
+          81.70207725031034,
+          78.79826688789569
+        ],
+        "FirstAcceleration": 90.32853239233106,
+        "FullDriveAt": null,
+        "Boundary": 1.7328566076278986,
+        "Ground": 0.025147371525086507,
+        "Steps": 12604,
+        "Attempts": 335,
+        "ControllerCpu": 15.671875,
+        "IntegrationCpu": 89.34375,
+        "Complete": true,
+        "PreparationAt": 98.40747535539583,
+        "ReduceAt": 130.87793386293367
+      },
+      "HighestPeak": {
+        "Proposal": {
+          "Id": "opening-43",
+          "Line": null,
+          "Drive": null,
+          "Preview": 0,
+          "Damping": 0.10899653979238755,
+          "Ablation": 0,
+          "Adoption": 1,
+          "Lead": 0,
+          "ReleaseRecoveryDrive": false,
+          "Opening": {
+            "PeakKph": 85.078125,
+            "TurnAcceleration": 7.254320987654321,
+            "LeanScale": 0.97736,
+            "Support": 0.08489795918367346,
+            "Preview": 21.33884297520661,
+            "Lead": 28.556213017751478,
+            "Handoff": 278.77874994277954
+          }
+        },
+        "Stop": "completed requested horizon",
+        "Start": -64,
+        "End": 278.8132034571262,
+        "ApexSeconds": 16.160370783247338,
+        "CompleteSeconds": 20.40105250624,
+        "ExitKph": 72.4510258160239,
+        "PeakKph": 86.69552703377981,
+        "NextEntryKph": 80.08560229360923,
+        "NextExitKph": 72.48121005441934,
+        "SpeedMarks": [
+          72.4510258160239,
+          81.74074265087737,
+          85.41491388940427,
+          86.40013373523519,
+          85.11942084862741,
+          83.10051693955381,
+          80.08560229360923
+        ],
+        "FirstAcceleration": 90.38615194735235,
+        "FullDriveAt": null,
+        "Boundary": 1.4321644176196489,
+        "Ground": 0.03965387701181171,
+        "Steps": 11912,
+        "Attempts": 341,
+        "ControllerCpu": 12.296875,
+        "IntegrationCpu": 76.203125,
+        "Complete": true,
+        "PreparationAt": 98.23990714860872,
+        "ReduceAt": 111.46868408037142
+      },
+      "HighestCompletePeak": {
+        "Proposal": {
+          "Id": "opening-43",
+          "Line": null,
+          "Drive": null,
+          "Preview": 0,
+          "Damping": 0.10899653979238755,
+          "Ablation": 0,
+          "Adoption": 1,
+          "Lead": 0,
+          "ReleaseRecoveryDrive": false,
+          "Opening": {
+            "PeakKph": 85.078125,
+            "TurnAcceleration": 7.254320987654321,
+            "LeanScale": 0.97736,
+            "Support": 0.08489795918367346,
+            "Preview": 21.33884297520661,
+            "Lead": 28.556213017751478,
+            "Handoff": 278.77874994277954
+          }
+        },
+        "Stop": "completed requested horizon",
+        "Start": -64,
+        "End": 278.8132034571262,
+        "ApexSeconds": 16.160370783247338,
+        "CompleteSeconds": 20.40105250624,
+        "ExitKph": 72.4510258160239,
+        "PeakKph": 86.69552703377981,
+        "NextEntryKph": 80.08560229360923,
+        "NextExitKph": 72.48121005441934,
+        "SpeedMarks": [
+          72.4510258160239,
+          81.74074265087737,
+          85.41491388940427,
+          86.40013373523519,
+          85.11942084862741,
+          83.10051693955381,
+          80.08560229360923
+        ],
+        "FirstAcceleration": 90.38615194735235,
+        "FullDriveAt": null,
+        "Boundary": 1.4321644176196489,
+        "Ground": 0.03965387701181171,
+        "Steps": 11912,
+        "Attempts": 341,
+        "ControllerCpu": 12.296875,
+        "IntegrationCpu": 76.203125,
+        "Complete": true,
+        "PreparationAt": 98.23990714860872,
+        "ReduceAt": 111.46868408037142
+      },
+      "Thresholds": [
+        {
+          "Kph": 100,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 105,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 110,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 115,
+          "Reached": 0,
+          "Complete": 0
+        },
+        {
+          "Kph": 120,
+          "Reached": 0,
+          "Complete": 0
+        }
+      ]
+    }
+  },
+  "WitnessStraightProfiles": {
+    "A-frozen": {
+      "SampledTravelMeters": 61.82126624261376,
+      "LateralChangeMeters": 58.910867848669675,
+      "RollYawCorrectionMeters": 59.330012462370334,
+      "StrongAccelerationMeters": 15.31220021762336,
+      "FullDriveSeconds": 0.0
+    },
+    "C-07": {
+      "SampledTravelMeters": 61.75890847175394,
+      "LateralChangeMeters": 52.37219367957762,
+      "RollYawCorrectionMeters": 25.687606084811407,
+      "StrongAccelerationMeters": 15.578310593722533,
+      "FullDriveSeconds": 0.0
+    },
+    "D-10": {
+      "SampledTravelMeters": 61.9862684385067,
+      "LateralChangeMeters": 51.33257244189576,
+      "RollYawCorrectionMeters": 34.874202504301955,
+      "StrongAccelerationMeters": 15.040547837763421,
+      "FullDriveSeconds": 0.0
+    },
+    "E-13": {
+      "SampledTravelMeters": 61.72823056971328,
+      "LateralChangeMeters": 55.07615181119436,
+      "RollYawCorrectionMeters": 42.39963490278237,
+      "StrongAccelerationMeters": 15.418944068435952,
+      "FullDriveSeconds": 0.0
+    },
+    "A-drive-2": {
+      "SampledTravelMeters": 61.462489867536206,
+      "LateralChangeMeters": 59.00334555736494,
+      "RollYawCorrectionMeters": 58.91901824706587,
+      "StrongAccelerationMeters": 24.010109861535568,
+      "FullDriveSeconds": 0.25163919406948665
+    },
+    "reserve-115-07": {
+      "SampledTravelMeters": 61.5784951631849,
+      "LateralChangeMeters": 52.5060744195177,
+      "RollYawCorrectionMeters": 29.51682222929887,
+      "StrongAccelerationMeters": 23.352108275086263,
+      "FullDriveSeconds": 0.0
+    },
+    "original-line-original-drive": {
+      "SampledTravelMeters": 61.844367718340756,
+      "LateralChangeMeters": 58.93375347871522,
+      "RollYawCorrectionMeters": 59.34387421341974,
+      "StrongAccelerationMeters": 15.651135442104104,
+      "FullDriveSeconds": 0.0
+    },
+    "original-line-independent-drive": {
+      "SampledTravelMeters": 61.904269579757795,
+      "LateralChangeMeters": 59.2327938925287,
+      "RollYawCorrectionMeters": 59.3244543815177,
+      "StrongAccelerationMeters": 18.855175235991513,
+      "FullDriveSeconds": 0.0
+    },
+    "improved-line-original-drive": {
+      "SampledTravelMeters": 61.66812504675981,
+      "LateralChangeMeters": 55.99594366313792,
+      "RollYawCorrectionMeters": 55.56178090189731,
+      "StrongAccelerationMeters": 16.205942352913556,
+      "FullDriveSeconds": 0.0
+    },
+    "improved-line-independent-drive": {
+      "SampledTravelMeters": 61.55290169106295,
+      "LateralChangeMeters": 56.7448265974233,
+      "RollYawCorrectionMeters": 58.09763906894868,
+      "StrongAccelerationMeters": 19.34602820626562,
+      "FullDriveSeconds": 0.0
+    },
+    "ablation-straight": {
+      "SampledTravelMeters": 61.791726388932275,
+      "LateralChangeMeters": 59.065996543385324,
+      "RollYawCorrectionMeters": 59.688881220980775,
+      "StrongAccelerationMeters": 16.21578224910086,
+      "FullDriveSeconds": 0.2555904122075745
+    },
+    "ablation-turn": null,
+    "ablation-deceleration": null,
+    "ablation-lookahead": null,
+    "ablation-slip": {
+      "SampledTravelMeters": 61.719298315429405,
+      "LateralChangeMeters": 59.02146956591062,
+      "RollYawCorrectionMeters": 59.847113236425436,
+      "StrongAccelerationMeters": 15.651120029034644,
+      "FullDriveSeconds": 0.1334768977395555
+    },
+    "ablation-lean": {
+      "SampledTravelMeters": 61.844367718340756,
+      "LateralChangeMeters": 58.93375347871522,
+      "RollYawCorrectionMeters": 59.34387421341974,
+      "StrongAccelerationMeters": 15.651135442104104,
+      "FullDriveSeconds": 0.0
+    },
+    "ablation-exitfloor": {
+      "SampledTravelMeters": 61.844367718340756,
+      "LateralChangeMeters": 58.93375347871522,
+      "RollYawCorrectionMeters": 59.34387421341974,
+      "StrongAccelerationMeters": 15.651135442104104,
+      "FullDriveSeconds": 0.0
+    },
+    "ablation-roll-recovery": {
+      "SampledTravelMeters": 61.844367718340756,
+      "LateralChangeMeters": 58.93375347871522,
+      "RollYawCorrectionMeters": 59.34387421341974,
+      "StrongAccelerationMeters": 15.651135442104104,
+      "FullDriveSeconds": 0.0
+    },
+    "preparation-earlier": {
+      "SampledTravelMeters": 61.71293205510265,
+      "LateralChangeMeters": 58.31572633074322,
+      "RollYawCorrectionMeters": 59.5475916461901,
+      "StrongAccelerationMeters": 17.526910197406462,
+      "FullDriveSeconds": 0.0
+    },
+    "preparation-later": {
+      "SampledTravelMeters": 61.66126691382149,
+      "LateralChangeMeters": 59.54677768969616,
+      "RollYawCorrectionMeters": 58.16000572981174,
+      "StrongAccelerationMeters": 17.289186542997722,
+      "FullDriveSeconds": 0.0
+    },
+    "onset-40": null,
+    "onset-30": {
+      "SampledTravelMeters": 6.890432383581004,
+      "LateralChangeMeters": 6.890432383581004,
+      "RollYawCorrectionMeters": 6.890432383581004,
+      "StrongAccelerationMeters": 5.8741373793364415,
+      "FullDriveSeconds": 0.06874999881423705
+    },
+    "onset-20": {
+      "SampledTravelMeters": 4.156487395924404,
+      "LateralChangeMeters": 1.161219324073983,
+      "RollYawCorrectionMeters": 4.156487395924404,
+      "StrongAccelerationMeters": 3.4478410953567087,
+      "FullDriveSeconds": 0.10750000000000526
+    },
+    "onset-10": {
+      "SampledTravelMeters": 61.532141528036476,
+      "LateralChangeMeters": 46.153303673380734,
+      "RollYawCorrectionMeters": 57.47456989327746,
+      "StrongAccelerationMeters": 19.86748741902554,
+      "FullDriveSeconds": 0.0
+    },
+    "onset-0": {
+      "SampledTravelMeters": 61.58267901284093,
+      "LateralChangeMeters": 45.97625793236,
+      "RollYawCorrectionMeters": 58.128566802328145,
+      "StrongAccelerationMeters": 19.89560396091663,
+      "FullDriveSeconds": 0.0
+    },
+    "family-A": {
+      "SampledTravelMeters": 61.844367718340756,
+      "LateralChangeMeters": 58.93375347871522,
+      "RollYawCorrectionMeters": 59.34387421341974,
+      "StrongAccelerationMeters": 15.651135442104104,
+      "FullDriveSeconds": 0.0
+    },
+    "family-C": {
+      "SampledTravelMeters": 61.76880343522329,
+      "LateralChangeMeters": 40.07189285933438,
+      "RollYawCorrectionMeters": 57.25456772790817,
+      "StrongAccelerationMeters": 16.433149150296224,
+      "FullDriveSeconds": 0.0
+    },
+    "family-B": {
+      "SampledTravelMeters": 61.80634561060739,
+      "LateralChangeMeters": 53.617915178125756,
+      "RollYawCorrectionMeters": 56.91504397231354,
+      "StrongAccelerationMeters": 17.531750499121905,
+      "FullDriveSeconds": 0.0
+    },
+    "family-E": {
+      "SampledTravelMeters": 61.823523884298424,
+      "LateralChangeMeters": 48.252018198116666,
+      "RollYawCorrectionMeters": 52.25660846231699,
+      "StrongAccelerationMeters": 16.856903767279327,
+      "FullDriveSeconds": 0.0
+    },
+    "family-D": {
+      "SampledTravelMeters": 61.729772320436936,
+      "LateralChangeMeters": 57.454299155725835,
+      "RollYawCorrectionMeters": 58.005310991507486,
+      "StrongAccelerationMeters": 17.65562072623858,
+      "FullDriveSeconds": 0.0
+    },
+    "selected-fastest": {
+      "SampledTravelMeters": 61.844367718340756,
+      "LateralChangeMeters": 58.93375347871522,
+      "RollYawCorrectionMeters": 59.34387421341974,
+      "StrongAccelerationMeters": 15.651135442104104,
+      "FullDriveSeconds": 0.0
+    },
+    "selected-highest-peak": {
+      "SampledTravelMeters": 61.844367718340756,
+      "LateralChangeMeters": 58.93375347871522,
+      "RollYawCorrectionMeters": 59.34387421341974,
+      "StrongAccelerationMeters": 15.651135442104104,
+      "FullDriveSeconds": 0.0
+    },
+    "apex-original-line-original-drive": {
+      "SampledTravelMeters": 61.82126624261376,
+      "LateralChangeMeters": 58.910867848669675,
+      "RollYawCorrectionMeters": 59.330012462370334,
+      "StrongAccelerationMeters": 15.31220021762336,
+      "FullDriveSeconds": 0.0
+    },
+    "apex-original-line-independent-drive": {
+      "SampledTravelMeters": 61.78941321708285,
+      "LateralChangeMeters": 59.17366672601901,
+      "RollYawCorrectionMeters": 59.083859967853,
+      "StrongAccelerationMeters": 24.703288594900442,
+      "FullDriveSeconds": 0.0
+    },
+    "apex-improved-line-original-drive": {
+      "SampledTravelMeters": 61.74358062448738,
+      "LateralChangeMeters": 52.9810617969579,
+      "RollYawCorrectionMeters": 25.84586783111949,
+      "StrongAccelerationMeters": 15.741498304823729,
+      "FullDriveSeconds": 0.0
+    },
+    "apex-improved-line-independent-drive": {
+      "SampledTravelMeters": 61.70313349361558,
+      "LateralChangeMeters": 53.31501159906388,
+      "RollYawCorrectionMeters": 28.597144538479057,
+      "StrongAccelerationMeters": 25.016017400951196,
+      "FullDriveSeconds": 0.0
+    },
+    "apex-onset-40": {
+      "SampledTravelMeters": 61.789670202408615,
+      "LateralChangeMeters": 52.839976147761064,
+      "RollYawCorrectionMeters": 29.932195518929937,
+      "StrongAccelerationMeters": 21.98551810770544,
+      "FullDriveSeconds": 0.0
+    },
+    "apex-onset-30": {
+      "SampledTravelMeters": 61.91995130565117,
+      "LateralChangeMeters": 52.93925544306635,
+      "RollYawCorrectionMeters": 30.906744571495064,
+      "StrongAccelerationMeters": 22.085039119239394,
+      "FullDriveSeconds": 0.0
+    },
+    "apex-onset-20": {
+      "SampledTravelMeters": 61.60797368548222,
+      "LateralChangeMeters": 52.36254462804844,
+      "RollYawCorrectionMeters": 29.09662688965623,
+      "StrongAccelerationMeters": 22.026725693997648,
+      "FullDriveSeconds": 0.0
+    },
+    "apex-onset-10": {
+      "SampledTravelMeters": 61.72271205127598,
+      "LateralChangeMeters": 52.76577076178454,
+      "RollYawCorrectionMeters": 30.6888083943191,
+      "StrongAccelerationMeters": 22.093347851333906,
+      "FullDriveSeconds": 0.0
+    },
+    "apex-onset-0": {
+      "SampledTravelMeters": 61.71989235884953,
+      "LateralChangeMeters": 52.7460304393515,
+      "RollYawCorrectionMeters": 29.681790293910442,
+      "StrongAccelerationMeters": 21.915566821366472,
+      "FullDriveSeconds": 0.0
+    }
+  }
+}
