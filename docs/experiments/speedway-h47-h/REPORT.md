@@ -29,6 +29,21 @@ All 204 pulses across 17 reached states retained at least 150 ms after the reque
 
 For a 110 km/h approach to an 85 km/h entry, the fixed 3.52 m/s² arithmetic allocates about 53.4 m of deceleration. At 2.30 m/s² the same energy change takes about 81.8 m. Both figures illustrate the sensitivity of the old planning equation. They exclude steering and reaction time. The measured result makes the old fixed coast magnitude optimistic for these states. Its separate 77.8 km/h entry request can still suppress early straight Drive. The two influences are isolated with paired controls before assessing the full controller.
 
+## High-speed turn-in
+
+The 60 turn-in trials cover six physically reached speed bands and rewind each approach by up to 36 m. The trials carry the exact pre-existing command queue through the new review. A rewind starts earlier on the actual path and can yield a lower actual peak. The original source band and the new observed peak have separate fields in the telemetry.
+
+| Source reached speed (km/h) | New peak with no rewind (km/h) | New speed at geometric entry (km/h) | First refusal |
+| ---: | ---: | ---: | --- |
+| 100.36 | 102.42 | 90.66 | Pending-command forecast exceeded the chassis-ground envelope |
+| 104.66 | 106.63 | 96.00 | Swept hard-part forecast |
+| 110.23 | 112.10 | 103.52 | Swept hard-part forecast |
+| 115.46 | 117.18 | 110.59 | Swept boundary forecast |
+| 120.37 | 121.84 | — | Roll forecast exceeded the chassis-ground envelope |
+| 130.08 | 130.83 | 130.83 | Integrated swept boundary refusal |
+
+Five rewound continuations reached the complete following bend and 22 m. Their actual peaks after the fork were below 97 km/h. The best such peak was 96.61 km/h, with an 83.42 km/h entry. One earlier branch from the nominal 120 km/h group kept an actual peak over 100 km/h, entered at 88.97 km/h and recorded 1.38 s of powered sideslip. It reached station 583.35 m, approximately 7.79 m after the exit, before failing recovery. Powered sideslip here means at least 35% active Drive and at least 0.10 rad absolute vehicle sideslip. It demonstrates physical slide initiation while decelerating on a high-peak approach. Full recovery is a separate criterion. [All 60 turn-in trials](../../../data/experiments/speedway228/turn-in.json) · [Sorted replay witnesses](../../../data/experiments/speedway228/turn-in-promoted.json)
+
 ## Dedicated full-controller timing
 
 The single-worker benchmark started the autonomous refine-10 controller at its original physical rolling equilibrium with zero archived commands. No competing simulation, build or test jobs ran during measurement. It completed four flying laps plus 22 m and reproduced the #227 whole-motion digest. Controller cost includes every review from the rolling root. Plant integration, offline search and evidence export have separate accounting.
