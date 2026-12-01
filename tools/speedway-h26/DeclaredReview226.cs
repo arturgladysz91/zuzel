@@ -118,12 +118,16 @@ internal static partial class Study191
     {
         var (input, clock, anchor) = LiveContract46(lab, refine: true);
         var guides = Guides46(lab);
-        bool supportRecheck = args is ["support-recheck"];
+        bool supportRecheck = args is ["support-recheck", ..];
         if (supportRecheck)
         {
             var source = Read199<Stage45>(Source46(lab, 225, "support.json.gz"));
-            guides = source.Screen.Where(p => p.Finished).Select(p => new FeedbackPlan46(
+            var requested = args.Skip(1).Select(int.Parse).ToHashSet();
+            guides = source.Screen.Where(p => p.Finished && (requested.Count == 0 || requested.Contains(p.Plan.Id)))
+                .Select(p => new FeedbackPlan46(
                 $"historical-support-{p.Plan.Id}", p.Plan, 0, source.Fork, Four45)).ToArray();
+            if (requested.Count > 0 && guides.Length != requested.Count)
+                throw new ArgumentException("Use IDs of completed H44 support-screen candidates.");
         }
         else if (args.Length > 0) guides = guides.Where(p => args.Contains(p.Name)).ToArray();
         var prefixClock = clock with { RawEnd = anchor, EndTick = Clock46.Tick(anchor), FinishMeters = null };

@@ -123,7 +123,7 @@ The evaluation froze H44 A225 before running four fresh starts. The ordering was
 | C | −0.15 | +0.040 | 3.7 | −3.389 |
 | D | +0.17 | −0.049 | 4.8 | −3.191 |
 
-All four fresh equilibria fail the chassis-ground envelope in the shared H41 carrier before the frozen A225 policy can issue a single review. Each failure reproduces exactly from its new root, including in a fresh process. Nominal four-lap MODEL completion is established. Robust four-lap qualification fails at the carrier, and the fresh starts provide no post-handoff sample of A225 recovery. The inherited pace and clearance gates remain in force. [Frozen policy](../../../data/experiments/speedway226/declared-freeze.json) · [Four independent starts](../../../data/experiments/speedway226/declared-holdouts.json.gz)
+All four fresh equilibria fail the chassis-ground envelope in the shared H41 carrier before the frozen A225 policy can issue a single review. The previous accepted left-peg height ranges from +1.33 to +1.97 mm. The rejected candidates have a left-peg height between −0.38 and −0.14 mm under the declared integration schedule. Each failure reproduces exactly from its new root, including in a fresh process. Nominal four-lap MODEL completion is established. Robust four-lap qualification fails at the carrier, and the fresh starts provide no post-handoff sample of A225 recovery. The inherited pace and clearance gates remain in force. [Frozen policy](../../../data/experiments/speedway226/declared-freeze.json) · [Four independent starts](../../../data/experiments/speedway226/declared-holdouts.json.gz)
 
 ## Runtime and qualification
 
@@ -151,7 +151,7 @@ Run the Release `H26.dll` from the repository root with `SPEEDWAY_BOX2D_NO_WORLD
 | `perturb` | Perturb B615 near 307 m by default. Pass `270` and a distinct output directory for the exit comparison |
 | `feedback`, `qualify` | Fixed-grid feedback and historical qualification diagnostics |
 | `feedback-aligned` | Eight nominal declared-review candidates, then freeze and evaluate four fresh starts |
-| `feedback-aligned support-recheck` | Previous #225 support-screen candidates. Use a separate output directory |
+| `feedback-aligned support-recheck` | Previous #225 support-screen candidates. Use a separate output directory. Optional plan IDs select individual candidates |
 | `runtime` | Single-worker repeat from the equilibrium seed. Pass the primary declared-review output directory containing `declared-freeze.json` |
 
 `verify226.py data/experiments/speedway226` checks the evidence and its SHA-256 manifest. The `--archive-motion` option packs every full accepted state from an unabridged four-lap archive, with station and pending command indices. The companion declared receipt carries the complete integration schedule, actual input tape and physical digests. The frozen witness also retains the unabridged per-step force, drive, slip and energy telemetry. [Evidence directory](../../../data/experiments/speedway226)
