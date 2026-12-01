@@ -213,7 +213,116 @@ def audit(root):
     profiles(root, track, trajectory, reports)
 
 
+def measured_straight(profile, exit_station, next_entry):
+    d = columns(profile)
+    valid = (d["Station"] >= exit_station) & (d["Station"] <= next_entry)
+    if np.count_nonzero(valid) < 2:
+        return None
+    rows = {key: value[valid] for key, value in d.items()}
+    dx = np.hypot(np.diff(rows["X"]), np.diff(rows["Y"]))
+    dt = np.diff(rows["Time"])
+    roll_rate = np.diff(rows["Roll"]) / dt
+    yaw = rows["Yaw"][1:]
+    steering = rows["SteeringRate"][1:]
+    corrected = (np.abs(roll_rate) > .25) | (np.abs(yaw) > .23) | (np.abs(steering) > .25)
+    lateral = np.abs(np.diff(rows["Offset"]) / dt) > .40
+    strong = (rows["Acceleration"][1:] > 1) & (rows["Drive"][1:] > .50)
+    return {"SampledTravelMeters": float(dx.sum()), "LateralChangeMeters": float(dx[lateral].sum()),
+            "RollYawCorrectionMeters": float(dx[corrected].sum()), "StrongAccelerationMeters": float(dx[strong].sum()),
+            "FullDriveSeconds": float(dt[rows["Drive"][1:] > .99].sum())}
+
+
+def matched(root):
+    stages = {}
+    candidates = []
+    for mode in ("screen", "refine", "pace", "reserve", "opening"):
+        stage = load(root / f"{mode}-trials.json")
+        rows = stage["Results"]
+        if mode != "opening":
+            candidates.extend((mode, row) for row in rows)
+        safe = [t for t in rows if t["Complete"]]
+        peaks = [t for t in rows if t["PeakKph"] is not None]
+        stages[mode] = {"Count": len(rows), "Complete": len(safe),
+                        "BestElapsed": min(safe, key=lambda x: x["ApexSeconds"], default=None),
+                        "HighestPeak": max(peaks, key=lambda x: x["PeakKph"], default=None),
+                        "HighestCompletePeak": max(safe, key=lambda x: x["PeakKph"], default=None),
+                        "Thresholds": [{"Kph": kph, "Reached": sum(t["PeakKph"] >= kph for t in peaks),
+                                        "Complete": sum(t["PeakKph"] >= kph for t in safe)}
+                                       for kph in (100, 105, 110, 115, 120)]}
+    ids = ["A-frozen", "C-07", "D-10", "E-13", "A-drive-2"]
+    for metric in ("BestElapsed", "HighestCompletePeak"):
+        candidate = stages["reserve"][metric]
+        if candidate is not None and candidate["Proposal"]["Id"] not in ids:
+            ids.append(candidate["Proposal"]["Id"])
+    witnesses = {key: load(root / f"witness-{key}.json.gz") for key in ids}
+    window = load(root / "screen-trials.json")
+    begin, end = window["Exit"], window["NextEntry"]
+    stats = {key: measured_straight(item["Profile"], begin, end) for key, item in witnesses.items()}
+    for group in ("factorial", "factorial-apex"):
+        base = load(root / (group + ".json"))
+        prefix = "apex-" if group.endswith("apex") else ""
+        for case in base["Cases"]:
+            key = prefix + case["Trial"]["Proposal"]["Id"]
+            source = load(root / f"{key}.json.gz")["Witness"]
+            stats[key] = measured_straight(source["Profile"], begin, end)
+    write(root / "comparison-summary.json", {"Stages": stages, "WitnessStraightProfiles": stats})
+
+    fig, grid = plt.subplots(2, 2, figsize=(12, 8), layout="constrained")
+    xy, speed, drive, tyres = grid.flat
+    edge = columns(load(root / "track-and-reference.json")["Geometry"])
+    for name in ("Inner", "Outer"):
+        xy.plot(edge[f"{name}X"], edge[f"{name}Y"], color="#777777", lw=.7)
+    xy.plot(edge["TargetX"], edge["TargetY"], ls="--", color="#999999", lw=.7)
+    all_x, all_y = [], []
+    for i, (name, w) in enumerate(witnesses.items()):
+        a = columns(w["Profile"])
+        color = plt.get_cmap("tab10")(i)
+        label = f"{name} · {'completed' if w['Trial']['Complete'] else 'stopped'}"
+        xy.plot(a["X"], a["Y"], color=color, lw=1.55, label=label)
+        all_x.extend(a["X"])
+        all_y.extend(a["Y"])
+        x = a["Station"] - begin
+        speed.plot(x, a["Kph"], color=color, lw=1.2)
+        drive.plot(x, a["Drive"], color=color, lw=1.2)
+        tyres.plot(x, a["Fx"], color=color, lw=1.2)
+        tyres.plot(x, a["Fy"], color=color, lw=.9, ls=":")
+    xy.set(xlim=(min(all_x)-7, max(all_x)+7), ylim=(min(all_y)-7, max(all_y)+7), xlabel="Model X (m)", ylabel="Model Y (m)")
+    xy.set_aspect("equal")
+    for ax, label in ((speed, "Speed (km/h)"), (drive, "Active Drive"), (tyres, "Tyre Fx and dotted Fy (N)")):
+        ax.set(xlabel="Reference metres from geometric exit", ylabel=label)
+        for line in (0, end - begin):
+            ax.axvline(line, color="#888888", lw=.65, ls="--")
+        ax.grid(alpha=.22)
+    xy.legend(fontsize=8, loc="best")
+    fig.suptitle("Identical reached apex · verified steering and Drive counterfactuals")
+    fig.savefig(root / "matched-lines-and-forces.png", dpi=145)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(11, 5), layout="constrained")
+    colors = dict(screen="#266c9b", refine="#665191", pace="#ad3f61", reserve="#308060")
+    for mode, color in colors.items():
+        for complete in (False, True):
+            rows = [r for stage, r in candidates if stage == mode and r["PeakKph"] is not None and r["Complete"] is complete]
+            if rows:
+                ax.scatter([r["PeakKph"] for r in rows], [r["End"]-end for r in rows], c=color,
+                           marker="o" if complete else "x", alpha=.62, label=mode if not complete else f"{mode} completed")
+    ax.axhline(0, color="#555555", lw=.7, ls=":" , label="Next bend entry")
+    for kph in (100, 105, 110, 115, 120):
+        ax.axvline(kph, color="#999999", lw=.5, ls="--")
+    ax.set(xlabel="Observed ordinary-straight peak (km/h)", ylabel="Final station past next bend entry (m)",
+           title="A straight peak only qualifies after the entire next bend and 22 m")
+    ax.legend(ncols=3, fontsize=8)
+    ax.grid(alpha=.19)
+    fig.savefig(root / "peak-versus-complete-bend.png", dpi=145)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    audit(parser.parse_args().root)
+    parser.add_argument("--matched", action="store_true")
+    options = parser.parse_args()
+    if options.matched:
+        matched(options.root)
+    else:
+        audit(options.root)
