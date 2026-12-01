@@ -16,6 +16,27 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def archive_motion(source, target):
+    raw = load(source)
+    # The companion declared receipt retains request/activation times, the whole accepted
+    # schedule and dynamics digests. This archive retains every full mechanical state.
+    motion = {key: raw[key] for key in ("Name", "Stop", "Seed")}
+    motion["Columns"] = ["ReferenceMeters", "State", "PendingFrom", "PendingUntil"]
+    motion["Rows"] = [[row[key] for key in motion["Columns"]] for row in raw["Rows"]]
+    with target.open("wb") as stream:
+        with gzip.GzipFile(fileobj=stream, mode="wb", filename="", mtime=0, compresslevel=5) as archive:
+            archive.write(json.dumps(motion, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def process_input(source, target):
+    receipt = load(source)
+    clock = receipt["Clock"]
+    reference = {"Name": receipt["p"]["Name"] + "-four", "Seed": receipt["Source"], "Tape": receipt["Tape"],
+                 "Until": clock["RawEnd"], "Finish": clock["FinishMeters"], "Archive": source.name}
+    payload = {"Reference": reference, "Clock": clock, "Expected": receipt["online"], "Steps": receipt["Schedule"]}
+    target.write_bytes(gzip.compress(json.dumps(payload, separators=(",", ":")).encode("utf-8"), compresslevel=5, mtime=0))
+
+
 def plot_air(root):
     import matplotlib
     matplotlib.use("Agg")
@@ -108,12 +129,42 @@ def verify(root):
         assert len(data[keys]) == 4
     qualification = load(root / "qualification.json")
     assert len(qualification["Candidates"]) == 43 and qualification["NativeWorlds"] == 0
+    declared = load(root / "declared-feedback-summary.json")
+    nominal = [r for r in declared["Results"] if r["Four"]]
+    assert len(nominal) == 5
+    frozen = declared["freeze"]["Policy"]["Name"]
+    held = load(root / "declared-holdouts.json.gz")
+    assert held["freeze"] == declared["freeze"]
+    assert all(r["Exact"] and not r["Four"] and not r["Decisions"] for r in held["Held"])
+    independent = load(root / f"{frozen}-four-independent-process.json")
+    benchmark = load(root / "runtime.json")
+    assert independent["Equal"] and benchmark["WorkerCount"] == 1 and benchmark["FullRaceTimingEligible"]
+    assert benchmark["digest"] == independent["Result"] == next(r["online"] for r in nominal if r["Policy"]["Name"] == frozen)
+    assert benchmark["PhysicalReactionSeconds"] == .05
+    support = load(root / "historical-support-summary.json")["Results"]
+    assert len(support) == 20 and len({r["Policy"]["Name"] for r in support}) == 20
+    for row in nominal + support:
+        name = row["Policy"]["Name"] + "-declared"
+        receipt = load(root / f"{name}.json.gz")
+        assert receipt["online"] == row["online"] and receipt["replay"] == row["replay"]
+        if row["Four"]:
+            dims = ("Schedule", "States", "Dynamics", "Configuration", "End")
+            assert row["equal"] and all(row["online"][k] == row["replay"][k] for k in dims)
+            assert len(receipt["Schedule"]) == row["online"]["Steps"]
+            motion = load(root / f"{name}-states.json.gz")
+            assert motion["Seed"] == receipt["Source"]["State"] and len(motion["Rows"]) == row["online"]["Steps"]
+            assert all(sample[1]["Time"] == step["Time"] and sample[1]["Next"] == sample[2]
+                       for sample, step in zip(motion["Rows"], receipt["Schedule"], strict=True))
+            last = row["online"]["End"]
+            assert motion["Rows"][-1][:2] == [last["Distance"], last["State"]]
     old, old_fail = regression(root / "parent.trx.gz")
     new, new_fail = regression(root / "current.trx.gz")
     assert old_fail == new_fail and new["passed"] - old["passed"] == 4
     assert all("Box2D construction forbidden" in error for error in new_fail.values())
     return {"FixedDeterminism": len(grid["Cases"]), "DeclaredDeterminism": len(source["Results"]),
-            "HistoricalReproductions": len(legacy["Outcomes"]), "LocalPasses": 17, "Parent": old, "Current": new}
+            "HistoricalReproductions": len(legacy["Outcomes"]), "LocalPasses": 17,
+            "NominalFour": len(nominal), "SupportFour": sum(r["Four"] for r in support),
+            "FreshFour": 0, "Parent": old, "Current": new}
 
 
 def manifest(root):
@@ -131,7 +182,19 @@ if __name__ == "__main__":
     args.add_argument("root", type=Path)
     args.add_argument("--plots", action="store_true")
     args.add_argument("--seal", action="store_true")
+    args.add_argument("--archive-motion", nargs="+", type=Path)
+    args.add_argument("--process-input", nargs="+", type=Path)
     options = args.parse_args()
+    if options.archive_motion:
+        for path in options.archive_motion:
+            name = path.name.removesuffix("-four.json.gz")
+            archive_motion(path, options.root / f"{name}-states.json.gz")
+        raise SystemExit(0)
+    if options.process_input:
+        for path in options.process_input:
+            name = path.name.removesuffix("-declared.json.gz")
+            process_input(path, options.root / f"{name}-four-process-input.json.gz")
+        raise SystemExit(0)
     if options.plots:
         plot_air(options.root)
         plot_divergence(options.root)

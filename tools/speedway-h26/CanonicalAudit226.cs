@@ -219,9 +219,23 @@ internal static partial class Study191
         var e = Read199<ProcessInput46>(args[0]);
         var local = ReplayCanonical46(lab, g, e.Reference, e.Clock);
         var result = Digest46(lab, g, e.Clock, local);
+        object? sporting = null;
+        if (result == e.Expected && result.End.Distance >= Four45 - .001)
+        {
+            var motion = local.Motion;
+            var f = motion.Flight;
+            int cut = Index43(f.Distances, SecondExit44(lab) + PostMarkerMeters43);
+            var linked = motion with { Flight = f with { Final = new(f.Steps[cut].After, f.Distances[cut]),
+                Steps = f.Steps[..(cut + 1)], Distances = f.Distances[..(cut + 1)] } };
+            var start = AtPhase43(lab, g, motion, 0);
+            var seams = Enumerable.Range(1, 4).Select(n => AtPhase43(lab, g, motion, n * Frame.LapMeters)).ToArray();
+            sporting = new { OriginalLinkedGates = Score43(lab, g, linked), Laps = Enumerable.Range(0, 4)
+                .Select(n => Lap44(lab, g, motion, n)).ToArray(), Start = start, Seams = seams,
+                FourLapSeconds = seams[^1].Time - start.Time, WithContinuationSeconds = f.Final.State.Time - start.Time };
+        }
         Save(Path.Combine(output, e.Reference.Name + "-independent-process.json"), new
         {
-            Expected = e.Expected, Result = result, Equal = result == e.Expected,
+            Expected = e.Expected, Result = result, Equal = result == e.Expected, Sporting = sporting,
             WorkerCount = 1, Runtime = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,
             System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture
         });

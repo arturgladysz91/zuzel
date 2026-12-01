@@ -258,14 +258,16 @@ internal static partial class Study191
     }
 
     private static CanonicalRun46 ReplayCanonical46(Lab38 lab, Geometry215 g, ReferenceTape46 recording,
-        ClockPlan46 plan, Stamp46[]? schedule = null, Checkpoint38? resume = null)
+        ClockPlan46 plan, Stamp46[]? schedule = null, Checkpoint38? resume = null, double? controllerStop = null)
     {
         var commands = plan.Review is not null ? recording.Tape : recording.Tape.Select(Clock46.Import).ToArray();
         for (int i = 1; i < commands.Length; i++)
             if (commands[i].Requested < commands[i - 1].Requested || commands[i].Time < commands[i - 1].Time)
                 throw new InvalidOperationException("H45 request and activation FIFO must each be ordered");
         var plant = new Propagator46(lab, g, plan, resume ?? recording.Seed, schedule);
-        while (!plant.Done) plant.Advance(commands);
+        // A refusal ends review processing. It does not shorten the preceding integration interval.
+        while (!plant.Done && (controllerStop is not { } stop || plant.State.State.Time < stop))
+            plant.Advance(commands);
         return plant.Result(recording.Name, recording.Seed, commands);
     }
 

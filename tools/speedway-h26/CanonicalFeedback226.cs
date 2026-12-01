@@ -136,9 +136,8 @@ internal static partial class Study191
             var source = reachable ? input : localTour;
             var timing = reachable ? clock : localClock;
             var open = Live46(lab, g, source, timing, p);
-            var replayClock = open.Decisions.LastOrDefault()?.Refusal is not null
-                ? timing with { EndTick = Clock46.Tick(open.Motion.Flight.Final.State.Time) } : timing;
-            var replay = ReplayCanonical46(lab, g, source with { Tape = open.Motion.Tape }, replayClock);
+            var replay = ReplayCanonical46(lab, g, source with { Tape = open.Motion.Tape }, timing,
+                controllerStop: ControllerStop46(open));
             var run = Digest46(lab, g, timing, open);
             var independent = Digest46(lab, g, timing, replay);
             // A refusal is a controller event, so its application stops the live caller.
@@ -201,7 +200,8 @@ internal static partial class Study191
         var motion = aligned ? LiveAligned46(lab, g, reference, plan, anchor, freeze.Policy)
             : Live46(lab, g, reference, plan, freeze.Policy);
         var digest = Digest46(lab, g, plan, motion);
-        var replay = ReplayCanonical46(lab, g, reference with { Tape = motion.Motion.Tape }, StopClock46(plan, motion));
+        var replay = ReplayCanonical46(lab, g, reference with { Tape = motion.Motion.Tape }, plan,
+            controllerStop: ControllerStop46(motion));
         bool complete = digest.End.Distance >= (plan.FinishMeters ?? double.PositiveInfinity) - .001 &&
             SameMotion46(digest, Digest46(lab, g, plan, replay));
         Save(Path.Combine(output, "runtime.json"), new { freeze, digest, motion.ControllerCpu, motion.IntegrationCpu,

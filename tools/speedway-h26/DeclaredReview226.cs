@@ -5,6 +5,10 @@ namespace SpeedwayHandling;
 
 internal static partial class Study191
 {
+    private sealed record DeclaredReceipt46(FeedbackPlan46 p, RunDigest46 online, RunDigest46 replay, bool equal);
+    private sealed record DeclaredResult46(FeedbackPlan46 Policy, RunDigest46 online, RunDigest46 replay, bool equal,
+        bool Four, bool Pair);
+
     private static void Align46(Lab38 lab, Geometry215 g, string output, string[] args)
     {
         var refs = References46(lab).Where(t => args.Length == 0 ? t.Name is "A225" or "B615" : args.Contains(t.Name)).ToArray();
@@ -126,17 +130,27 @@ internal static partial class Study191
         var prefix = ReplayCanonical46(lab, g, input, prefixClock);
         var results = guides.AsParallel().AsOrdered().WithDegreeOfParallelism(4).Select(p =>
         {
+            string key = p.Name + "-declared";
+            string path = Path.Combine(output, key + ".json.gz");
+            if (supportRecheck && File.Exists(path))
+            {
+                var existing = Read199<DeclaredReceipt46>(path);
+                if (existing.p != p || existing.online.Configuration != Hash46([Config46(lab, g, clock)]) ||
+                    existing.equal != SameMotion46(existing.online, existing.replay))
+                    throw new InvalidOperationException($"Study receipt {key} uses a different contract.");
+                var previous = Outcome(p, existing.online, existing.replay, existing.equal);
+                if (!previous.Four || File.Exists(Path.Combine(output, key + "-four.json.gz"))) return previous;
+            }
             var run = LiveAligned46(lab, g, input, clock, anchor, p, prefix);
             var f = run.Motion.Flight;
-            var replayContract = StopClock46(clock, run);
-            var exact = ReplayCanonical46(lab, g, input with { Tape = run.Motion.Tape }, replayContract);
-            var online = Digest46(lab, g, replayContract, run);
-            var replay = Digest46(lab, g, replayContract, exact);
+            double? controllerStop = ControllerStop46(run);
+            var exact = ReplayCanonical46(lab, g, input with { Tape = run.Motion.Tape }, clock, controllerStop: controllerStop);
+            var online = Digest46(lab, g, clock, run);
+            var replay = Digest46(lab, g, clock, exact);
             bool equal = SameMotion46(online, replay);
-            string key = p.Name + "-declared";
-            Save(Path.Combine(output, key + ".json.gz"), new
+            Save(path, new
             {
-                p, Clock = replayContract, Anchor = anchor, Source = input.Seed, online, replay, equal,
+                p, Clock = clock, ControllerStop = controllerStop, Anchor = anchor, Source = input.Seed, online, replay, equal,
                 run.Motion.Tape, run.Schedule, run.Decisions, Timing = Timing44(run.Decisions),
                 run.ControllerCpu, run.IntegrationCpu, run.SweepRetries, Balance = Balance46(f, g),
                 Position = RiderHistory45(lab, g, run.Motion, 16), Checkpoints = SeamStates45(lab, g, run.Motion),
@@ -145,9 +159,11 @@ internal static partial class Study191
             if (equal && f.Final.Distance >= Four45 - .001)
                 WriteEvidence39(lab, output, key + "-four", g, input.Seed, run.Motion.Tape, f);
             Console.WriteLine($"{key}: {f.Final.Distance:F3} m, exact {equal}, {f.Stop}");
-            return new { Policy = p, online, replay, equal, Four = equal && f.Final.Distance >= Four45 - .001,
-                Pair = equal && f.Final.Distance >= Pair45 - .001 };
+            return Outcome(p, online, replay, equal);
         }).ToArray();
+        static DeclaredResult46 Outcome(FeedbackPlan46 p, RunDigest46 online, RunDigest46 replay, bool equal) =>
+            new(p, online, replay, equal, equal && online.End.Distance >= Four45 - .001,
+                equal && online.End.Distance >= Pair45 - .001);
         var best = results.OrderByDescending(r => r.Four).ThenByDescending(r => r.Pair)
             .ThenByDescending(r => r.online.End.Distance).First();
         var starts = new[] { new HeldSeed38("declared fresh A", -.08, -.026, .0015),
@@ -159,7 +175,7 @@ internal static partial class Study191
         Save(Path.Combine(output, "declared-freeze.json"), freeze);
         Save(Path.Combine(output, "declared-feedback-summary.json"), new { anchor, Clock = clock, Results = results, freeze,
             Prefix = new { prefix.Motion.Flight.Final, prefix.Motion.Flight.Stop, OfflineCpu = prefix.IntegrationCpu } });
-        if (supportRecheck && !best.Four) return;
+        if (args.Length != 0) return;
 
         var held = starts.AsParallel().AsOrdered().WithDegreeOfParallelism(4).Select(h =>
         {
@@ -171,10 +187,11 @@ internal static partial class Study191
             var shifted = input with { Seed = seed, Tape = input.Tape.Select((q, i) => i < 8 ?
                 q with { Time = q.Time + h.QueueDelaySeconds } : q).ToArray() };
             var online = LiveAligned46(lab, g, shifted, clock, anchor, freeze.Policy);
-            var confirmation = StopClock46(clock, online);
-            var replay = ReplayCanonical46(lab, g, shifted with { Tape = online.Motion.Tape }, confirmation);
-            var a = Digest46(lab, g, confirmation, online);
-            var b = Digest46(lab, g, confirmation, replay);
+            double? controllerStop = ControllerStop46(online);
+            var replay = ReplayCanonical46(lab, g, shifted with { Tape = online.Motion.Tape }, clock,
+                controllerStop: controllerStop);
+            var a = Digest46(lab, g, clock, online);
+            var b = Digest46(lab, g, clock, replay);
             bool exact = SameMotion46(a, b);
             if (exact && a.End.Distance >= Four45 - .001)
                 WriteEvidence39(lab, output, "four-held-" + h.Name, g, seed, online.Motion.Tape, online.Motion.Flight);
@@ -185,12 +202,8 @@ internal static partial class Study191
         Save(Path.Combine(output, "declared-holdouts.json.gz"), new { freeze, Held = held }, true);
     }
 
-    private static ClockPlan46 StopClock46(ClockPlan46 plan, CanonicalRun46 run)
-    {
-        if (run.Decisions.LastOrDefault()?.Refusal is null) return plan;
-        double at = run.Motion.Flight.Final.State.Time;
-        return plan with { EndTick = Clock46.Tick(at), RawEnd = plan.RawEnd.HasValue ? at : null };
-    }
+    private static double? ControllerStop46(CanonicalRun46 run) =>
+        run.Decisions.LastOrDefault()?.Refusal is null ? null : run.Motion.Flight.Final.State.Time;
 
     private static bool SameMotion46(RunDigest46 a, RunDigest46 b) =>
         a.States == b.States && a.Schedule == b.Schedule && a.Dynamics == b.Dynamics && a.End == b.End;
