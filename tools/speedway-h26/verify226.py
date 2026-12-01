@@ -1,9 +1,11 @@
 """Render and check H45-N evidence from verified MODEL runs."""
 import argparse
+import bisect
 import gzip
 import hashlib
 import itertools
 import json
+import math
 from pathlib import Path
 
 from verify219 import regression
@@ -35,6 +37,33 @@ def process_input(source, target):
                  "Until": clock["RawEnd"], "Finish": clock["FinishMeters"], "Archive": source.name}
     payload = {"Reference": reference, "Clock": clock, "Expected": receipt["online"], "Steps": receipt["Schedule"]}
     target.write_bytes(gzip.compress(json.dumps(payload, separators=(",", ":")).encode("utf-8"), compresslevel=5, mtime=0))
+
+
+def steering_comparison(root):
+    begin, end, spacing = 250, 650, .1
+    cases = {}
+    for line in ("A225", "B615", "D802"):
+        for generation in ("H44", "H45"):
+            name = generation + "-" + line
+            profile = load(root / f"{name}-declared.json.gz")["Position"]
+            points = []
+            for sample in profile:
+                if not points or sample["Station"] > points[-1]["Station"]:
+                    points.append(sample)
+            stations = [sample["Station"] for sample in points]
+            assert stations[0] < begin and stations[-1] > end
+
+            def at(station, key):
+                i = bisect.bisect_left(stations, station)
+                t = (station - stations[i - 1]) / (stations[i] - stations[i - 1])
+                return (1 - t) * points[i - 1][key] + t * points[i][key]
+
+            grid = [begin + n * spacing for n in range(round((end - begin) / spacing) + 1)]
+            steer = [at(station, "Steer") for station in grid]
+            cases[name] = {"SteeringVariationRadians": sum(abs(b - a) for a, b in itertools.pairwise(steer)),
+                           "HeadingRmsRadians": math.sqrt(sum(at(s, "HeadingError") ** 2 for s in grid) / len(grid)),
+                           "YawRateRmsRadiansPerSecond": math.sqrt(sum(at(s, "YawRate") ** 2 for s in grid) / len(grid))}
+    return {"BeginMeters": begin, "EndMeters": end, "SpacingMeters": spacing, "Cases": cases}
 
 
 def plot_air(root):
@@ -136,6 +165,19 @@ def verify(root):
     held = load(root / "declared-holdouts.json.gz")
     assert held["freeze"] == declared["freeze"]
     assert all(r["Exact"] and not r["Four"] and not r["Decisions"] for r in held["Held"])
+    for row in held["Held"]:
+        letter = row["h"]["Name"].rsplit(maxsplit=1)[-1]
+        confirmation = load(root / f"{frozen}-held-{letter}-independent-process.json")
+        assert confirmation["Equal"] and confirmation["Expected"] == confirmation["Result"] == row["a"]
+    refused = load(root / "H45-D802-declared.json.gz")
+    clipped = load(root / "H45-D802-refusal-time-clipped.json.gz")
+    assert refused["equal"] and not clipped["equal"]
+    assert refused["online"]["States"] == clipped["online"]["States"]
+    for row in nominal:
+        confirm = load(root / f"{row['Policy']['Name']}-four-independent-process.json")
+        assert confirm["Equal"] and confirm["Expected"] == confirm["Result"] == row["online"]
+        assert confirm["Sporting"]["OriginalLinkedGates"]["Linked"]
+        assert len(confirm["Sporting"]["Laps"]) == 4
     independent = load(root / f"{frozen}-four-independent-process.json")
     benchmark = load(root / "runtime.json")
     assert independent["Equal"] and benchmark["WorkerCount"] == 1 and benchmark["FullRaceTimingEligible"]
@@ -200,8 +242,11 @@ if __name__ == "__main__":
         plot_divergence(options.root)
     receipt = verify(options.root)
     if options.seal:
+        (options.root / "stabilization-comparison.json").write_text(json.dumps(steering_comparison(options.root), indent=2)
+                                                                    + "\n", encoding="utf-8", newline="\n")
         (options.root / "manifest.json").write_text(json.dumps(manifest(options.root), indent=2) + "\n",
                                                     encoding="utf-8", newline="\n")
     else:
         assert manifest(options.root) == load(options.root / "manifest.json")
+        assert steering_comparison(options.root) == load(options.root / "stabilization-comparison.json")
     print(json.dumps(receipt, indent=2))
