@@ -215,7 +215,8 @@ internal static partial class Study191
 
     private static void ProcessReplay46(Lab38 lab, Geometry215 g, string output, string[] args)
     {
-        if (args.Length != 1) throw new ArgumentException("Provide a process-input.json.gz path.");
+        bool writeMotion = args is [_, "motion"];
+        if (args.Length != 1 && !writeMotion) throw new ArgumentException("Provide a process-input.json.gz path and optional motion.");
         var e = Read199<ProcessInput46>(args[0]);
         var local = ReplayCanonical46(lab, g, e.Reference, e.Clock);
         var result = Digest46(lab, g, e.Clock, local);
@@ -232,6 +233,8 @@ internal static partial class Study191
             sporting = new { OriginalLinkedGates = Score43(lab, g, linked), Laps = Enumerable.Range(0, 4)
                 .Select(n => Lap44(lab, g, motion, n)).ToArray(), Start = start, Seams = seams,
                 FourLapSeconds = seams[^1].Time - start.Time, WithContinuationSeconds = f.Final.State.Time - start.Time };
+            if (writeMotion)
+                WriteEvidence39(lab, output, e.Reference.Name + "-declared-four", g, motion.Seed, motion.Tape, f);
         }
         Save(Path.Combine(output, e.Reference.Name + "-independent-process.json"), new
         {

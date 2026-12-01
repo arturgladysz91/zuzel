@@ -13,6 +13,8 @@ H45 implements two opt-in schedules over the same plant and exact clearance path
 
 Command-only replay computes its own step sequence and uses the recorded requests, activation times, seed and clock configuration. Step-schedule replay separately reads and checks the requested and executed durations, subdivision counts, clock edges and activation cursor produced by the first execution. Resumed execution starts from the full accepted state and the same irrevocable queue. No mechanical coordinate is rounded for equality.
 
+This contract governs accepted plant propagation. The inherited controller continues to use its original short-window forecasts when choosing a command. Forecasts are counted as decision CPU and never substitute for a mechanically certified accepted step.
+
 The fixed mesh gives the same 3650 accepted steps for the common prefix of A225, B615 and H43-476. Each terminates at **32.461555 m** on chassis-ground clearance. Same-input repeats, checkpoint continuation, alternate JSON indentation and recorded-step replay agree. This establishes reproducibility of that integration contract. The historical A225 and B615 tapes were feasible under their original timing, so the fixed mesh cannot be substituted for their declared review schedule and assumed to preserve their sporting result. [Fixed-clock receipts](../../../data/experiments/speedway226/determinism-summary.json)
 
 The declared-review scheduler reproduced both archived nominal trajectories through two laps plus 22 m with complete state and step-count equality. For this test each archived request time is an immutable element of the supplied review schedule. The scheduler still derives all integration intervals, applies the FIFO, and checks every swept interval from the original seed.
@@ -137,6 +139,14 @@ FAST50 fails. The measured post-takeover controller CPU is below 40 s. The separ
 
 The Release tool build completed with zero warnings and errors. The same targeted local suite had 50 passing MODEL tests on the parent and 54 on H45. The ten tests that require native worlds hit the same explicit Box2D guard on both. The hosted workflow runs on main pushes, pull requests, schedule and manual dispatch. The exact final branch SHA and its hosted runs and check counts are verified when publishing. [Parent regression](../../../data/experiments/speedway226/parent.trx.gz) · [Current regression](../../../data/experiments/speedway226/current.trx.gz)
 
+| Source of limitation | Demonstrated case |
+| --- | --- |
+| Time partition | Legacy review windows and request-time replay disagreed at the first differing step. A controller refusal must also leave the final integration edge intact |
+| Conservative certificate | Three historical peg intervals had unresolved swept bounds at 2.5 ms. Bounded refinement established a positive margin locally |
+| MODEL mechanics | The exit launch and rear landing persist on finer meshes. The rider reaches the active power cap and exceeds its travel budget |
+| Carrier and line control | The archived H41 prefix drives all four fresh states into the chassis-ground envelope. B615 exhausts boundary clearance and H45 D802 refuses its forecast |
+| Execution time | The completed A225 benchmark misses 213 decision deadlines |
+
 ## Reproduction
 
 Run the Release `H26.dll` from the repository root with `SPEEDWAY_BOX2D_NO_WORLDS=1`. The executable takes `canonical-226 <checkout> <output> <mode> [arguments]`. The focused modes use the preserved #224 and #225 assets already in the repository.
@@ -146,7 +156,7 @@ Run the Release `H26.dll` from the repository root with `SPEEDWAY_BOX2D_NO_WORLD
 | `legacy` | Recorded-state and original-window probes for the twelve comparisons |
 | `determinism` | Three fixed-grid root runs with schedule, checkpoint and serialization checks |
 | `align` | Declared-review tests of archived A225 and B615 |
-| `process` | Replay a specified `*-process-input.json.gz` in a fresh process |
+| `process` | Replay a specified `*-process-input.json.gz` in a fresh process. Add `motion` to export the verified four-lap telemetry |
 | `ground`, `airborne`, `matched` | Local mechanical reproductions with their original safety gates |
 | `perturb` | Perturb B615 near 307 m by default. Pass `270` and a distinct output directory for the exit comparison |
 | `feedback`, `qualify` | Fixed-grid feedback and historical qualification diagnostics |
