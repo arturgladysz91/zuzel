@@ -152,16 +152,31 @@ internal static partial class Study191
             var online = Digest46(lab, g, clock, run);
             var replay = Digest46(lab, g, clock, exact);
             bool equal = SameMotion46(online, replay);
-            Save(path, new
+            var receipt = new
             {
                 p, Clock = clock, ControllerStop = controllerStop, Anchor = anchor, Source = input.Seed, online, replay, equal,
                 run.Motion.Tape, run.Schedule, run.Decisions, Timing = Timing44(run.Decisions),
                 run.ControllerCpu, run.IntegrationCpu, run.SweepRetries, Balance = Balance46(f, g),
                 Position = RiderHistory45(lab, g, run.Motion, 16), Checkpoints = SeamStates45(lab, g, run.Motion),
                 Rejected = DescribeRejection45(g, run.Rejected)
-            }, true);
+            };
+            if (supportRecheck)
+            {
+                string filename = key + ".json.gz";
+                PublishSupportEvidence46(output, filename, temporary => Save(Path.Combine(temporary, filename), receipt, true));
+                var stored = Read199<DeclaredReceipt46>(path);
+                if (stored != new DeclaredReceipt46(p, online, replay, equal))
+                    throw new InvalidOperationException($"Recomputed support case {key} differs from its stored receipt.");
+            }
+            else Save(path, receipt, true);
             if (equal && f.Final.Distance >= Four45 - .001)
-                WriteEvidence39(lab, output, key + "-four", g, input.Seed, run.Motion.Tape, f);
+            {
+                string motion = key + "-four";
+                if (supportRecheck)
+                    PublishSupportEvidence46(output, motion + ".json.gz", temporary =>
+                        WriteEvidence39(lab, temporary, motion, g, input.Seed, run.Motion.Tape, f));
+                else WriteEvidence39(lab, output, motion, g, input.Seed, run.Motion.Tape, f);
+            }
             Console.WriteLine($"{key}: {f.Final.Distance:F3} m, exact {equal}, {f.Stop}");
             return Outcome(p, online, replay, equal);
         }).ToArray();
@@ -208,6 +223,26 @@ internal static partial class Study191
 
     private static double? ControllerStop46(CanonicalRun46 run) =>
         run.Decisions.LastOrDefault()?.Refusal is null ? null : run.Motion.Flight.Final.State.Time;
+
+    private static void PublishSupportEvidence46(string output, string filename, Action<string> write)
+    {
+        string destination = Path.Combine(output, filename);
+        if (File.Exists(destination)) return;
+        string temporary = Path.Combine(output, $".support-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(temporary);
+        string staged = Path.Combine(temporary, filename);
+        try
+        {
+            write(temporary);
+            try { File.Move(staged, destination); }
+            catch (IOException) when (File.Exists(destination)) { }
+        }
+        finally
+        {
+            File.Delete(staged);
+            Directory.Delete(temporary);
+        }
+    }
 
     private static bool SameMotion46(RunDigest46 a, RunDigest46 b) =>
         a.States == b.States && a.Schedule == b.Schedule && a.Dynamics == b.Dynamics && a.End == b.End;

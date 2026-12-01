@@ -185,6 +185,9 @@ def verify(root):
     assert benchmark["PhysicalReactionSeconds"] == .05
     support = load(root / "historical-support-summary.json")["Results"]
     assert len(support) == 20 and len({r["Policy"]["Name"] for r in support}) == 20
+    support_246 = next(r for r in support if r["Policy"]["Name"] == "historical-support-246")
+    independent_246 = load(root / "historical-support-246-independent-process.json")
+    assert independent_246["Equal"] and independent_246["Result"] == support_246["online"]
     for row in nominal + support:
         name = row["Policy"]["Name"] + "-declared"
         receipt = load(root / f"{name}.json.gz")

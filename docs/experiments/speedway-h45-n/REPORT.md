@@ -118,6 +118,8 @@ The first H45 D802 replay reshaped its final interval when it clipped the clock 
 
 The evaluation froze H44 A225 before running four fresh starts. The ordering was completion of four laps and then two. For same-horizon ties it used the terminal station of the first accepted step past the marker. That small overshoot is a deterministic tie breaker and provides no evidence of pace or better stability.
 
+A separate declared-review recheck ran all 20 original #225 H44 support-screen cases that had reached four laps online. All **20/20** reached four laps plus 22 m from the same nominal equilibrium and matched their command-only root replays for every accepted step. Minimum swept margins across the set were 0.51309 m at the boundary and 2.522 mm above ground. A224 and A225 produced the same digests as their entries in the eight-policy comparison. The support screen was a nominal repeat and did not add fresh starts or change the frozen policy. Its mechanical history includes every accepted state for every case. The archived receipt for plan 246 also reproduced in a separate process and supplied its recovered history. [Support recheck](../../../data/experiments/speedway226/historical-support-summary.json) · [Plan 246 process receipt](../../../data/experiments/speedway226/historical-support-246-independent-process.json)
+
 | Fresh start | Speed offset (km/h) | Lane offset (m) | Early activation shift (ms) | Final station (m) |
 | --- | ---: | ---: | ---: | ---: |
 | A | −0.08 | −0.026 | 1.5 | +0.659 |
