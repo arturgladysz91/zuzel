@@ -1,0 +1,547 @@
+{
+  "WindowSecondsAfterActivation": 0.2,
+  "Method": "Compare frozen-state projection with sampled accepted-path curvature.",
+  "ExceedsFrozenProjection": 10,
+  "Cases": [
+    {
+      "Id": "straight-95-A-hold",
+      "InitialProjectedInwardCurvaturePerM": 0.004358207832418589,
+      "MeasuredMaxInwardCurvaturePerM": 0.002349489659349678,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "clock horizon",
+      "FinishWindow": true
+    },
+    {
+      "Id": "straight-95-A-neutral",
+      "InitialProjectedInwardCurvaturePerM": 0.004358207832418589,
+      "MeasuredMaxInwardCurvaturePerM": 0.0022907283128493485,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-95-B-gentle",
+      "InitialProjectedInwardCurvaturePerM": 0.004358207832418589,
+      "MeasuredMaxInwardCurvaturePerM": 0.0022595998119834663,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-95-B-progressive",
+      "InitialProjectedInwardCurvaturePerM": 0.004358207832418589,
+      "MeasuredMaxInwardCurvaturePerM": 0.0021868802194450524,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-95-C-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.004358207832418589,
+      "MeasuredMaxInwardCurvaturePerM": 0.0021798991468150995,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-95-C-early",
+      "InitialProjectedInwardCurvaturePerM": 0.004358207832418589,
+      "MeasuredMaxInwardCurvaturePerM": 0.002092771633226359,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-95-D-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.004358207832418589,
+      "MeasuredMaxInwardCurvaturePerM": 0.0021415591115962005,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-95-D-early",
+      "InitialProjectedInwardCurvaturePerM": 0.004358207832418589,
+      "MeasuredMaxInwardCurvaturePerM": 0.002082455069792779,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-95-E-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.004358207832418589,
+      "MeasuredMaxInwardCurvaturePerM": 0.002138822881549361,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "clock horizon",
+      "FinishWindow": true
+    },
+    {
+      "Id": "straight-95-E-early",
+      "InitialProjectedInwardCurvaturePerM": 0.004358207832418589,
+      "MeasuredMaxInwardCurvaturePerM": 0.0020902073780818234,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "clock horizon",
+      "FinishWindow": true
+    },
+    {
+      "Id": "straight-100-A-hold",
+      "InitialProjectedInwardCurvaturePerM": 0.0031825311054744874,
+      "MeasuredMaxInwardCurvaturePerM": 0.0015640816202412747,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-100-A-neutral",
+      "InitialProjectedInwardCurvaturePerM": 0.0031825311054744874,
+      "MeasuredMaxInwardCurvaturePerM": 0.002005837719360845,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-100-B-gentle",
+      "InitialProjectedInwardCurvaturePerM": 0.0031825311054744874,
+      "MeasuredMaxInwardCurvaturePerM": 0.0015089287401855043,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-100-B-progressive",
+      "InitialProjectedInwardCurvaturePerM": 0.0031825311054744874,
+      "MeasuredMaxInwardCurvaturePerM": 0.0014580944731565854,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-100-C-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.0031825311054744874,
+      "MeasuredMaxInwardCurvaturePerM": 0.001494343338393005,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-100-C-early",
+      "InitialProjectedInwardCurvaturePerM": 0.0031825311054744874,
+      "MeasuredMaxInwardCurvaturePerM": 0.0014283949930304028,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-100-D-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.0031825311054744874,
+      "MeasuredMaxInwardCurvaturePerM": 0.0015025195851538396,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "clock horizon",
+      "FinishWindow": true
+    },
+    {
+      "Id": "straight-100-D-early",
+      "InitialProjectedInwardCurvaturePerM": 0.0031825311054744874,
+      "MeasuredMaxInwardCurvaturePerM": 0.0014562698954376024,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "clock horizon",
+      "FinishWindow": true
+    },
+    {
+      "Id": "straight-100-E-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.0031825311054744874,
+      "MeasuredMaxInwardCurvaturePerM": 0.0021194724697071606,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "clock horizon",
+      "FinishWindow": true
+    },
+    {
+      "Id": "straight-100-E-early",
+      "InitialProjectedInwardCurvaturePerM": 0.0031825311054744874,
+      "MeasuredMaxInwardCurvaturePerM": 0.0016530718328010047,
+      "SampleCount": 10,
+      "ExceedsFrozenProjection": false,
+      "Stop": "clock horizon",
+      "FinishWindow": true
+    },
+    {
+      "Id": "straight-105-A-hold",
+      "InitialProjectedInwardCurvaturePerM": 0.0034962942403393583,
+      "MeasuredMaxInwardCurvaturePerM": 0.00339223389270449,
+      "SampleCount": 17,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-105-A-neutral",
+      "InitialProjectedInwardCurvaturePerM": 0.0034962942403393583,
+      "MeasuredMaxInwardCurvaturePerM": 0.0024757495521464876,
+      "SampleCount": 12,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-105-B-gentle",
+      "InitialProjectedInwardCurvaturePerM": 0.0034962942403393583,
+      "MeasuredMaxInwardCurvaturePerM": 0.003297545610002116,
+      "SampleCount": 16,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-105-B-progressive",
+      "InitialProjectedInwardCurvaturePerM": 0.0034962942403393583,
+      "MeasuredMaxInwardCurvaturePerM": 0.0034500996042228817,
+      "SampleCount": 14,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-105-C-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.0034962942403393583,
+      "MeasuredMaxInwardCurvaturePerM": 0.003125575675701633,
+      "SampleCount": 19,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-105-C-early",
+      "InitialProjectedInwardCurvaturePerM": 0.0034962942403393583,
+      "MeasuredMaxInwardCurvaturePerM": 0.002961383923595708,
+      "SampleCount": 17,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-105-D-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.0034962942403393583,
+      "MeasuredMaxInwardCurvaturePerM": 0.002915527050563367,
+      "SampleCount": 17,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-105-D-early",
+      "InitialProjectedInwardCurvaturePerM": 0.0034962942403393583,
+      "MeasuredMaxInwardCurvaturePerM": 0.0026627206430437445,
+      "SampleCount": 14,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-105-E-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.0034962942403393583,
+      "MeasuredMaxInwardCurvaturePerM": 0.002698433862837866,
+      "SampleCount": 17,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-105-E-early",
+      "InitialProjectedInwardCurvaturePerM": 0.0034962942403393583,
+      "MeasuredMaxInwardCurvaturePerM": 0.002607836548540251,
+      "SampleCount": 17,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-110-A-hold",
+      "InitialProjectedInwardCurvaturePerM": 0.003980471272839895,
+      "MeasuredMaxInwardCurvaturePerM": 0.002111673497798046,
+      "SampleCount": 12,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-110-A-neutral",
+      "InitialProjectedInwardCurvaturePerM": 0.003980471272839895,
+      "MeasuredMaxInwardCurvaturePerM": 0.0027824350625763527,
+      "SampleCount": 12,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-110-B-gentle",
+      "InitialProjectedInwardCurvaturePerM": 0.003980471272839895,
+      "MeasuredMaxInwardCurvaturePerM": 0.0020545050139141635,
+      "SampleCount": 12,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-110-B-progressive",
+      "InitialProjectedInwardCurvaturePerM": 0.003980471272839895,
+      "MeasuredMaxInwardCurvaturePerM": 0.002023311658726959,
+      "SampleCount": 12,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-110-C-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.003980471272839895,
+      "MeasuredMaxInwardCurvaturePerM": 0.002053624719234754,
+      "SampleCount": 12,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-110-C-early",
+      "InitialProjectedInwardCurvaturePerM": 0.003980471272839895,
+      "MeasuredMaxInwardCurvaturePerM": 0.001983467407008889,
+      "SampleCount": 12,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-110-D-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.003980471272839895,
+      "MeasuredMaxInwardCurvaturePerM": 0.002055751142124524,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-110-D-early",
+      "InitialProjectedInwardCurvaturePerM": 0.003980471272839895,
+      "MeasuredMaxInwardCurvaturePerM": 0.0020109591541951767,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "sideslip envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-110-E-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.003980471272839895,
+      "MeasuredMaxInwardCurvaturePerM": 0.0021286555611990912,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "clock horizon",
+      "FinishWindow": true
+    },
+    {
+      "Id": "straight-110-E-early",
+      "InitialProjectedInwardCurvaturePerM": 0.003980471272839895,
+      "MeasuredMaxInwardCurvaturePerM": 0.002037634497354849,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "clock horizon",
+      "FinishWindow": true
+    },
+    {
+      "Id": "straight-115-A-hold",
+      "InitialProjectedInwardCurvaturePerM": 0.00418866059556048,
+      "MeasuredMaxInwardCurvaturePerM": 0.008198019435820172,
+      "SampleCount": 20,
+      "ExceedsFrozenProjection": true,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-115-A-neutral",
+      "InitialProjectedInwardCurvaturePerM": 0.00418866059556048,
+      "MeasuredMaxInwardCurvaturePerM": 0.005456033031615883,
+      "SampleCount": 20,
+      "ExceedsFrozenProjection": true,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-115-B-gentle",
+      "InitialProjectedInwardCurvaturePerM": 0.00418866059556048,
+      "MeasuredMaxInwardCurvaturePerM": 0.0077378677162254295,
+      "SampleCount": 20,
+      "ExceedsFrozenProjection": true,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-115-B-progressive",
+      "InitialProjectedInwardCurvaturePerM": 0.00418866059556048,
+      "MeasuredMaxInwardCurvaturePerM": 0.0072696353723894205,
+      "SampleCount": 20,
+      "ExceedsFrozenProjection": true,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-115-C-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.00418866059556048,
+      "MeasuredMaxInwardCurvaturePerM": 0.007197603035046345,
+      "SampleCount": 20,
+      "ExceedsFrozenProjection": true,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-115-C-early",
+      "InitialProjectedInwardCurvaturePerM": 0.00418866059556048,
+      "MeasuredMaxInwardCurvaturePerM": 0.006551980457581272,
+      "SampleCount": 20,
+      "ExceedsFrozenProjection": true,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-115-D-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.00418866059556048,
+      "MeasuredMaxInwardCurvaturePerM": 0.00675264465934059,
+      "SampleCount": 20,
+      "ExceedsFrozenProjection": true,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-115-D-early",
+      "InitialProjectedInwardCurvaturePerM": 0.00418866059556048,
+      "MeasuredMaxInwardCurvaturePerM": 0.006258969431675746,
+      "SampleCount": 20,
+      "ExceedsFrozenProjection": true,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-115-E-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.00418866059556048,
+      "MeasuredMaxInwardCurvaturePerM": 0.006496462181488606,
+      "SampleCount": 20,
+      "ExceedsFrozenProjection": true,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-115-E-early",
+      "InitialProjectedInwardCurvaturePerM": 0.00418866059556048,
+      "MeasuredMaxInwardCurvaturePerM": 0.006201754300383387,
+      "SampleCount": 20,
+      "ExceedsFrozenProjection": true,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-120-A-hold",
+      "InitialProjectedInwardCurvaturePerM": 0.006102407629910374,
+      "MeasuredMaxInwardCurvaturePerM": 0.002327616396495524,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-120-A-neutral",
+      "InitialProjectedInwardCurvaturePerM": 0.006102407629910374,
+      "MeasuredMaxInwardCurvaturePerM": 0.002338536677621785,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-120-B-gentle",
+      "InitialProjectedInwardCurvaturePerM": 0.006102407629910374,
+      "MeasuredMaxInwardCurvaturePerM": 0.0023099274004987,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-120-B-progressive",
+      "InitialProjectedInwardCurvaturePerM": 0.006102407629910374,
+      "MeasuredMaxInwardCurvaturePerM": 0.0023166331129510632,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-120-C-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.006102407629910374,
+      "MeasuredMaxInwardCurvaturePerM": 0.0023162094098275045,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-120-C-early",
+      "InitialProjectedInwardCurvaturePerM": 0.006102407629910374,
+      "MeasuredMaxInwardCurvaturePerM": 0.0023160332455921372,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-120-D-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.006102407629910374,
+      "MeasuredMaxInwardCurvaturePerM": 0.002294252118661782,
+      "SampleCount": 11,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-120-D-early",
+      "InitialProjectedInwardCurvaturePerM": 0.006102407629910374,
+      "MeasuredMaxInwardCurvaturePerM": 0.002315469732624649,
+      "SampleCount": 12,
+      "ExceedsFrozenProjection": false,
+      "Stop": "chassis-ground envelope",
+      "FinishWindow": false
+    },
+    {
+      "Id": "straight-120-E-shallow",
+      "InitialProjectedInwardCurvaturePerM": 0.006102407629910374,
+      "MeasuredMaxInwardCurvaturePerM": 0.002315201747574692,
+      "SampleCount": 14,
+      "ExceedsFrozenProjection": false,
+      "Stop": "clock horizon",
+      "FinishWindow": true
+    },
+    {
+      "Id": "straight-120-E-early",
+      "InitialProjectedInwardCurvaturePerM": 0.006102407629910374,
+      "MeasuredMaxInwardCurvaturePerM": 0.002315201747574692,
+      "SampleCount": 13,
+      "ExceedsFrozenProjection": false,
+      "Stop": "clock horizon",
+      "FinishWindow": true
+    }
+  ]
+}

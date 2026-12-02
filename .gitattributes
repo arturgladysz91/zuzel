@@ -1,5 +1,6 @@
 # Preserve the audited behavior evidence blob verbatim on every checkout.
 /docs/calibration/trajectory-intent-evaluation.json -text
+/data/experiments/speedway229/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
 # Keep #92 evidence bytes and native Windows line endings identical to its SHA-256 manifest.
 /docs/experiments/full-heat-and-solo-validation/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
 # Freeze the #93 bounded audit evidence with its native line endings as well.

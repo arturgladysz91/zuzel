@@ -23,7 +23,8 @@ internal static partial class Study191
 
     private static CanonicalRun46 Run48(Lab38 lab, Geometry215 g, Plan45 basis, Start47 start, Plan48 policy,
         Envelope48 envelope, double finish, List<AuthoritySample48>? audit = null,
-        Func<Checkpoint38, Forces215?, Plan48>? periodic = null)
+        Func<Checkpoint38, Forces215?, Plan48>? periodic = null,
+        Func<ReferenceContext44, RollReference36, RollReference36>? intervention = null)
     {
         var clock = start.Clock with { FinishMeters = finish };
         var world = new Propagator46(lab, g, clock, start.Seed);
@@ -72,6 +73,11 @@ internal static partial class Study191
                         Guidance48.Legacy or Guidance48.CoastOnly => null,
                         _ => (c, r) => Reachable48(lab, g, basis, active, envelope, forces, guide, c, r, audit)
                     };
+                if (intervention is not null)
+                {
+                    var originalAdjustment = adjust;
+                    adjust = (c, r) => intervention(c, originalAdjustment?.Invoke(c, r) ?? r);
+                }
                 var decision = Choose44(lab, g, world.Model, H36Footprint, at, forces, queue, current, basis,
                     customLine: guide, customReference: adjust);
                 world.DecisionCpu += ThreadTicks43() - cpu;
