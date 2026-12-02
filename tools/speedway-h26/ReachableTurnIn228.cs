@@ -24,7 +24,8 @@ internal static partial class Study191
     private static CanonicalRun46 Run48(Lab38 lab, Geometry215 g, Plan45 basis, Start47 start, Plan48 policy,
         Envelope48 envelope, double finish, List<AuthoritySample48>? audit = null,
         Func<Checkpoint38, Forces215?, Plan48>? periodic = null,
-        Func<ReferenceContext44, RollReference36, RollReference36>? intervention = null)
+        Func<ReferenceContext44, RollReference36, RollReference36>? intervention = null,
+        Func<Checkpoint38, Plan48, Func<double, double>>? outsideLine = null)
     {
         var clock = start.Clock with { FinishMeters = finish };
         var world = new Propagator46(lab, g, clock, start.Seed);
@@ -44,7 +45,7 @@ internal static partial class Study191
                 var p = active.Guide;
                 var route = basis.Route with { PreviewMeters = basis.Route.PreviewMeters + p.Preview,
                     LeadMeters = basis.Route.LeadMeters + p.Lead, Damping = basis.Route.Damping + p.Damping };
-                Func<double, double>? custom = p.Line is { } line ? s => Lane48(lab, basis, p, line, s) : null;
+                Func<double, double>? custom = outsideLine?.Invoke(at, active) ?? (p.Line is { } line ? s => Lane48(lab, basis, p, line, s) : null);
                 double transfer = 1;
                 var current = route;
                 if (policy.Guide.Opening is { } op)
