@@ -25,6 +25,26 @@ def columns(rows):
     return {key: np.asarray([r[key] for r in rows]) for key in rows[0] if isinstance(rows[0][key], (int, float))}
 
 
+def drive_by_sector(witness):
+    window = witness["Trial"]["Window"]
+    sectors = ("Previous bend", "Ordinary straight", "Entry to apex", "Apex to exit", "Next 22 m")
+    endpoints = [window[k] for k in ("Exit", "Entry", "Apex", "NextExit")]
+    results = {name: {"Seconds": 0.0, "IntegratedDrive": 0.0, "FullDriveSeconds": 0.0} for name in sectors}
+    samples = [{"After": witness["Tape"]["Seed"]["State"], "Station": window["Start"]}]
+    samples.extend(witness["AcceptedStates"])
+    for before, after in zip(samples, samples[1:]):
+        dt = after["After"]["Time"] - before["After"]["Time"]
+        station = (before["Station"] + after["Station"]) / 2
+        sector = sectors[sum(station >= end for end in endpoints)]
+        drive = before["After"]["Command"]["Bike"]["Drive"]
+        results[sector]["Seconds"] += dt
+        results[sector]["IntegratedDrive"] += drive * dt
+        results[sector]["FullDriveSeconds"] += dt if drive >= .999 else 0
+    for sector in results.values():
+        sector["MeanActiveDrive"] = sector.pop("IntegratedDrive") / sector["Seconds"]
+    return results
+
+
 def forces(out):
     data = load(out / "force-envelope.json")
     good = [x for x in data["Cases"] if x["Along"] is not None and x["ActiveSeconds"] >= .15]
@@ -45,9 +65,9 @@ def forces(out):
 
 
 def stages(out, track):
-    turn, whole = (load(out / f"{name}.json")["Results"] for name in ("turn-in", "whole"))
+    groups = {name: load(out / f"{name}.json")["Results"] for name in ("turn-in", "whole", "linked", "recovery")}
     comparison = {}
-    for label, study in (("turn-in", turn), ("whole", whole)):
+    for label, study in groups.items():
         complete = [x for x in study if x["Metrics"]["Completed"]]
         peak = [x for x in study if x["Metrics"]["PeakKph"] is not None]
         comparison[label] = {"Tests": len(study), "Complete": len(complete),
@@ -57,11 +77,17 @@ def stages(out, track):
                                                                key=lambda x: x["Metrics"]["Seconds"], default=None),
                                                 "Count": sum(x["Source"] == name for x in study)}
                                          for name in sorted({x["Source"] for x in study})}}
+    best_recovery = min((row for row in groups["recovery"] if row["Metrics"]["Completed"]),
+                        key=lambda row: row["Metrics"]["Seconds"])
+    recovery_id = best_recovery["Plan"]["Id"]
+    recovery = load(out / f"{recovery_id}-replay.json.gz")
+    comparison["recovery"]["BestComplete"] = best_recovery
+    comparison["recovery"]["ActiveDriveBySector"] = drive_by_sector(recovery)
     write(out / "comparison.json", comparison)
     baseline = load(out / "apex-onset-30-reference.json.gz")["Profile"]
     paths = [("#227 C onset-30", baseline, 416.1681249141693)]
     chosen = {}
-    for name in ("whole", "turn-in"):
+    for name in ("whole", "turn-in", "linked", "recovery"):
         selected = comparison[name]
         if selected["HighestComplete"] is not None:
             row = selected["HighestComplete"]
@@ -73,9 +99,12 @@ def stages(out, track):
     seed = comparison["whole"]["Sources"].get("matched prior apex", {}).get("Fastest")
     if seed is not None:
         chosen[seed["Plan"]["Id"]] = seed
+    chosen[recovery_id] = best_recovery
     for name, row in chosen.items():
         archive = load(out / f"{name}-replay.json.gz")
         paths.append((f"{name} · {'complete' if row['Metrics']['Completed'] else 'stopped'}", archive["Profile"], row["Window"]["Exit"]))
+    slide = load(out / "turn-120-08-exact-process.json.gz")
+    paths.append(("turn-120-08 · slide, recovery refused", slide["Profile"], slide["Trial"]["Window"]["Exit"]))
 
     roads = columns(load(track)["Geometry"])
     fig, axes = plt.subplots(2, 2, figsize=(13, 9), layout="constrained")
@@ -84,7 +113,7 @@ def stages(out, track):
         xy.plot(roads[side+"X"], roads[side+"Y"], lw=.75, color="#888888")
     for j, (name, path, exit_station) in enumerate(paths):
         row = columns(path)
-        color = plt.get_cmap("tab10")(j)
+        color = plt.get_cmap("tab20")(j % 20)
         xy.plot(row["X"], row["Y"], lw=1.5, color=color, label=name)
         x = row["Station"] - exit_station
         speeds.plot(x, row["Kph"], lw=1.4, color=color)

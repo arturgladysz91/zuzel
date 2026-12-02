@@ -27,8 +27,11 @@ internal static partial class Study191
             case "turn-in": Search48(lab, geometry, basis, output, "turn-in"); break;
             case "whole": Search48(lab, geometry, basis, output, "whole"); break;
             case "linked": Linked48(lab, geometry, basis, output); break;
+            case "recovery": Recovery48(lab, geometry, basis, output); break;
+            case "periodic": Periodic48(lab, geometry, basis, output); break;
+            case "trial": TrialReplay48(lab, geometry, output, arguments.Skip(1).ToArray()); break;
             case "transfer": Transfer48(lab, geometry, basis, output); break;
-            default: throw new ArgumentException("Use references, forces, runtime, turn-in, whole, linked or transfer.");
+            default: throw new ArgumentException("Use references, forces, runtime, turn-in, whole, linked, recovery, periodic, trial or transfer.");
         }
     }
 
@@ -131,5 +134,19 @@ internal static partial class Study191
             Complete = run.Motion.Flight.Final.Distance >= Four45, Timing = Timing44(run.Decisions),
             run.ControllerCpu, run.IntegrationCpu, Digest = digest });
         if (!match) throw new InvalidOperationException("Single-worker baseline differs from #227.");
+    }
+
+    private static void TrialReplay48(Lab38 lab, Geometry215 g, string output, string[] paths)
+    {
+        foreach (string path in paths)
+        {
+            var archive = Read199<TrialArchive48>(path);
+            var run = Replay48(lab, g, archive.Tape, schedule: true);
+            Save(Path.Combine(output, archive.Trial.Plan.Id + "-exact-process.json.gz"), new
+            {
+                archive.Trial, archive.Tape, Replay = Digest46(lab, g, archive.Tape.Clock, run), Exact = true,
+                Profile = ProfileLine47(lab, g, run), archive.Rejected
+            }, true);
+        }
     }
 }

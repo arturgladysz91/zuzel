@@ -22,15 +22,12 @@ internal static partial class Study191
         double Deceleration, double DesiredKph, double VelocityError, double FrontNormal, double Slip, float Drive);
 
     private static CanonicalRun46 Run48(Lab38 lab, Geometry215 g, Plan45 basis, Start47 start, Plan48 policy,
-        Envelope48 envelope, double finish, List<AuthoritySample48>? audit = null)
+        Envelope48 envelope, double finish, List<AuthoritySample48>? audit = null,
+        Func<Checkpoint38, Forces215?, Plan48>? periodic = null)
     {
         var clock = start.Clock with { FinishMeters = finish };
         var world = new Propagator46(lab, g, clock, start.Seed);
         var queue = start.Queue;
-        var p = policy.Guide;
-        var route = basis.Route with { PreviewMeters = basis.Route.PreviewMeters + p.Preview,
-            LeadMeters = basis.Route.LeadMeters + p.Lead, Damping = basis.Route.Damping + p.Damping };
-        Func<double, double>? custom = p.Line is { } line ? s => Lane48(lab, basis, p, line, s) : null;
         double tick = Review47(start.ReviewAnchor, start.Seed.State.Time);
         long slot = (long)Math.Round((tick - start.ReviewAnchor) / Cadence38);
         double? ready = null;
@@ -42,9 +39,14 @@ internal static partial class Study191
                 if (Math.Abs(at.State.Time - tick) > ReviewTolerance46) throw new InvalidOperationException("Review edge crossed.");
                 long cpu = ThreadTicks43(), wall = Stopwatch.GetTimestamp();
                 var forces = world.Rows.LastOrDefault()?.Forces ?? start.Last;
+                var active = periodic?.Invoke(at, forces) ?? policy;
+                var p = active.Guide;
+                var route = basis.Route with { PreviewMeters = basis.Route.PreviewMeters + p.Preview,
+                    LeadMeters = basis.Route.LeadMeters + p.Lead, Damping = basis.Route.Damping + p.Damping };
+                Func<double, double>? custom = p.Line is { } line ? s => Lane48(lab, basis, p, line, s) : null;
                 double transfer = 1;
                 var current = route;
-                if (p.Opening is { } op)
+                if (policy.Guide.Opening is { } op)
                 {
                     var road = lab.Course.Mark(at.State, g).Road;
                     double offsetError = Math.Abs(Difference38(Heading38(at.State), road.Heading));
@@ -62,13 +64,13 @@ internal static partial class Study191
                 Func<double, double>? guide = custom is null || transfer == 0 ? null : transfer >= 1 ? custom :
                     s => (1 - transfer) * Lane44(lab, basis.Route, s) + transfer * custom(s);
                 Func<ReferenceContext44, RollReference36, RollReference36>? adjust = transfer < 1 ? null :
-                    policy.Mode switch
+                    active.Mode switch
                     {
                         Guidance48.Legacy when p.Drive is { } drive => (c, r) => Acceleration47(lab, g, drive, c, r),
                         Guidance48.CoastOnly when p.Drive is { } original => (c, r) => Acceleration47(lab, g,
                             original with { Coast = MeasuredCoast48(envelope, c.Body.Speed * 3.6, original.Coast) }, c, r),
                         Guidance48.Legacy or Guidance48.CoastOnly => null,
-                        _ => (c, r) => Reachable48(lab, g, basis, policy, envelope, forces, guide, c, r, audit)
+                        _ => (c, r) => Reachable48(lab, g, basis, active, envelope, forces, guide, c, r, audit)
                     };
                 var decision = Choose44(lab, g, world.Model, H36Footprint, at, forces, queue, current, basis,
                     customLine: guide, customReference: adjust);

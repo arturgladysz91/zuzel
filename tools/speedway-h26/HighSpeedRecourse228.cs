@@ -58,7 +58,21 @@ internal static partial class Study191
             Console.WriteLine($"{id}: {entry.Trial.Metrics.End:F2} m, peak {entry.Trial.Metrics.PeakKph:F2}, {entry.Trial.Metrics.Stop}");
             return entry.Trial;
         }).ToArray();
-        Save(Path.Combine(output, "linked.json"), new Stage48("linked", cases));
+        CompleteRecourse48(lab, g, output, "linked", directory, cases);
+
+        void ValidateJoin(Checkpoint38 state)
+        {
+            var flight = source.Motion.Flight;
+            int i = Array.FindIndex(flight.Steps, step => step.After.Time == state.State.Time);
+            if (i < 0 || flight.Steps[i].After != state.State || flight.Distances[i] != state.Distance)
+                throw new InvalidOperationException("The earlier root does not reproduce the archived fast approach.");
+        }
+    }
+
+    private static void CompleteRecourse48(Lab38 lab, Geometry215 g, string output, string stage, string directory,
+        ScreenEntry48[] cases)
+    {
+        Save(Path.Combine(output, stage + ".json"), new Stage48(stage, cases));
         var fastest = cases.Where(x => x.Metrics.Completed).OrderBy(x => x.Metrics.Seconds).FirstOrDefault();
         var highest = cases.Where(x => x.Metrics.Completed).OrderByDescending(x => x.Metrics.PeakKph).FirstOrDefault();
         var diagnostic = cases.Where(x => !x.Metrics.Completed).MaxBy(x => x.Metrics.PeakKph);
@@ -71,15 +85,7 @@ internal static partial class Study191
                 AcceptedStates = run.Motion.Flight.Steps.Select((r, i) => new { r.After, Station = run.Motion.Flight.Distances[i] }) }, true);
             return new { trial.Plan.Id, trial.Source, trial.Metrics.Completed, trial.Metrics.PeakKph, trial.Metrics.Seconds };
         }).ToArray();
-        Save(Path.Combine(output, "linked-promoted.json"), promoted);
-
-        void ValidateJoin(Checkpoint38 state)
-        {
-            var flight = source.Motion.Flight;
-            int i = Array.FindIndex(flight.Steps, step => step.After.Time == state.State.Time);
-            if (i < 0 || flight.Steps[i].After != state.State || flight.Distances[i] != state.Distance)
-                throw new InvalidOperationException("The earlier root does not reproduce the archived fast approach.");
-        }
+        Save(Path.Combine(output, stage + "-promoted.json"), promoted);
     }
 
     private static (double Boundary, double Ground)[] PrefixMinima48(Lab38 lab, Geometry215 g, Flight38 f, int start)
