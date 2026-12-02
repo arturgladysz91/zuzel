@@ -20,12 +20,15 @@ internal static partial class Study191
     private sealed record Stage48(string Stage, ScreenEntry48[] Results);
     private sealed record AuthoritySample48(double Station, double Kph, double Inward, double DemandInward,
         double Deceleration, double DesiredKph, double VelocityError, double FrontNormal, double Slip, float Drive);
+    private sealed record DriveOffer48(int Rescue, float Base, float Inherited, float Final, double BaseKph, double InheritedKph);
+    private sealed record DriveReview48(StateDecision44 Issued, float ActiveBefore, PaceAudit45[] Pace, DriveOffer48[] Offers);
 
     private static CanonicalRun46 Run48(Lab38 lab, Geometry215 g, Plan45 basis, Start47 start, Plan48 policy,
         Envelope48 envelope, double finish, List<AuthoritySample48>? audit = null,
         Func<Checkpoint38, Forces215?, Plan48>? periodic = null,
         Func<ReferenceContext44, RollReference36, RollReference36>? intervention = null,
-        Func<Checkpoint38, Plan48, Func<double, double>>? outsideLine = null)
+        Func<Checkpoint38, Plan48, Func<double, double>>? outsideLine = null,
+        Action<DriveReview48>? driveAudit = null)
     {
         var clock = start.Clock with { FinishMeters = finish };
         var world = new Propagator46(lab, g, clock, start.Seed);
@@ -74,15 +77,24 @@ internal static partial class Study191
                         Guidance48.Legacy or Guidance48.CoastOnly => null,
                         _ => (c, r) => Reachable48(lab, g, basis, active, envelope, forces, guide, c, r, audit)
                     };
-                if (intervention is not null)
+                List<DriveOffer48>? offers = driveAudit is null ? null : [];
+                List<PaceAudit45>? pace = driveAudit is null ? null : [];
+                if (intervention is not null || driveAudit is not null)
                 {
                     var originalAdjustment = adjust;
-                    adjust = (c, r) => intervention(c, originalAdjustment?.Invoke(c, r) ?? r);
+                    adjust = (c, r) =>
+                    {
+                        var inherited = originalAdjustment?.Invoke(c, r) ?? r;
+                        var final = intervention?.Invoke(c, inherited) ?? inherited;
+                        offers?.Add(new(c.Rescue, r.Drive, inherited.Drive, final.Drive, r.SpeedTargetKph, inherited.SpeedTargetKph));
+                        return final;
+                    };
                 }
                 var decision = Choose44(lab, g, world.Model, H36Footprint, at, forces, queue, current, basis,
-                    customLine: guide, customReference: adjust);
+                    audit: pace is null ? null : pace.Add, customLine: guide, customReference: adjust);
                 world.DecisionCpu += ThreadTicks43() - cpu;
                 world.Decisions.Add(decision.Note with { Milliseconds = Stopwatch.GetElapsedTime(wall).TotalMilliseconds });
+                if (driveAudit is not null) driveAudit(new(decision.Note, at.State.Command.Bike.Drive, pace!.ToArray(), offers!.ToArray()));
                 if (decision.Command is not { } command)
                 {
                     world.Stop = decision.Note.Refusal ?? "controller refusal";

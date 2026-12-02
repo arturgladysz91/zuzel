@@ -24,7 +24,13 @@ internal static partial class Study191
         var basis = Guides46(lab).Single(p => p.Name == "H44-A225").Route;
         var envelope = ReadPlain214<Envelope48>(Source46(lab, 228, "force-envelope.json"));
         var verb = arguments.FirstOrDefault();
-        if (verb == "repeat")
+        if (verb == "audit")
+        {
+            var plans = arguments.Skip(1).Select(path => Read199<JsonElement>(path).GetProperty("Result")
+                .GetProperty("Plan").Deserialize<Plan230>(Json)!).ToArray();
+            Screen(plans, repeat: false, auditDrive: true);
+        }
+        else if (verb == "repeat")
         {
             var seeds = arguments.Skip(1).SelectMany(path => ReadPlain214<Trial230[]>(path))
                 .Where(p => p.Plan is not null && p.Metrics.Completed && p.Plan.Technique != "Anchor control")
@@ -93,7 +99,7 @@ internal static partial class Study191
         else if (verb == "screen") Screen(OutsidePlans230(), repeat: false);
         else throw new ArgumentException("Use screen, refine, anchor, focus <screen.json>, isolate <screen.json> or repeat <screen.json> ...");
 
-        void Screen(Plan230[] proposals, bool repeat)
+        void Screen(Plan230[] proposals, bool repeat, bool auditDrive = false)
         {
             var control = Replay48(lab, g, original.Tape, schedule: true);
             var flight = control.Motion.Flight;
@@ -121,8 +127,12 @@ internal static partial class Study191
                     Lateral = p.Lateral, ExitTarget = 89, ExitLead = 21 } : turn.Trial.Plan with { Id = p.Id };
                 double baseOffset(double station) => offsets[Index43(flight.Distances, station)];
                 bool zero = p.Technique == "Anchor control";
+                var audits = new List<DriveReview48>();
+                var caps = new List<object>();
                 var suffix = Run48(lab, g, basis, start with { Clock = clock }, policy, envelope, finish,
-                    periodic: p.AnchorGuide ? Recovery : null, intervention: zero ? null : Drive, outsideLine: zero ? null : Line);
+                    periodic: p.AnchorGuide ? Recovery : null, intervention: zero ? null : Drive, outsideLine: zero ? null : Line,
+                    driveAudit: auditDrive ? audits.Add : null);
+                if (auditDrive) Save(Path.Combine(output, p.Id + ".drive-audit.json"), new { p, Reviews = audits, OutsideCaps = caps });
                 var prefixMargin = (Math.Min(minima[cut].Boundary, H36Footprint.Clearance(lab.Track, g, root.State)),
                     Math.Min(minima[cut].Ground, H36Footprint.GroundMargin(g, root.State)));
                 var combined = Join48(control, suffix, root, 0, cut + 1, prefixMargin);
@@ -233,8 +243,12 @@ internal static partial class Study191
                         double gap = Frame.PhysicalWidthMeters(c.Body.Road) - 1 - c.Body.Road.OffsetMeters;
                         double outward = -Math.Sin(Difference38(Heading38(c.State), c.Body.Road.Heading)) * c.Body.Speed;
                         if (outward > .20 && gap - outward * .28 < 1.15)
+                        {
+                            if (auditDrive) caps.Add(new { c.State.Time, c.Station, c.Rescue, Gap = gap, Outward = outward,
+                                PriorDrive = current.Drive, Ceiling = .24 });
                             current = current with { Drive = Math.Min(current.Drive, .24f),
                                 Roll = Math.Clamp(Math.Min(current.Roll, -.15 - .17 * outward), c.Floor, .43) };
+                        }
                     }
                     double toTurn = straight - cycle;
                     if (toTurn > p.TurnInMeters || toTurn < -22) return current;

@@ -87,6 +87,24 @@ public sealed class RacingLineGeometry
             return minimum;
         }
     }
+
+    /// <summary>Outer-edge component of the canonical projected capsule clearance.</summary>
+    public double ProjectedOuterClearance(ReadOnlySpan<MechanicalCapsule> capsules)
+    {
+        if (curve is not null) return curve.Clearance(capsules).Outer;
+        double clearance = double.PositiveInfinity;
+        foreach (var capsule in capsules)
+        {
+            double distance = double.PositiveInfinity;
+            foreach (var edge in outer) distance = Math.Min(distance, Distance(capsule.Start, capsule.End, edge));
+            var a = frame.Project(new((float)capsule.Start.X, (float)capsule.Start.Y));
+            var b = frame.Project(new((float)capsule.End.X, (float)capsule.End.Y));
+            if (a.OffsetMeters > frame.PhysicalWidthMeters(a) - 1 || b.OffsetMeters > frame.PhysicalWidthMeters(b) - 1)
+                distance = -distance;
+            clearance = Math.Min(clearance, distance - capsule.RadiusMeters);
+        }
+        return clearance - NumericalAllowanceMeters;
+    }
     // Query used only while constructing the optional #102 target table. Native arcs
     // include width-step connectors; shaped tracks use the same bounded edge BVH.
     internal double OuterPointDistance(MeterPoint p)
