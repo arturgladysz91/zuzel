@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text.Json;
 
 namespace SpeedwayHandling;
 
@@ -198,5 +199,29 @@ internal static partial class Study191
             SharedWorld = false, MutualContact = false, Controller = false,
             Note = "Interleaved independent plants on one worker. Includes their own strict swept checks.", Results = rows
         });
+    }
+
+    private static void HeldReplay232(Lab38 lab, string output, string[] paths)
+    {
+        if (paths.Length == 0) throw new ArgumentException("At least one frozen holdout directory is required.");
+        var jobs = paths.SelectMany(path =>
+        {
+            var recording = ReadPlain214<JsonElement>(Path.Combine(path, "held-results.json"));
+            var model = recording.GetProperty("Model").Deserialize<GamePhysics232>(Json)
+                ?? throw new InvalidOperationException("The holdout does not declare its physics.");
+            return recording.GetProperty("Results").EnumerateArray().Select(row =>
+                (Model: model, Path: Path.Combine(path, row.GetProperty("Name").GetString() + ".json.gz"))).ToArray();
+        }).ToArray();
+        var results = jobs.AsParallel().AsOrdered().WithDegreeOfParallelism(6).Select(job =>
+        {
+            var geometry = Plant232(lab, job.Model);
+            var archive = Read199<JsonElement>(job.Path);
+            var tape = archive.GetProperty("Tape").Deserialize<Tape48>(Json)
+                ?? throw new InvalidOperationException("The holdout has no command tape.");
+            var replay = Replay48(lab, geometry, tape);
+            var actual = Digest46(lab, geometry, tape.Clock, replay);
+            return new { job.Model.Name, Case = tape.Name, CommandOnly = true, Expected = tape.Expected, Actual = actual };
+        }).ToArray();
+        Save(Path.Combine(output, "held-command-only.json"), results);
     }
 }

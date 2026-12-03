@@ -27,8 +27,9 @@ internal static partial class Study191
             case "speed": Speed232(lab, output); break;
             case "benchmark": Benchmark232(lab, output, arguments.Skip(1).ToArray()); break;
             case "held": Held232(lab, output, arguments.Skip(1).ToArray()); break;
+            case "held-replay": HeldReplay232(lab, output, arguments.Skip(1).ToArray()); break;
             case "multi": Multi232(lab, output); break;
-            default: throw new ArgumentException("Use references, mechanics, race, speed, benchmark, held or multi.");
+            default: throw new ArgumentException("Use references, mechanics, race, speed, benchmark, held, held-replay or multi.");
         }
     }
 

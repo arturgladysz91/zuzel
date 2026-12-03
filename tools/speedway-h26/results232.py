@@ -135,6 +135,11 @@ def verify(root):
     a, a_race, e, e_race = runtime["Results"]
     for reference, reduced in ((a, a_race), (e, e_race)):
         assert reference["Exact"] and reduced["Exact"] and same(reference["Digest"], reduced["Digest"])
+    b_runtime = load(root / "runtime-B.json")
+    assert b_runtime["Workers"] == 1 and b_runtime["PhysicalReactionSeconds"] == .05
+    pair_a, pair_a_race, b, b_race = b_runtime["Results"]
+    assert same(pair_a["Digest"], a["Digest"]) and same(pair_a_race["Digest"], a_race["Digest"])
+    assert all(r["Exact"] for r in b_runtime["Results"]) and same(b["Digest"], b_race["Digest"])
     holdout = load(root / "held-results.json")
     assert len(holdout["Results"]) == 4
     for case in holdout["Results"]:
@@ -153,6 +158,9 @@ def verify(root):
             assert case["Exact"] and trace["ArchivedCommands"] == 0 and trace["Case"] == case
             assert same(trace["Tape"]["Expected"], case["Digest"])
         supplemental[model] = sum(case["Four"] for case in comparison["Results"])
+    command_only = load(root / "held-command-only.json")
+    assert len(command_only) == 12 and len({(r["Name"], r["Case"]) for r in command_only}) == 12
+    assert all(r["CommandOnly"] and same(r["Expected"], r["Actual"]) for r in command_only)
     parent, parent_failed = regression(root / "regression" / "base-matched.trx.gz")
     current, current_failed = regression(root / "regression" / "game-matched.trx.gz")
     assert parent_failed == current_failed and len(current_failed) == 10
