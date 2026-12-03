@@ -5,6 +5,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import numpy as np
 
 from results232 import load
@@ -50,6 +51,9 @@ def render(root):
         axis.grid(axis="y", alpha=.22)
     straight.legend(title="Variant", frameon=False, ncol=5)
     energy.legend(frameon=False)
+    racing.legend(handles=[Line2D([], [], marker="o", linestyle="None", color="#595959", label="Bend +22 m"),
+                           Line2D([], [], marker="x", linestyle="None", color="#595959", label="Stopped")],
+                  frameon=False)
     fig.savefig(root / "mechanics-and-racing.png", dpi=150)
     plt.close(fig)
 

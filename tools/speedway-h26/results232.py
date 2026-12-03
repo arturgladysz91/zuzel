@@ -3,8 +3,10 @@ import argparse
 import gzip
 import hashlib
 import json
+import math
 import statistics
 from pathlib import Path
+from verify219 import regression
 
 
 def load(path):
@@ -18,9 +20,37 @@ def write(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
 
 
+def braking_windows(root, cases):
+    """Measure sustained changes between accepted endpoints at least 60 ms apart."""
+    mass = load(root / "protocol.json")["Geometry"]["Mass"]
+    summary = {}
+    for row in cases:
+        key = f'{row["Model"]}-{row["Scenario"]}-{row["Input"]}'
+        probe = load(root / "pulses" / (key + ".json.gz"))
+        start = probe["Archive"]["Seed"]["State"]["Time"] + .05
+        states = [r["After"] for r in probe["Accepted"] if r["After"]["Time"] >= start - 1e-10]
+        ts = [state["Time"] for state in states]
+        speeds = [math.hypot(s["Momentum"]["X"], s["Momentum"]["Y"]) / mass for s in states]
+        j = 0
+        best = None
+        for i, t in enumerate(ts):
+            while j < len(ts) and ts[j] < t + .06 - 1e-10:
+                j += 1
+            if j == len(ts):
+                break
+            a = (speeds[j] - speeds[i]) / (ts[j] - t)
+            if best is None or a < best["Along"]:
+                best = {"Case": key, "Along": a, "FromSecondsAfterActivation": t - start, "Duration": ts[j] - t}
+        summary.setdefault(row["Model"], []).append(best)
+    return {model: {"MostNegative": min(rows, key=lambda r: r["Along"]),
+                    "CasesAtOrAboveBand": {str(k): sum(r["Along"] <= -k for r in rows) for k in (4, 6, 8, 10)}}
+            for model, rows in summary.items()}
+
+
 def make_summary(root):
     matrix = load(root / "mechanics.json")
     delta = load(root / "convergence.json")
+    sustained = braking_windows(root, matrix)
     rows = {}
     for model in "ABCDE":
         raw = [r for r in matrix if r["Model"] == model]
@@ -40,6 +70,7 @@ def make_summary(root):
         result = {"Attempts": len(raw), "Valid": len(valid), "MedianAlong": statistics.median(speed),
                   "MinAlong": min(speed), "MaxAlong": max(speed),
                   "AtLeastDecelerationBand": {str(k): sum(x <= -k for x in speed) for k in (4, 6, 8, 10)},
+                  "AtLeastDecelerationFor60ms": sustained[model],
                   "LargestAbsEnergyResidualJ": max(abs(r["ResidualJ"]) for r in raw),
                   "LargestUtilization": max(r["MaxForceUtilization"] for r in raw),
                   "LargestPairedMeshDifferenceAlong": max((abs(a["Along"] - b["Along"]) for a, b in paired), default=None),
@@ -55,6 +86,13 @@ def make_summary(root):
                                 "Fastest": min(successful, key=lambda x: x["Metrics"]["Seconds"], default=None),
                                 "PairsAbove100": sum(min(r["Metrics"]["PeakKph"], r["Second"]["PeakKph"]) >= 100 for r in pairs),
                                 "HighestDiagnostic": max(raced, key=lambda x: x["Metrics"]["PeakKph"] or 0)}
+            reviews = [d for path in (root / "racing" / model).glob("*-commands.json.gz") for d in load(path)["Decisions"]]
+            result["ControllerForecastWork"] = {
+                "Reviews": len(reviews), "MedianStepsPerReview": statistics.median(d["ForecastSteps"] for d in reviews),
+                "MaxStepsPerReview": max(d["ForecastSteps"] for d in reviews),
+                "RecoveryReviews": sum(d["RecoveryAttempts"] > 0 for d in reviews),
+                "MedianParallelReviewMs": statistics.median(d["Milliseconds"] for d in reviews),
+            }
         rows[model] = result
     return rows
 
@@ -70,27 +108,44 @@ def verify(root):
     assert abs(release["Kph"] - 98.90) < .02 and abs(release["Station"] - 428.046) < .01
     protocol = load(root / "protocol.json")
     assert protocol["NativeWorlds"] == 0 and protocol["PhysicalReactionSeconds"] == .05
-    assert len(load(root / "mechanics.json")) == 440
+    matrix = load(root / "mechanics.json")
+    assert len(matrix) == 440 and all(r["ActiveSeconds"] >= .15 and r["MaxForceUtilization"] <= 1 + 1e-8 for r in matrix)
     assert len(load(root / "sensitivity.json")) == 72
     assert len(load(root / "convergence.json")) == 40
     assert len(list((root / "pulses").glob("*.json.gz"))) == 552
-    for row in load(root / "racing.json"):
+    racing = load(root / "racing.json")
+    assert len(racing) == 120
+    for row in racing:
         assert row["Exact"]
         model = row["Model"]["Name"]
         trace = load(root / "racing" / model / (row["Plan"]["Id"] + "-commands.json.gz"))
         assert trace["Exact"] and same(trace["Tape"]["Expected"], row["Digest"])
         if row["Metrics"]["Completed"]:
             assert row["Metrics"]["Boundary"] >= .5 and row["Metrics"]["Ground"] > 0
+    high = load(root / "speed.json")
+    assert len(high) == 90
+    for row in high:
+        trace = load(root / "speed" / row["Model"] / (row["Plan"]["Id"] + "-commands.json.gz"))
+        assert row["Exact"] and trace["Exact"] and same(trace["Tape"]["Expected"], row["Digest"])
+        if row["Metrics"]["Completed"]:
+            assert row["Metrics"]["Boundary"] >= .5 and row["Metrics"]["Ground"] > 0
     runtime = load(root / "runtime.json")
     assert runtime["Workers"] == 1 and runtime["PhysicalReactionSeconds"] == .05
-    stock, reduced = runtime["Results"][:2]
-    assert stock["Exact"] and reduced["Exact"] and same(stock["Digest"], reduced["Digest"])
+    a, a_race, e, e_race = runtime["Results"]
+    for reference, reduced in ((a, a_race), (e, e_race)):
+        assert reference["Exact"] and reduced["Exact"] and same(reference["Digest"], reduced["Digest"])
     holdout = load(root / "held-results.json")
     assert len(holdout["Results"]) == 4
     for case in holdout["Results"]:
         trace = load(root / (case["Name"] + ".json.gz"))
         assert case["Exact"] and trace["ArchivedCommands"] == 0 and trace["Case"] == case
-    return {"Mechanics": 440, "Sensitivity": 72, "Convergence": 40, "Racing": len(load(root / "racing.json")),
+    parent, parent_failed = regression(root / "regression" / "base-matched.trx.gz")
+    current, current_failed = regression(root / "regression" / "game-matched.trx.gz")
+    assert parent_failed == current_failed and len(current_failed) == 10
+    assert all("Box2D construction forbidden" in text for text in current_failed.values())
+    assert current["passed"] == parent["passed"] + 10 and current["total"] == parent["total"] + 10
+    return {"Mechanics": 440, "Sensitivity": 72, "Convergence": 40, "Racing": len(racing), "HighSpeed": len(high),
+            "Regression": current,
             "HeldCompleted": sum(r["Four"] for r in holdout["Results"]), "ReferenceReplays": len(refs["Results"])}
 
 
