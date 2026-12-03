@@ -1,0 +1,2086 @@
+{
+  "Basis": "Measured prior midpoint force just before the new command becomes active",
+  "Domain": "Translation only, with no shape, roll, contact or clearance certification",
+  "Authoritative": false,
+  "Summary": {
+    "0.06": {
+      "Count": 88,
+      "ConstantVelocityErrorMeters": {
+        "Median": 0.011506027249347083,
+        "Max": 0.025025726407525452
+      },
+      "ConstantForceErrorMeters": {
+        "Median": 0.0018397729120937048,
+        "Max": 0.005377471923969902
+      },
+      "ConstantForceLateralErrorMeters": {
+        "Median": 0.0008702528372156355,
+        "Max": 0.004330137193835764
+      }
+    },
+    "0.12": {
+      "Count": 88,
+      "ConstantVelocityErrorMeters": {
+        "Median": 0.04340743584722069,
+        "Max": 0.10609664406230132
+      },
+      "ConstantForceErrorMeters": {
+        "Median": 0.012017146514469623,
+        "Max": 0.03674611851380792
+      },
+      "ConstantForceLateralErrorMeters": {
+        "Median": 0.006148734073021079,
+        "Max": 0.028452412198056675
+      }
+    },
+    "0.24": {
+      "Count": 78,
+      "ConstantVelocityErrorMeters": {
+        "Median": 0.159293582970703,
+        "Max": 0.4627057426250755
+      },
+      "ConstantForceErrorMeters": {
+        "Median": 0.061300766261272385,
+        "Max": 0.17557796693491978
+      },
+      "ConstantForceLateralErrorMeters": {
+        "Median": 0.035755315938552856,
+        "Max": 0.12623008470846833
+      }
+    }
+  },
+  "Cases": [
+    {
+      "Scenario": "exit",
+      "Input": "closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.007472418669187646,
+      "ConstantForceErrorMeters": 0.0027735719914292333,
+      "ConstantForceLateralErrorMeters": 0.0007727220040123009
+    },
+    {
+      "Scenario": "exit",
+      "Input": "closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.02276176975409834,
+      "ConstantForceErrorMeters": 0.019241622868152976,
+      "ConstantForceLateralErrorMeters": 0.006414770014589505
+    },
+    {
+      "Scenario": "exit",
+      "Input": "closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.0613406702031061,
+      "ConstantForceErrorMeters": 0.11433341142639371,
+      "ConstantForceLateralErrorMeters": 0.043509200645339544
+    },
+    {
+      "Scenario": "exit",
+      "Input": "countersteer-high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.010074067137242107,
+      "ConstantForceErrorMeters": 0.00018064031012494897,
+      "ConstantForceLateralErrorMeters": 4.520127434310171e-05
+    },
+    {
+      "Scenario": "exit",
+      "Input": "countersteer-high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.03961537538968652,
+      "ConstantForceErrorMeters": 0.001927528011256102,
+      "ConstantForceLateralErrorMeters": 0.001514269201222121
+    },
+    {
+      "Scenario": "exit",
+      "Input": "countersteer-high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.15536122221442294,
+      "ConstantForceErrorMeters": 0.014501491690771022,
+      "ConstantForceLateralErrorMeters": 0.013130496125617593
+    },
+    {
+      "Scenario": "exit",
+      "Input": "full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.01033668707784384,
+      "ConstantForceErrorMeters": 0.001363393717375247,
+      "ConstantForceLateralErrorMeters": 0.0007822787421754823
+    },
+    {
+      "Scenario": "exit",
+      "Input": "full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.042392434709903816,
+      "ConstantForceErrorMeters": 0.009318954996815896,
+      "ConstantForceLateralErrorMeters": 0.005823817578738521
+    },
+    {
+      "Scenario": "exit",
+      "Input": "full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.17652346916959308,
+      "ConstantForceErrorMeters": 0.05597069820633846,
+      "ConstantForceLateralErrorMeters": 0.03608664253926492
+    },
+    {
+      "Scenario": "exit",
+      "Input": "high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.00956755917226577,
+      "ConstantForceErrorMeters": 0.0008561515633552471,
+      "ConstantForceLateralErrorMeters": 0.0008286900671024439
+    },
+    {
+      "Scenario": "exit",
+      "Input": "high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.03722340932411147,
+      "ConstantForceErrorMeters": 0.006136254338906937,
+      "ConstantForceLateralErrorMeters": 0.005975914116787976
+    },
+    {
+      "Scenario": "exit",
+      "Input": "high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.14444147662058096,
+      "ConstantForceErrorMeters": 0.038720426327453795,
+      "ConstantForceLateralErrorMeters": 0.0378144087287252
+    },
+    {
+      "Scenario": "exit",
+      "Input": "part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.008415061528083212,
+      "ConstantForceErrorMeters": 0.0015139623698284784,
+      "ConstantForceLateralErrorMeters": 0.0008127792748054213
+    },
+    {
+      "Scenario": "exit",
+      "Input": "part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.029026565786926094,
+      "ConstantForceErrorMeters": 0.010675671561121869,
+      "ConstantForceLateralErrorMeters": 0.006195867152800591
+    },
+    {
+      "Scenario": "exit",
+      "Input": "part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.09344483279361332,
+      "ConstantForceErrorMeters": 0.06519121947773118,
+      "ConstantForceLateralErrorMeters": 0.04080020912262253
+    },
+    {
+      "Scenario": "exit",
+      "Input": "progressive-closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.006362499777490171,
+      "ConstantForceErrorMeters": 0.0035505038839268926,
+      "ConstantForceLateralErrorMeters": 0.0023703804634964487
+    },
+    {
+      "Scenario": "exit",
+      "Input": "progressive-closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.01599614189537772,
+      "ConstantForceErrorMeters": 0.023652664101290057,
+      "ConstantForceLateralErrorMeters": 0.015182741855001975
+    },
+    {
+      "Scenario": "exit",
+      "Input": "progressive-closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.018055652713879232,
+      "ConstantForceErrorMeters": 0.1406096900715479,
+      "ConstantForceLateralErrorMeters": 0.09258199200010594
+    },
+    {
+      "Scenario": "exit",
+      "Input": "progressive-full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.009939108102942022,
+      "ConstantForceErrorMeters": 0.0018650926608407405,
+      "ConstantForceLateralErrorMeters": 0.001509367340419098
+    },
+    {
+      "Scenario": "exit",
+      "Input": "progressive-full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04084697669519398,
+      "ConstantForceErrorMeters": 0.011372009792702444,
+      "ConstantForceLateralErrorMeters": 0.00890655644126861
+    },
+    {
+      "Scenario": "exit",
+      "Input": "progressive-full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.16998914061000192,
+      "ConstantForceErrorMeters": 0.06513076619620312,
+      "ConstantForceLateralErrorMeters": 0.05050977482657443
+    },
+    {
+      "Scenario": "exit",
+      "Input": "progressive-part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.007618459277293204,
+      "ConstantForceErrorMeters": 0.002454299636548899,
+      "ConstantForceLateralErrorMeters": 0.0020973727543825015
+    },
+    {
+      "Scenario": "exit",
+      "Input": "progressive-part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.0247536244859344,
+      "ConstantForceErrorMeters": 0.01581236923820012,
+      "ConstantForceLateralErrorMeters": 0.013088482803495186
+    },
+    {
+      "Scenario": "exit",
+      "Input": "progressive-part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.07150610345355111,
+      "ConstantForceErrorMeters": 0.09558533146059363,
+      "ConstantForceLateralErrorMeters": 0.07953422729774288
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.02226996894482032,
+      "ConstantForceErrorMeters": 0.0018764784724217027,
+      "ConstantForceLateralErrorMeters": 0.0018225862857279252
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.09196908615801237,
+      "ConstantForceErrorMeters": 0.010419231375545256,
+      "ConstantForceLateralErrorMeters": 0.009927346904873883
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.3729839104429996,
+      "ConstantForceErrorMeters": 0.04784591449315453,
+      "ConstantForceLateralErrorMeters": 0.04261172932222524
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "countersteer-high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.0240996692651047,
+      "ConstantForceErrorMeters": 0.004389144714807924,
+      "ConstantForceLateralErrorMeters": 0.004068719605437638
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "countersteer-high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.10324922911227853,
+      "ConstantForceErrorMeters": 0.026178252184307055,
+      "ConstantForceLateralErrorMeters": 0.023641108315766438
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "countersteer-high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.4438080107238015,
+      "ConstantForceErrorMeters": 0.1393402786828905,
+      "ConstantForceLateralErrorMeters": 0.12623008470846833
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.021878362531236983,
+      "ConstantForceErrorMeters": 0.0036610916598976214,
+      "ConstantForceLateralErrorMeters": 0.0019851330193887823
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.08857562628010592,
+      "ConstantForceErrorMeters": 0.02257593413326641,
+      "ConstantForceLateralErrorMeters": 0.009253039776166316
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.3573616990545477,
+      "ConstantForceErrorMeters": 0.12200298586010114,
+      "ConstantForceLateralErrorMeters": 0.03791997348840675
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.021932095741782613,
+      "ConstantForceErrorMeters": 0.0029671016262780925,
+      "ConstantForceLateralErrorMeters": 0.001956927675722769
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.08935269541453711,
+      "ConstantForceErrorMeters": 0.017965664502148638,
+      "ConstantForceLateralErrorMeters": 0.009947614506935626
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.3600261160168458,
+      "ConstantForceErrorMeters": 0.09461522187083547,
+      "ConstantForceLateralErrorMeters": 0.042696124224701634
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.022067675151894884,
+      "ConstantForceErrorMeters": 0.0020615581287477995,
+      "ConstantForceLateralErrorMeters": 0.001885878165115875
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.09078037670689708,
+      "ConstantForceErrorMeters": 0.011788190769625444,
+      "ConstantForceLateralErrorMeters": 0.01044333770718056
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.36574260443661877,
+      "ConstantForceErrorMeters": 0.05417868961823831,
+      "ConstantForceLateralErrorMeters": 0.04548318451453719
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "progressive-closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.019133515563982073,
+      "ConstantForceErrorMeters": 0.001262496942189023,
+      "ConstantForceLateralErrorMeters": 0.0012431913909824708
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "progressive-closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.06997852949898105,
+      "ConstantForceErrorMeters": 0.011696798148831388,
+      "ConstantForceLateralErrorMeters": 0.011620569941989324
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "progressive-full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.019264426584773967,
+      "ConstantForceErrorMeters": 0.0035936484847603834,
+      "ConstantForceLateralErrorMeters": 0.0006022411917754953
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "progressive-full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.07244916592030855,
+      "ConstantForceErrorMeters": 0.023910905138218325,
+      "ConstantForceLateralErrorMeters": 0.006959781615831129
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "progressive-part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.019108011408772232,
+      "ConstantForceErrorMeters": 0.0017452576275402928,
+      "ConstantForceLateralErrorMeters": 0.001015802872997688
+    },
+    {
+      "Scenario": "initiation",
+      "Input": "progressive-part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.07071811242472333,
+      "ConstantForceErrorMeters": 0.013018561465369463,
+      "ConstantForceLateralErrorMeters": 0.009298657291122463
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.013925124856465722,
+      "ConstantForceErrorMeters": 0.0024416920865210734,
+      "ConstantForceLateralErrorMeters": 0.0008731363795219877
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.05305869741161172,
+      "ConstantForceErrorMeters": 0.016064742638815858,
+      "ConstantForceLateralErrorMeters": 0.003279372921776395
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.1983728925324465,
+      "ConstantForceErrorMeters": 0.1008522875659798,
+      "ConstantForceLateralErrorMeters": 0.016097638192666852
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "countersteer-high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.016138299305495266,
+      "ConstantForceErrorMeters": 0.0007082056764393157,
+      "ConstantForceLateralErrorMeters": 0.0005879432701855772
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "countersteer-high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.07090445253326622,
+      "ConstantForceErrorMeters": 0.009875020876420332,
+      "ConstantForceLateralErrorMeters": 0.009739625999755757
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "countersteer-high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.31007915843899403,
+      "ConstantForceErrorMeters": 0.067683909451638,
+      "ConstantForceLateralErrorMeters": 0.0670778502090116
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.015670359488808502,
+      "ConstantForceErrorMeters": 0.0004663188783523742,
+      "ConstantForceLateralErrorMeters": 0.0004009468097278969
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.06578001329173251,
+      "ConstantForceErrorMeters": 0.002946629582075187,
+      "ConstantForceLateralErrorMeters": 0.000873843570956297
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.27386907879344075,
+      "ConstantForceErrorMeters": 0.023664783965121478,
+      "ConstantForceLateralErrorMeters": 0.009007515485618754
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.015150813767340838,
+      "ConstantForceErrorMeters": 0.0007113431653893795,
+      "ConstantForceLateralErrorMeters": 0.0006013659153755708
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.06244730249827524,
+      "ConstantForceErrorMeters": 0.0015306179618428924,
+      "ConstantForceLateralErrorMeters": 0.00018633918000702816
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.25393008641324466,
+      "ConstantForceErrorMeters": 0.006407153429063071,
+      "ConstantForceLateralErrorMeters": 0.0036617866543354333
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.014460159032790723,
+      "ConstantForceErrorMeters": 0.0015809717876618236,
+      "ConstantForceLateralErrorMeters": 0.0007782315280268333
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.05728157481538295,
+      "ConstantForceErrorMeters": 0.009042275209641428,
+      "ConstantForceLateralErrorMeters": 0.0018413841196062099
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.22261459788567609,
+      "ConstantForceErrorMeters": 0.05360238232206946,
+      "ConstantForceLateralErrorMeters": 0.005928255507889388
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "progressive-closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.012037209000978915,
+      "ConstantForceErrorMeters": 0.0038359553051032424,
+      "ConstantForceLateralErrorMeters": 0.0030161722290094886
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "progressive-closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.03793428358355151,
+      "ConstantForceErrorMeters": 0.025714653684919868,
+      "ConstantForceLateralErrorMeters": 0.019741625834113416
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "progressive-closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.10186459710477934,
+      "ConstantForceErrorMeters": 0.1536414013360669,
+      "ConstantForceLateralErrorMeters": 0.11819553731693452
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "progressive-full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.01467106650009789,
+      "ConstantForceErrorMeters": 0.0015860105206695094,
+      "ConstantForceLateralErrorMeters": 0.0015796871487608025
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "progressive-full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.05875856067178065,
+      "ConstantForceErrorMeters": 0.007519949830977148,
+      "ConstantForceLateralErrorMeters": 0.007282881339815212
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "progressive-full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.22879277400479248,
+      "ConstantForceErrorMeters": 0.044162580841250576,
+      "ConstantForceLateralErrorMeters": 0.042230660529778495
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "progressive-part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.012926212760811476,
+      "ConstantForceErrorMeters": 0.0029478518739227393,
+      "ConstantForceLateralErrorMeters": 0.002564098761905718
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "progressive-part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04495685394255704,
+      "ConstantForceErrorMeters": 0.018508508660695994,
+      "ConstantForceLateralErrorMeters": 0.015672125325997103
+    },
+    {
+      "Scenario": "late-slide",
+      "Input": "progressive-part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.14362793460554085,
+      "ConstantForceErrorMeters": 0.11030378707213895,
+      "ConstantForceLateralErrorMeters": 0.09344676020780207
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.015794882545831765,
+      "ConstantForceErrorMeters": 0.0015381042159394104,
+      "ConstantForceLateralErrorMeters": 0.0013944261098311553
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.05945710254915124,
+      "ConstantForceErrorMeters": 0.008289069924046034,
+      "ConstantForceLateralErrorMeters": 0.006888266954200259
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.23191727925532082,
+      "ConstantForceErrorMeters": 0.04809823359082425,
+      "ConstantForceLateralErrorMeters": 0.03642244246438119
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "countersteer-high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.01681601422940076,
+      "ConstantForceErrorMeters": 0.0011847149105873782,
+      "ConstantForceLateralErrorMeters": 0.00047209000253617184
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "countersteer-high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.06995215419020089,
+      "ConstantForceErrorMeters": 0.008760435444052542,
+      "ConstantForceLateralErrorMeters": 0.0045918318206936756
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "countersteer-high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.30882690478649977,
+      "ConstantForceErrorMeters": 0.06090173206712898,
+      "ConstantForceLateralErrorMeters": 0.047126411016685944
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.015888827821504938,
+      "ConstantForceErrorMeters": 0.002459912561404972,
+      "ConstantForceLateralErrorMeters": 0.0011460254831358306
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.05949045340754216,
+      "ConstantForceErrorMeters": 0.014904083282329384,
+      "ConstantForceLateralErrorMeters": 0.006305881262278174
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.23289221999745682,
+      "ConstantForceErrorMeters": 0.080158270461821,
+      "ConstantForceLateralErrorMeters": 0.03348945948217113
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.015826610306845713,
+      "ConstantForceErrorMeters": 0.0019211075421325366,
+      "ConstantForceLateralErrorMeters": 0.001199023638248275
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.05936273557698736,
+      "ConstantForceErrorMeters": 0.011106891249820058,
+      "ConstantForceLateralErrorMeters": 0.006066529860394392
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.2322398865888422,
+      "ConstantForceErrorMeters": 0.05860577831687234,
+      "ConstantForceLateralErrorMeters": 0.030521099144710986
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.01513887501239973,
+      "ConstantForceErrorMeters": 0.001295364295839385,
+      "ConstantForceLateralErrorMeters": 0.001246419061963253
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.059424689148108174,
+      "ConstantForceErrorMeters": 0.006412106049493141,
+      "ConstantForceLateralErrorMeters": 0.0060706292793454774
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.23231944683146388,
+      "ConstantForceErrorMeters": 0.030838806471666372,
+      "ConstantForceLateralErrorMeters": 0.02966273338815164
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "progressive-closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.012722585589159018,
+      "ConstantForceErrorMeters": 0.003745413882845603,
+      "ConstantForceLateralErrorMeters": 0.003739083885420753
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "progressive-closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04208495316206106,
+      "ConstantForceErrorMeters": 0.02413838652973446,
+      "ConstantForceLateralErrorMeters": 0.024061467311126936
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "progressive-full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.013301907141631472,
+      "ConstantForceErrorMeters": 0.003800319937536832,
+      "ConstantForceLateralErrorMeters": 0.003054147461437412
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "progressive-full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.048067405584907144,
+      "ConstantForceErrorMeters": 0.022824881960007103,
+      "ConstantForceLateralErrorMeters": 0.017934403265617675
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "progressive-part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.012854779073838595,
+      "ConstantForceErrorMeters": 0.0035769529406479007,
+      "ConstantForceLateralErrorMeters": 0.0035129229915463523
+    },
+    {
+      "Scenario": "mid-slide",
+      "Input": "progressive-part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.043807476564505704,
+      "ConstantForceErrorMeters": 0.02194633138360699,
+      "ConstantForceLateralErrorMeters": 0.021606629797269607
+    },
+    {
+      "Scenario": "slide",
+      "Input": "closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.023417607931616107,
+      "ConstantForceErrorMeters": 0.0009513928262350472,
+      "ConstantForceLateralErrorMeters": 0.0005307913073224581
+    },
+    {
+      "Scenario": "slide",
+      "Input": "closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.09594819866295388,
+      "ConstantForceErrorMeters": 0.006747568029379067,
+      "ConstantForceLateralErrorMeters": 0.0036085666914816676
+    },
+    {
+      "Scenario": "slide",
+      "Input": "closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.3943944755709881,
+      "ConstantForceErrorMeters": 0.04517484802904694,
+      "ConstantForceLateralErrorMeters": 0.022785484309608646
+    },
+    {
+      "Scenario": "slide",
+      "Input": "countersteer-high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.025025726407525452,
+      "ConstantForceErrorMeters": 0.0023852863931541307,
+      "ConstantForceLateralErrorMeters": 0.0023514785602612234
+    },
+    {
+      "Scenario": "slide",
+      "Input": "countersteer-high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.10609664406230132,
+      "ConstantForceErrorMeters": 0.016007811681864857,
+      "ConstantForceLateralErrorMeters": 0.015650327157772183
+    },
+    {
+      "Scenario": "slide",
+      "Input": "countersteer-high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.4627057426250755,
+      "ConstantForceErrorMeters": 0.10325642847346492,
+      "ConstantForceLateralErrorMeters": 0.10158344115298992
+    },
+    {
+      "Scenario": "slide",
+      "Input": "full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.023465548597028308,
+      "ConstantForceErrorMeters": 0.001814453163346669,
+      "ConstantForceLateralErrorMeters": 0.0009106461437005596
+    },
+    {
+      "Scenario": "slide",
+      "Input": "full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.09443044831155017,
+      "ConstantForceErrorMeters": 0.012246102259313803,
+      "ConstantForceLateralErrorMeters": 0.004580795224579383
+    },
+    {
+      "Scenario": "slide",
+      "Input": "full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.3849152378082647,
+      "ConstantForceErrorMeters": 0.07533970233499968,
+      "ConstantForceLateralErrorMeters": 0.02530403432874038
+    },
+    {
+      "Scenario": "slide",
+      "Input": "high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.023435182122253876,
+      "ConstantForceErrorMeters": 0.0012952670008771997,
+      "ConstantForceLateralErrorMeters": 0.0008225395905348972
+    },
+    {
+      "Scenario": "slide",
+      "Input": "high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.09422343007830467,
+      "ConstantForceErrorMeters": 0.008623039756704498,
+      "ConstantForceLateralErrorMeters": 0.004790088802226397
+    },
+    {
+      "Scenario": "slide",
+      "Input": "high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.3891285105253673,
+      "ConstantForceErrorMeters": 0.054076601882820374,
+      "ConstantForceLateralErrorMeters": 0.029505923753308953
+    },
+    {
+      "Scenario": "slide",
+      "Input": "part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.023388601481161658,
+      "ConstantForceErrorMeters": 0.000652691737987568,
+      "ConstantForceLateralErrorMeters": 0.0006496440254435546
+    },
+    {
+      "Scenario": "slide",
+      "Input": "part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.09634502126215783,
+      "ConstantForceErrorMeters": 0.00472445310999322,
+      "ConstantForceLateralErrorMeters": 0.004707654295199202
+    },
+    {
+      "Scenario": "slide",
+      "Input": "part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.3936414469575551,
+      "ConstantForceErrorMeters": 0.03003446019602814,
+      "ConstantForceLateralErrorMeters": 0.030021257885872572
+    },
+    {
+      "Scenario": "slide",
+      "Input": "progressive-closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.021108233983863883,
+      "ConstantForceErrorMeters": 0.0016913221035266975,
+      "ConstantForceLateralErrorMeters": 0.001688690995849172
+    },
+    {
+      "Scenario": "slide",
+      "Input": "progressive-closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.07708017909535132,
+      "ConstantForceErrorMeters": 0.014329892514246805,
+      "ConstantForceLateralErrorMeters": 0.014310632433996322
+    },
+    {
+      "Scenario": "slide",
+      "Input": "progressive-full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.021416258191357906,
+      "ConstantForceErrorMeters": 0.0023756054719453992,
+      "ConstantForceLateralErrorMeters": 0.001102116105181869
+    },
+    {
+      "Scenario": "slide",
+      "Input": "progressive-full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.08037149734358104,
+      "ConstantForceErrorMeters": 0.017149242313567528,
+      "ConstantForceLateralErrorMeters": 0.009480145263408393
+    },
+    {
+      "Scenario": "slide",
+      "Input": "progressive-part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.021161537254634297,
+      "ConstantForceErrorMeters": 0.001661617149065446,
+      "ConstantForceLateralErrorMeters": 0.0015075856125869441
+    },
+    {
+      "Scenario": "slide",
+      "Input": "progressive-part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.07836565983221273,
+      "ConstantForceErrorMeters": 0.012974819145107465,
+      "ConstantForceLateralErrorMeters": 0.012120504517411475
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.008208342850446694,
+      "ConstantForceErrorMeters": 0.00353491678673101,
+      "ConstantForceLateralErrorMeters": 0.00027970258256350996
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.023344618992044278,
+      "ConstantForceErrorMeters": 0.025953566565142062,
+      "ConstantForceLateralErrorMeters": 0.0016475873484429666
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.0491138425228089,
+      "ConstantForceErrorMeters": 0.15295021378562557,
+      "ConstantForceLateralErrorMeters": 0.007161149729707593
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "countersteer-high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.011498462181216109,
+      "ConstantForceErrorMeters": 0.0011136299226184405,
+      "ConstantForceLateralErrorMeters": 0.0006700195298575254
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "countersteer-high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.0441003428642235,
+      "ConstantForceErrorMeters": 0.00727822976812527,
+      "ConstantForceLateralErrorMeters": 0.004169371308689747
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "countersteer-high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.16922728783060328,
+      "ConstantForceErrorMeters": 0.046812344387804516,
+      "ConstantForceLateralErrorMeters": 0.02957127904388997
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.012193672456937223,
+      "ConstantForceErrorMeters": 8.433783984467331e-05,
+      "ConstantForceLateralErrorMeters": 7.534944083108164e-05
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04871728828280127,
+      "ConstantForceErrorMeters": 0.0006834689379530412,
+      "ConstantForceLateralErrorMeters": 0.0006254500626528964
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.19439273771704005,
+      "ConstantForceErrorMeters": 0.006355661416223421,
+      "ConstantForceLateralErrorMeters": 0.00591526322168747
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.011329114482394114,
+      "ConstantForceErrorMeters": 0.0009000718524970495,
+      "ConstantForceLateralErrorMeters": 2.4302754323414934e-05
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04291795488050719,
+      "ConstantForceErrorMeters": 0.006079630662305627,
+      "ConstantForceLateralErrorMeters": 3.7229779699850534e-05
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.16103030571559268,
+      "ConstantForceErrorMeters": 0.035910542074581484,
+      "ConstantForceLateralErrorMeters": 0.0025596468329463487
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.009862552033822873,
+      "ConstantForceErrorMeters": 0.0023734976908271347,
+      "ConstantForceLateralErrorMeters": 0.00017474929916481524
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.03285796961703266,
+      "ConstantForceErrorMeters": 0.016229502089619922,
+      "ConstantForceLateralErrorMeters": 0.0008723712341820892
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.10204555003635192,
+      "ConstantForceErrorMeters": 0.09580402074085403,
+      "ConstantForceLateralErrorMeters": 0.0027483118322136992
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "progressive-closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.00817490040541673,
+      "ConstantForceErrorMeters": 0.004204500117327466,
+      "ConstantForceLateralErrorMeters": 0.0017001998802424767
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "progressive-closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.021390544896938587,
+      "ConstantForceErrorMeters": 0.02836154210108297,
+      "ConstantForceLateralErrorMeters": 0.009806614595667928
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "progressive-closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.04023354870724695,
+      "ConstantForceErrorMeters": 0.16320450603334952,
+      "ConstantForceLateralErrorMeters": 0.05391363740112336
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "progressive-full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.012076681751793971,
+      "ConstantForceErrorMeters": 0.00038236667213108774,
+      "ConstantForceLateralErrorMeters": 0.00037477516468252694
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "progressive-full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04795367684049921,
+      "ConstantForceErrorMeters": 0.0018926917983554776,
+      "ConstantForceLateralErrorMeters": 0.0017901493038108964
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "progressive-full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.18888347615859033,
+      "ConstantForceErrorMeters": 0.009542290752048984,
+      "ConstantForceLateralErrorMeters": 0.007931927935170172
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "progressive-part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.009611734011053788,
+      "ConstantForceErrorMeters": 0.002740716793200112,
+      "ConstantForceLateralErrorMeters": 0.0012377000689837657
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "progressive-part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.031188215086735905,
+      "ConstantForceErrorMeters": 0.018288842001139408,
+      "ConstantForceLateralErrorMeters": 0.007039355507442557
+    },
+    {
+      "Scenario": "straight-100",
+      "Input": "progressive-part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.09044471764657781,
+      "ConstantForceErrorMeters": 0.10892186668931514,
+      "ConstantForceLateralErrorMeters": 0.039344803734049034
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.008257398691050664,
+      "ConstantForceErrorMeters": 0.004036354255771618,
+      "ConstantForceLateralErrorMeters": 0.0009684674258227619
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.021466708945224493,
+      "ConstantForceErrorMeters": 0.02601477148177284,
+      "ConstantForceLateralErrorMeters": 0.0053914531098322276
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.04344075030333692,
+      "ConstantForceErrorMeters": 0.15141703837080248,
+      "ConstantForceLateralErrorMeters": 0.028161152681510832
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "countersteer-high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.011172159263324965,
+      "ConstantForceErrorMeters": 0.0009860413990490783,
+      "ConstantForceLateralErrorMeters": 0.0005178485247957211
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "countersteer-high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.043065901102430415,
+      "ConstantForceErrorMeters": 0.006481001169349153,
+      "ConstantForceLateralErrorMeters": 0.0032166497030118014
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "countersteer-high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.16826194473145706,
+      "ConstantForceErrorMeters": 0.042723191065458986,
+      "ConstantForceLateralErrorMeters": 0.025987867349720927
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.01171990785077303,
+      "ConstantForceErrorMeters": 6.10034919480897e-05,
+      "ConstantForceLateralErrorMeters": 3.288557923243742e-05
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04659357493728963,
+      "ConstantForceErrorMeters": 0.000532875660941628,
+      "ConstantForceLateralErrorMeters": 0.0002635268110396753
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.1845422963114164,
+      "ConstantForceErrorMeters": 0.004125343820645646,
+      "ConstantForceLateralErrorMeters": 4.0499014518253387e-05
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.010866376535169113,
+      "ConstantForceErrorMeters": 0.0009136062826071448,
+      "ConstantForceLateralErrorMeters": 0.0002505080331167137
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04094027643161186,
+      "ConstantForceErrorMeters": 0.006194910646907461,
+      "ConstantForceLateralErrorMeters": 0.0015228556910581053
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.152862295070417,
+      "ConstantForceErrorMeters": 0.03598970878496455,
+      "ConstantForceLateralErrorMeters": 0.006772306062773316
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.009384695931381195,
+      "ConstantForceErrorMeters": 0.002401080297666766,
+      "ConstantForceLateralErrorMeters": 0.0006046903922297699
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.030893240790950544,
+      "ConstantForceErrorMeters": 0.016347813858584106,
+      "ConstantForceLateralErrorMeters": 0.003590226827583006
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.09488196143481188,
+      "ConstantForceErrorMeters": 0.095156616943362,
+      "ConstantForceLateralErrorMeters": 0.018237547022207888
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "progressive-closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.007458745053264657,
+      "ConstantForceErrorMeters": 0.004509259075106566,
+      "ConstantForceLateralErrorMeters": 0.002360279294163986
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "progressive-closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.018051096282775642,
+      "ConstantForceErrorMeters": 0.03014276613544717,
+      "ConstantForceLateralErrorMeters": 0.014043920480003127
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "progressive-closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.029247096145721577,
+      "ConstantForceErrorMeters": 0.170583625653818,
+      "ConstantForceLateralErrorMeters": 0.07429457544020733
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "progressive-full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.011513592317478057,
+      "ConstantForceErrorMeters": 0.0005453172486570001,
+      "ConstantForceLateralErrorMeters": 0.0005336456146222366
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "progressive-full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.045291985476468496,
+      "ConstantForceErrorMeters": 0.0031524627159790256,
+      "ConstantForceLateralErrorMeters": 0.0029892725510165252
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "progressive-full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.17585362432068322,
+      "ConstantForceErrorMeters": 0.0176309734641562,
+      "ConstantForceLateralErrorMeters": 0.015397494350451565
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "progressive-part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.008958836996307085,
+      "ConstantForceErrorMeters": 0.002983752845246796,
+      "ConstantForceLateralErrorMeters": 0.001709034331142387
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "progressive-part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.028067251156734602,
+      "ConstantForceErrorMeters": 0.019816178270282293,
+      "ConstantForceLateralErrorMeters": 0.010106054376036674
+    },
+    {
+      "Scenario": "straight-110",
+      "Input": "progressive-part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.07619199485057039,
+      "ConstantForceErrorMeters": 0.11646457601879652,
+      "ConstantForceLateralErrorMeters": 0.054799896967139584
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.006423876326245944,
+      "ConstantForceErrorMeters": 0.003885827023618841,
+      "ConstantForceLateralErrorMeters": 0.0020599825102765156
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.015123884686831322,
+      "ConstantForceErrorMeters": 0.026148454796384283,
+      "ConstantForceLateralErrorMeters": 0.01342125767132968
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.015006609298733814,
+      "ConstantForceErrorMeters": 0.1537194354238688,
+      "ConstantForceLateralErrorMeters": 0.08044246742938746
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "countersteer-high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.00942264714581096,
+      "ConstantForceErrorMeters": 0.0009087740882649475,
+      "ConstantForceLateralErrorMeters": 0.000628574154102828
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "countersteer-high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.035440364625648715,
+      "ConstantForceErrorMeters": 0.006439214083303482,
+      "ConstantForceLateralErrorMeters": 0.005131302773056495
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "countersteer-high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.13161581769812133,
+      "ConstantForceErrorMeters": 0.039902021853362,
+      "ConstantForceLateralErrorMeters": 0.033753708527544446
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.010007352895014296,
+      "ConstantForceErrorMeters": 0.0008169605563067704,
+      "ConstantForceLateralErrorMeters": 0.0008135619180668064
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.039471774432024175,
+      "ConstantForceErrorMeters": 0.006511830189027796,
+      "ConstantForceLateralErrorMeters": 0.006443709532316603
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.15295704761351014,
+      "ConstantForceErrorMeters": 0.04759705498034206,
+      "ConstantForceLateralErrorMeters": 0.04720387464895215
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.009189197777274286,
+      "ConstantForceErrorMeters": 0.0013080711878045825,
+      "ConstantForceLateralErrorMeters": 0.0011126934533614925
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.03408215818390563,
+      "ConstantForceErrorMeters": 0.009136822718689977,
+      "ConstantForceLateralErrorMeters": 0.008123390553890945
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.12447344749409797,
+      "ConstantForceErrorMeters": 0.06035295138337407,
+      "ConstantForceLateralErrorMeters": 0.055826613459201604
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.007773660621411224,
+      "ConstantForceErrorMeters": 0.002580073631067076,
+      "ConstantForceLateralErrorMeters": 0.0016107843760207925
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.024485654700704046,
+      "ConstantForceErrorMeters": 0.017260926825581707,
+      "ConstantForceLateralErrorMeters": 0.010910580058488148
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.0689196805138068,
+      "ConstantForceErrorMeters": 0.1035788836966677,
+      "ConstantForceLateralErrorMeters": 0.06914355527618643
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "progressive-closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.0058829617702512065,
+      "ConstantForceErrorMeters": 0.0047042820659995346,
+      "ConstantForceLateralErrorMeters": 0.0032101142117223094
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "progressive-closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.012805903649545496,
+      "ConstantForceErrorMeters": 0.031072088280598754,
+      "ConstantForceLateralErrorMeters": 0.020180524637576913
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "progressive-closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.03475560208988415,
+      "ConstantForceErrorMeters": 0.17557796693491978,
+      "ConstantForceLateralErrorMeters": 0.11051182979597667
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "progressive-full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.009881249389817843,
+      "ConstantForceErrorMeters": 0.0010539410686557827,
+      "ConstantForceLateralErrorMeters": 0.0010532195283259463
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "progressive-full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.03883257623590809,
+      "ConstantForceErrorMeters": 0.007730393747891206,
+      "ConstantForceLateralErrorMeters": 0.007700597897055627
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "progressive-full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.15066600920070583,
+      "ConstantForceErrorMeters": 0.05618884130048429,
+      "ConstantForceLateralErrorMeters": 0.05607250895816784
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "progressive-part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.007380945755650267,
+      "ConstantForceErrorMeters": 0.0032139100250246446,
+      "ConstantForceLateralErrorMeters": 0.002417558959229679
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "progressive-part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.022399860061618586,
+      "ConstantForceErrorMeters": 0.021168104253025004,
+      "ConstantForceLateralErrorMeters": 0.01561186377338458
+    },
+    {
+      "Scenario": "straight-120",
+      "Input": "progressive-part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.06271799410365725,
+      "ConstantForceErrorMeters": 0.1252800105073133,
+      "ConstantForceLateralErrorMeters": 0.09225181223985232
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.007380995686103979,
+      "ConstantForceErrorMeters": 0.0035870205465370086,
+      "ConstantForceLateralErrorMeters": 0.002274138175529678
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.020435798327030418,
+      "ConstantForceErrorMeters": 0.0245466251758912,
+      "ConstantForceLateralErrorMeters": 0.015713358039452077
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.054214945532636914,
+      "ConstantForceErrorMeters": 0.13532734620070372,
+      "ConstantForceLateralErrorMeters": 0.08675633804352778
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "countersteer-high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.011003660996028456,
+      "ConstantForceErrorMeters": 0.0007684460596113765,
+      "ConstantForceLateralErrorMeters": 0.0005943697015808211
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "countersteer-high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.046312046190943125,
+      "ConstantForceErrorMeters": 0.005551607269295709,
+      "ConstantForceLateralErrorMeters": 0.005132386532403997
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "countersteer-high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.2045160390517286,
+      "ConstantForceErrorMeters": 0.04407913047405328,
+      "ConstantForceLateralErrorMeters": 0.042964159124863496
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.010819186547070272,
+      "ConstantForceErrorMeters": 0.0004709568799348266,
+      "ConstantForceLateralErrorMeters": 0.00046911581172840003
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.0413446318783104,
+      "ConstantForceErrorMeters": 0.002610467079998552,
+      "ConstantForceLateralErrorMeters": 0.0025546069838064305
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.1575568602258133,
+      "ConstantForceErrorMeters": 0.02073829520870251,
+      "ConstantForceLateralErrorMeters": 0.02058123939759996
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.009659925357976903,
+      "ConstantForceErrorMeters": 0.001111830223388415,
+      "ConstantForceLateralErrorMeters": 0.0008927731773005289
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.036287903843984164,
+      "ConstantForceErrorMeters": 0.006798223630057481,
+      "ConstantForceLateralErrorMeters": 0.00562914005753814
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.1310913249480436,
+      "ConstantForceErrorMeters": 0.04137473981605997,
+      "ConstantForceLateralErrorMeters": 0.0354239893378408
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.008776511085910127,
+      "ConstantForceErrorMeters": 0.0025198812296645906,
+      "ConstantForceLateralErrorMeters": 0.0017159628792616194
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.027799315661202844,
+      "ConstantForceErrorMeters": 0.015802912887657575,
+      "ConstantForceLateralErrorMeters": 0.010829496342296331
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.0864743746606441,
+      "ConstantForceErrorMeters": 0.08946800238963933,
+      "ConstantForceLateralErrorMeters": 0.061679108662041696
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "progressive-closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.00539685363394361,
+      "ConstantForceErrorMeters": 0.005377471923969902,
+      "ConstantForceLateralErrorMeters": 0.004330137193835764
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "progressive-closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.006993873108525241,
+      "ConstantForceErrorMeters": 0.03674611851380792,
+      "ConstantForceLateralErrorMeters": 0.028452412198056675
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "progressive-full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.009285726552085857,
+      "ConstantForceErrorMeters": 0.0016744476877731842,
+      "ConstantForceLateralErrorMeters": 0.0016507211284037275
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "progressive-full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.034953550712490566,
+      "ConstantForceErrorMeters": 0.009354051854307967,
+      "ConstantForceLateralErrorMeters": 0.009248436713167324
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "progressive-full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.11693586255823338,
+      "ConstantForceErrorMeters": 0.06169980045541578,
+      "ConstantForceLateralErrorMeters": 0.05990535585262097
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "progressive-part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.006857893671275357,
+      "ConstantForceErrorMeters": 0.003922338611152401,
+      "ConstantForceLateralErrorMeters": 0.003329407806158187
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "progressive-part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.01692210327026771,
+      "ConstantForceErrorMeters": 0.026164593549418858,
+      "ConstantForceLateralErrorMeters": 0.021328688543956958
+    },
+    {
+      "Scenario": "straight-130",
+      "Input": "progressive-part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.025675699907007375,
+      "ConstantForceErrorMeters": 0.14310489390869893,
+      "ConstantForceLateralErrorMeters": 0.11464412583751626
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.010819296775737454,
+      "ConstantForceErrorMeters": 0.003462289589941049,
+      "ConstantForceLateralErrorMeters": 0.0006841884993428117
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.036367587430931984,
+      "ConstantForceErrorMeters": 0.02371257750114535,
+      "ConstantForceLateralErrorMeters": 0.002323394687733047
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.11781970350065239,
+      "ConstantForceErrorMeters": 0.14061586687723585,
+      "ConstantForceLateralErrorMeters": 0.002437817021610998
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "countersteer-high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.01305444406406223,
+      "ConstantForceErrorMeters": 0.0011811086159849867,
+      "ConstantForceLateralErrorMeters": 0.0009502599842708916
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "countersteer-high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.05172640908456076,
+      "ConstantForceErrorMeters": 0.007320332309929332,
+      "ConstantForceLateralErrorMeters": 0.005542528972033107
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "countersteer-high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.20077178713966126,
+      "ConstantForceErrorMeters": 0.04120861883111573,
+      "ConstantForceLateralErrorMeters": 0.026829974299962877
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.013302052414622609,
+      "ConstantForceErrorMeters": 0.00022852583998508738,
+      "ConstantForceLateralErrorMeters": 2.830356298434026e-06
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.053579104905952205,
+      "ConstantForceErrorMeters": 0.001425195222408991,
+      "ConstantForceLateralErrorMeters": 0.0001365512057049049
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.21535146647163822,
+      "ConstantForceErrorMeters": 0.008153843234682167,
+      "ConstantForceLateralErrorMeters": 0.002230278955600559
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.012649975238796778,
+      "ConstantForceErrorMeters": 0.0006480533615036479,
+      "ConstantForceLateralErrorMeters": 0.00014346272550931464
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04908404149851842,
+      "ConstantForceErrorMeters": 0.004396617582547204,
+      "ConstantForceLateralErrorMeters": 0.0005799371028057838
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.1874680317702016,
+      "ConstantForceErrorMeters": 0.026605515245260954,
+      "ConstantForceLateralErrorMeters": 3.94617350424507e-05
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.011656171658945613,
+      "ConstantForceErrorMeters": 0.0021069715615439793,
+      "ConstantForceLateralErrorMeters": 0.00042908226306344257
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04198521699747494,
+      "ConstantForceErrorMeters": 0.01436338821801437,
+      "ConstantForceLateralErrorMeters": 0.0015963273057594896
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.14491487821977767,
+      "ConstantForceErrorMeters": 0.08591763166559258,
+      "ConstantForceLateralErrorMeters": 0.001973988739860117
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "progressive-closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.009861104169630994,
+      "ConstantForceErrorMeters": 0.003440598267822174,
+      "ConstantForceLateralErrorMeters": 0.0008673692949092834
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "progressive-closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.02950172862223424,
+      "ConstantForceErrorMeters": 0.024280304931242253,
+      "ConstantForceLateralErrorMeters": 0.007122383635751111
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "progressive-closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.06876349564635097,
+      "ConstantForceErrorMeters": 0.1475805351640558,
+      "ConstantForceLateralErrorMeters": 0.054493767690780875
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "progressive-full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.012948877113746265,
+      "ConstantForceErrorMeters": 0.0007495848544768576,
+      "ConstantForceLateralErrorMeters": 0.0007151529721829632
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "progressive-full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.051520704537588176,
+      "ConstantForceErrorMeters": 0.004304578309864089,
+      "ConstantForceLateralErrorMeters": 0.004121815012966897
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "progressive-full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.20355511693938555,
+      "ConstantForceErrorMeters": 0.025951566206036364,
+      "ConstantForceLateralErrorMeters": 0.025175235304143263
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "progressive-part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.010950786328827736,
+      "ConstantForceErrorMeters": 0.0021889318069345555,
+      "ConstantForceLateralErrorMeters": 0.0008306966585184478
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "progressive-part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.03720859102365108,
+      "ConstantForceErrorMeters": 0.015433254275549998,
+      "ConstantForceLateralErrorMeters": 0.0061016009932415675
+    },
+    {
+      "Scenario": "straight-80",
+      "Input": "progressive-part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.11401300869520502,
+      "ConstantForceErrorMeters": 0.09600271355956977,
+      "ConstantForceLateralErrorMeters": 0.04502409448227504
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.009178259143143684,
+      "ConstantForceErrorMeters": 0.003738958889882681,
+      "ConstantForceLateralErrorMeters": 0.0006563739712163488
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.028440105008033584,
+      "ConstantForceErrorMeters": 0.024945324907289314,
+      "ConstantForceLateralErrorMeters": 0.001957557058161476
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.08064746074498058,
+      "ConstantForceErrorMeters": 0.14514649302474544,
+      "ConstantForceLateralErrorMeters": 0.00024040533042428425
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "countersteer-high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.011580205927627468,
+      "ConstantForceErrorMeters": 0.0010799685622588481,
+      "ConstantForceLateralErrorMeters": 0.0006221743429537829
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "countersteer-high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04506466132092061,
+      "ConstantForceErrorMeters": 0.00627917808418354,
+      "ConstantForceLateralErrorMeters": 0.003279441647781497
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "countersteer-high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.1728341035081075,
+      "ConstantForceErrorMeters": 0.03465350893442536,
+      "ConstantForceLateralErrorMeters": 0.015226224087457538
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.012116399711483471,
+      "ConstantForceErrorMeters": 0.0001751887704440036,
+      "ConstantForceLateralErrorMeters": 0.00016788125983880505
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04893126253046562,
+      "ConstantForceErrorMeters": 0.001485901321433695,
+      "ConstantForceLateralErrorMeters": 0.0011878596282206284
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.19856948683001097,
+      "ConstantForceErrorMeters": 0.011448751044952105,
+      "ConstantForceLateralErrorMeters": 0.008326660455464577
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "high",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.01137657254159497,
+      "ConstantForceErrorMeters": 0.0008301937560330655,
+      "ConstantForceLateralErrorMeters": 2.6984879358425782e-05
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "high",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04374897059201097,
+      "ConstantForceErrorMeters": 0.005065157708139023,
+      "ConstantForceLateralErrorMeters": 0.0003092525377172343
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "high",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.16663307155626175,
+      "ConstantForceErrorMeters": 0.02810096738276557,
+      "ConstantForceLateralErrorMeters": 0.005192298333929283
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.01019464224714675,
+      "ConstantForceErrorMeters": 0.0023360017092467398,
+      "ConstantForceLateralErrorMeters": 0.000359746620459262
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.035352605735000715,
+      "ConstantForceErrorMeters": 0.015293154674978436,
+      "ConstantForceLateralErrorMeters": 0.0009756696051894844
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.11567390731296344,
+      "ConstantForceErrorMeters": 0.08863645928144663,
+      "ConstantForceLateralErrorMeters": 0.0016200074228188144
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "progressive-closed",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.008512226866829209,
+      "ConstantForceErrorMeters": 0.0037099052973590977,
+      "ConstantForceLateralErrorMeters": 0.0007277905405848221
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "progressive-closed",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.023520507519279477,
+      "ConstantForceErrorMeters": 0.0254646641367028,
+      "ConstantForceLateralErrorMeters": 0.006319459524670067
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "progressive-closed",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.04276331867757855,
+      "ConstantForceErrorMeters": 0.15210716576744146,
+      "ConstantForceLateralErrorMeters": 0.05008648988502085
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "progressive-full",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.011965515065513497,
+      "ConstantForceErrorMeters": 0.0006212456686043432,
+      "ConstantForceLateralErrorMeters": 0.0006188669995126781
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "progressive-full",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.04803005904278188,
+      "ConstantForceErrorMeters": 0.0037457972829374312,
+      "ConstantForceLateralErrorMeters": 0.003662308538986824
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "progressive-full",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.19332248216916983,
+      "ConstantForceErrorMeters": 0.024239308532580058,
+      "ConstantForceLateralErrorMeters": 0.023241922530982145
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "progressive-part",
+      "Seconds": 0.06,
+      "ConstantVelocityErrorMeters": 0.009753482047382222,
+      "ConstantForceErrorMeters": 0.0023882949411777,
+      "ConstantForceLateralErrorMeters": 0.0007029810097090431
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "progressive-part",
+      "Seconds": 0.12,
+      "ConstantVelocityErrorMeters": 0.03236891368372569,
+      "ConstantForceErrorMeters": 0.01617677144711077,
+      "ConstantForceLateralErrorMeters": 0.005420062558284235
+    },
+    {
+      "Scenario": "straight-90",
+      "Input": "progressive-part",
+      "Seconds": 0.24,
+      "ConstantVelocityErrorMeters": 0.09657906691504668,
+      "ConstantForceErrorMeters": 0.09782855080451212,
+      "ConstantForceLateralErrorMeters": 0.04151615539303888
+    }
+  ]
+}
