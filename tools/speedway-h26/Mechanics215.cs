@@ -90,7 +90,7 @@ internal readonly record struct Patch215(Vec215 Arm, Vec215 Radial, Vec215 Axle,
     Vec215 Velocity, Vec215 SteerJacobian, double Gap, double NormalSpeed);
 
 internal sealed class Geometry215(Geometry214 inherited, Axes215 axes, Leg216? leg = null, SpatialBike36? spatial = null,
-    FrontContact221 frontContact = default)
+    FrontContact221 frontContact = default, GamePhysics232? gamePhysics = null)
 {
     internal const double RollInertia = 12;
     internal const double MaxRoll = Math.PI / 3;
@@ -100,6 +100,7 @@ internal sealed class Geometry215(Geometry214 inherited, Axes215 axes, Leg216? l
     internal Axes215 Axes => axes;
     internal Leg216? Leg => leg;
     internal FrontContact221 FrontContact => frontContact;
+    internal GamePhysics232? GamePhysics => gamePhysics;
     internal static Vec215 FrontAxle(double steer) => new(-Math.Sin(steer), Math.Cos(steer), 0);
     internal Vec215 Neutral => new(inherited.RiderNeutral.X, 0, inherited.RiderNeutral.Y);
     internal Vec215 Central => new(RollInertia, inherited.PitchCentral, inherited.YawCentral);

@@ -1,4 +1,5 @@
 
+using System.Diagnostics;
 using CoreSim;
 using SharedWorldSpeedway;
 using System.Text.Json.Serialization;
@@ -24,9 +25,13 @@ internal sealed record Forces215(Tyre215 Front, Tyre215 Rear, Vec215 Rider, Vec2
     public LegLoads216? LeftFoot { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public FrontResponse221 FrontResponse { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public double SoilResistanceNewtons { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public double SoilLossWatts { get; init; }
     internal double Loss => EngineLoss + TransmissionLoss + BearingLoss + SlideLoss + Front.NormalLoss + Rear.NormalLoss +
         (PassiveSupport?.Loss ?? 0) + (LeftFoot is { } foot ? foot.StopLoss + foot.Contact.Dissipation : 0) +
-        FrontResponse.RelaxationLossWatts;
+        FrontResponse.RelaxationLossWatts + SoilLossWatts;
     internal Vec215 GroundForce => Front.Force + Rear.Force + (LeftFoot?.Force ?? default);
 }
 
@@ -54,9 +59,18 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
     private const double MinimumStep = 2e-8;
     private const double SupportWorkErrorWatts = .25;
     private readonly ModelHorizontal214 horizontal = new();
-    private readonly RearWheelParameters wheel = physics.RearWheel ?? RearWheelParameters.Default;
+    private readonly RearWheelParameters wheel = geometry.GamePhysics is { } game
+        ? (physics.RearWheel ?? RearWheelParameters.Default) with { WheelInertiaKgMetersSquared = game.RearInertia }
+        : physics.RearWheel ?? RearWheelParameters.Default;
     private readonly TwoContactBikeParameters steer = physics.TwoContactBike ?? TwoContactBikeParameters.Default;
-    private readonly EngineLossH26 loss = settings.H26!.EngineLoss!;
+    private readonly EngineLossH26 loss = geometry.GamePhysics is { } game
+        ? settings.H26!.EngineLoss! with { PumpingNewtonMeterSeconds = game.Pumping }
+        : settings.H26!.EngineLoss!;
+    private readonly LaunchParameters144 launch = geometry.GamePhysics is { } game
+        ? LaunchParameters144.Default with { CrankInertiaKgMetersSquared = game.CrankInertia }
+        : LaunchParameters144.Default;
+    private readonly CrankClutch144.MidpointWorkspace64? midpointWorkspace = geometry.GamePhysics?.DeferredAuthority == true ? new() : null;
+    private CrankClutch144? reusableShaft;
     private readonly Vec215? seatedReference = support?.SeatedReference(geometry, LoadBasedTyreGrip.GravityMetersPerSecondSquared);
     private readonly double grip = LoadBasedTyreGrip.Budget((float)geometry.Base.Mass, surface,
         physics.TwoContactBike ?? TwoContactBikeParameters.Default, physics.LoadBasedTyres).EffectiveFrictionCoefficient *
@@ -65,6 +79,9 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
     internal Step215 Step(State215 start, Activation215[] queue, double duration, double impairment = 0,
         SolveTrace46? audit = null)
     {
+        var costs = GameCost232.Current;
+        long startCost = costs?.Start() ?? 0;
+        if (costs is not null) costs.Calls++;
         if (!double.IsFinite(duration) || duration is <= 0 or > .005001)
             throw new ArgumentOutOfRangeException(nameof(duration));
         if (audit is not null) audit.Requested = duration;
@@ -116,6 +133,7 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
 
             if (!converged && duration > MinimumStep)
             {
+                if (costs is not null) { costs.MidpointIterations += iteration; costs.MidpointSplits++; }
                 audit?.Attempts.Add(new(duration, iteration, error, "midpoint bisection", [], null));
                 duration /= 2;
                 continue;
@@ -125,14 +143,23 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
                 audit?.Attempts.Add(new(duration, iteration, error, "midpoint rejected", [], null));
                 throw new InvalidOperationException("coupled midpoint did not converge");
             }
+            if (costs is not null) costs.MidpointIterations += iteration + 1;
             var drift = start with { Momentum = mid.Momentum };
+            long contactCost = costs?.Start() ?? 0;
             double fb = geometry.GapBound(drift, motion, true, steeringRate, duration);
             double rb = geometry.GapBound(drift, motion, false, steeringRate, duration);
-            var events = new[] { Find(true, fb), Find(false, rb), FindFoot() }.OfType<ContactEvent215>()
-                .OrderBy(e => e.Seconds).ThenByDescending(e => e.Front).ToArray();
+            var firstFront = Find(true, fb);
+            var firstRear = Find(false, rb);
+            var firstFoot = FindFoot();
+            var events = geometry.GamePhysics?.DeferredAuthority == true && firstFront is null && firstRear is null && firstFoot is null
+                ? Array.Empty<ContactEvent215>()
+                : new[] { firstFront, firstRear, firstFoot }.OfType<ContactEvent215>()
+                    .OrderBy(e => e.Seconds).ThenByDescending(e => e.Front).ToArray();
+            if (costs is not null) { costs.ContactSearches++; costs.ContactTicks += Stopwatch.GetTimestamp() - contactCost; }
             if (events.Length > 0 && events[0].Seconds > EventTimeTolerance &&
                 events[0].Seconds < duration - EventTimeTolerance)
             {
+                if (costs is not null) costs.EventSplits++;
                 audit?.Attempts.Add(new(duration, iteration + 1, error, "contact split", events, null));
                 // If several nearby contacts keep moving the root on re-solving,
                 // advance a demonstrably earlier prefix and recheck the event there.
@@ -150,6 +177,7 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
             // Reject the interval before committing any impulses or advancing the clock.
             if (support != null && Math.Abs(energyResidual) > SupportWorkErrorWatts * duration + 1e-8)
             {
+                if (costs is not null) costs.EnergySplits++;
                 audit?.Attempts.Add(new(duration, iteration + 1, error, "work bisection", events, energyResidual));
                 if (duration <= MinimumStep) throw new InvalidOperationException("support work quadrature did not converge");
                 duration /= 2;
@@ -189,7 +217,14 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
             energyResidual = e1 - e0 - (f.EnginePower - f.Loss + work + f.SteeringPower) * duration;
             var projected = new GeometryReceipt215(start.Pose, mid.Pose, end.Pose, fb, rb, end.Pose.Yaw,
                 f.Front.Patch.Arm, f.Rear.Patch.Arm);
+            if (geometry.GamePhysics?.DeferredAuthority == true)
+            {
+                var (yaw, roll) = SteeringBands(start, mid, motion, f.Front.Normal, f.Front.NormalLoss, f.Front.Capacity,
+                    duration, steeringRate);
+                f = f with { FrontYawBand = yaw, FrontRollBand = roll };
+            }
             audit?.Attempts.Add(new(duration, iteration + 1, error, "accepted", events, energyResidual));
+            if (costs is not null) costs.PlantTicks += Stopwatch.GetTimestamp() - startCost;
             return new(start, mid, end, f, request, receipt, projected, events, e0, e1, work, energyResidual,
                 Moment(f), (afterMotion.RiderRate - beforeMotion.RiderRate) / duration,
                 (afterMotion.WorldRate - beforeMotion.WorldRate) / duration, subdivisions);
@@ -279,6 +314,9 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
 
     private Forces215 Evaluate(State215 initial, State215 s, Kinematics215 m, double dt, double steeringRate, double impairment)
     {
+        var costs = GameCost232.Current;
+        if (costs is not null) costs.ForceEvaluations++;
+        long tyreStart = costs?.Start() ?? 0;
         var front = geometry.Contact(s, m, true, steeringRate);
         var rear = geometry.Contact(s, m, false, steeringRate);
         var (nf, df) = Support(front);
@@ -287,7 +325,12 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
         double lean = inheritedLeanScale ? Math.Min(1, Math.Abs(s.Pose.Roll) / settings.MaximumLeanRadians) : 0;
         double sf = .115 * (1 - .13 * lean), sr = .104 * (1 - .25 * lean);
         double u = rear.Velocity.Dot(rear.Forward), v = rear.Velocity.Dot(rear.Side);
-        double side = v / HandlingContact.Scale(u, sr, gripAcceleration);
+        double sideScale = HandlingContact.Scale(u, sr, gripAcceleration);
+        double side = v / sideScale;
+        double soilShare = geometry.GamePhysics is { SoilResistance: > 0 } game && drivetrain
+            ? Math.Min(cr, GamePhysics232.SoilShare(nr, v, sideScale, game.SoilResistance)) : 0;
+        double soilForce = soilShare > 0 ? -soilShare * u / Math.Sqrt(u * u + .25) : 0;
+        double shearCapacity = cr - soilShare;
         var engine = Engine500Parameters.Default;
         double ratio = engine.ShortOverallRatio + (engine.LongOverallRatio - engine.ShortOverallRatio) * rider.Setup.Gearing;
         double throttle = s.Command.Bike.Drive * (1 - impairment);
@@ -295,27 +338,51 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
         double rim = s.Wheel / geometry.Base.WheelInertia - m.BodyRate.Y;
         double shiftedCrank = initial.Crank / geometry.Base.CrankInertia - m.BodyRate.Y;
         double shiftedWheel = initial.Wheel / geometry.Base.WheelInertia - m.BodyRate.Y;
+        if (costs is not null) costs.TyreTicks += Stopwatch.GetTimestamp() - tyreStart;
+        long transmissionStart = costs?.Start() ?? 0;
         ClutchTrial64 trial = default;
         if (drivetrain)
         {
-            var shaft = new CrankClutch144(LaunchParameters144.Default, shiftedCrank, loss);
+            var shaft = midpointWorkspace is null ? new CrankClutch144(launch, shiftedCrank, loss) :
+                reusableShaft ??= new CrankClutch144(launch, shiftedCrank, loss);
+            var engineMidpoint = midpointWorkspace is null ? shaft.EngineMidpointEvaluator64(throttle, dt) :
+                midpointWorkspace.Prepare(shaft, shiftedCrank, throttle, dt);
             trial = shaft.Evaluate64(throttle, ratio, engine.Efficiency, dt, initial.Time >= release - 5e-12,
-                torque => RearWheelDynamics.EvaluateCombined64(u, side, shiftedWheel, geometry.Base.Mass, cr, torque, 0, dt, wheel),
-                shaft.EngineMidpointEvaluator64(throttle, dt));
+                torque => RearWheelDynamics.EvaluateCombined64(u, side, shiftedWheel, geometry.Base.Mass, shearCapacity, torque, 0, dt, wheel),
+                engineMidpoint);
         }
+        if (costs is not null)
+        {
+            costs.DrivetrainTicks += Stopwatch.GetTimestamp() - transmissionStart;
+            costs.ClutchQueries += trial.WheelQueries;
+            costs.WheelIterations += trial.Wheel.Iterations;
+        }
+        tyreStart = costs?.Start() ?? 0;
         double fx = drivetrain ? trial.Wheel.Force : 0;
-        double fy = drivetrain ? RearWheelDynamics.CoupledLateralForce(cr, side, trial.Wheel) : -cr * side / Math.Sqrt(1 + side * side);
-        var ff = FrontTyre(front, out var frontResponse);
-        var rr = new Tyre215(rear, nr, fx, fy, cr, dr);
+        double fy = drivetrain ? RearWheelDynamics.CoupledLateralForce(shearCapacity, side, trial.Wheel) : -cr * side / Math.Sqrt(1 + side * side);
+        double slip = geometry.Base.Radius * rim - u;
+        if (drivetrain && geometry.GamePhysics?.DirectTyre == true)
+        {
+            double mobility = geometry.Base.Radius * geometry.Base.Radius / geometry.Base.WheelInertia + 1 / geometry.Base.Mass;
+            double relaxation = shearCapacity * mobility * wheel.MinimumContactRelaxationSeconds;
+            double speedScale = wheel.LongitudinalSlipStiffnessRatio;
+            double scale = Math.Sqrt(speedScale * speedScale *
+                (u * u + wheel.LowSpeedMetersPerSecond * wheel.LowSpeedMetersPerSecond) + relaxation * relaxation);
+            (fx, fy) = GamePhysics232.Tyre(shearCapacity, slip, side, scale);
+        }
+        var ff = FrontTyre(s, m, front, nf, df, cf, sf, steeringRate, out var frontResponse);
+        var rr = new Tyre215(rear, nr, soilForce == 0 ? fx : fx + soilForce, fy, cr, dr);
         double rpm = crank * 30 / Math.PI;
         double viscous = drivetrain ? loss.Mechanical(crank) + loss.Pumping(crank, throttle) : 0;
         double gross = drivetrain ? throttle * (Engine500.Torque(rpm) + loss.Mechanical(crank)) : 0;
         double drive = trial.Torque * ratio * (trial.Torque >= 0 ? engine.Efficiency : 1 / engine.Efficiency);
         double bearing = drivetrain ? wheel.BearingResistanceNewtonMeterSeconds * rim : 0;
         double crankDerivative = gross - viscous - trial.Torque;
-        double wheelDerivative = drive - bearing + rear.Axle.Dot(rear.Radial.Cross(rr.Force));
+        // Soil displacement acts on the carrier velocity. The corresponding equivalent
+        // contact couple cancels its spin work, leaving shear as the rotor reaction.
+        var wheelForce = soilForce == 0 ? rr.Force : rr.Force - rear.Forward * soilForce;
+        double wheelDerivative = drive - bearing + rear.Axle.Dot(rear.Radial.Cross(wheelForce));
         if (!drivetrain) wheelDerivative = 0;
-        double slip = geometry.Base.Radius * rim - u;
         double slideLoss = geometry.FrontContact.Enabled ? frontResponse.ContactLossWatts + fx * slip - fy * v :
             -ff.Force.Plane.Dot(front.Velocity.Plane) + fx * slip - fy * v;
         var p = s.Momentum / geometry.Base.Mass;
@@ -323,9 +390,10 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
         var drag = drivetrain ? new Vec215(p.X, p.Y, 0) * (-(LongitudinalDynamics.ProvisionalBaseResistanceForceNewtons +
             LongitudinalDynamics.ProvisionalQuadraticResistanceCoefficient * speed * speed) / Math.Sqrt(speed * speed + .25)) : default;
         // Tangential forces over the available half-step steering range, at the same kinematics.
-        var left = SteeringMoment(-1);
-        var right = SteeringMoment(1);
-        var center = SteeringMoment(0);
+        var (yawBand, rollBand) = geometry.GamePhysics?.DeferredAuthority == true ? default :
+            SteeringBands(initial, s, m, nf, df, cf, dt, steeringRate);
+        if (costs is not null) costs.TyreTicks += Stopwatch.GetTimestamp() - tyreStart;
+        long supportStart = costs?.Start() ?? 0;
         var passive = Pads(s, m, steeringRate);
         var (muscle, legLoads) = geometry.Leg is { } leg
             ? leg.Evaluate(geometry, s, m, seatedReference ?? geometry.Neutral, actuator, passive)
@@ -333,31 +401,47 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
         double steeringPower = -ff.Force.Dot(front.SteerJacobian) * steeringRate;
         if (passive is { } pads) steeringPower += pads.SteerPower;
         if (geometry.FrontContact.PolarInertiaKgM2 > 0) steeringPower += frontResponse.SteeringReactionWatts;
+        if (costs is not null) costs.SupportTicks += Stopwatch.GetTimestamp() - supportStart;
         return new(ff, rr, muscle, drag, rpm, gross - viscous,
             crankDerivative, wheelDerivative, slip / Math.Sqrt(u * u + wheel.LowSpeedMetersPerSecond * wheel.LowSpeedMetersPerSecond),
             steeringRate, gross * crank, viscous * crank,
             trial.Torque * (crank - ratio * rim) + (trial.Torque * ratio - drive) * rim,
-            bearing * rim, slideLoss - drag.Dot(p), steeringPower,
-            Span(left.Z, center.Z, right.Z), Span(left.X, center.X, right.X)) { PassiveSupport = passive, LeftFoot = legLoads, FrontResponse = frontResponse };
+            bearing * rim, slideLoss - drag.Dot(p), steeringPower, yawBand, rollBand)
+        {
+            PassiveSupport = passive, LeftFoot = legLoads, FrontResponse = frontResponse,
+            SoilResistanceNewtons = soilForce, SoilLossWatts = soilForce == 0 ? 0 : -soilForce * u
+        };
+    }
+
+    private (double Yaw, double Roll) SteeringBands(State215 initial, State215 s, Kinematics215 m,
+        double normal, double normalLoss, double capacity, double dt, double steeringRate)
+    {
+        double lean = inheritedLeanScale ? Math.Min(1, Math.Abs(s.Pose.Roll) / settings.MaximumLeanRadians) : 0;
+        double scale = .115 * (1 - .13 * lean);
+        var left = SteeringMoment(-1);
+        var right = SteeringMoment(1);
+        var center = SteeringMoment(0);
+        return (Span(left.Z, center.Z, right.Z), Span(left.X, center.X, right.X));
 
         Vec215 SteeringMoment(int sign)
         {
             double angle = Math.Clamp(initial.Steer + sign * steer.SteeringRateRadiansPerSecond * dt / 2,
                 -steer.MaximumSteeringRadians, steer.MaximumSteeringRadians);
             var patch = geometry.Contact(s with { Steer = angle }, m, true, steeringRate);
-            var tyre = FrontTyre(patch, out _);
+            var tyre = FrontTyre(s, m, patch, normal, normalLoss, capacity, scale, steeringRate, out _);
             return s.Pose.Body(patch.Arm.Cross(tyre.Force));
         }
+    }
 
-        Tyre215 FrontTyre(Patch215 patch, out FrontResponse221 response)
-        {
-            double sideSpeed = patch.Velocity.Dot(patch.Side);
-            double scale = HandlingContact.Scale(patch.Velocity.Dot(patch.Forward), sf, gripAcceleration);
-            if (geometry.FrontContact.Enabled)
-                return geometry.FrontContact.Evaluate(s, m, patch, nf, df, cf, scale, steeringRate, out response);
-            response = default;
-            return new(patch, nf, 0, -cf * sideSpeed / Math.Sqrt(sideSpeed * sideSpeed + scale * scale), cf, df);
-        }
+    private Tyre215 FrontTyre(State215 state, Kinematics215 motion, Patch215 patch, double normal, double normalLoss,
+        double capacity, double lateralScale, double steeringRate, out FrontResponse221 response)
+    {
+        double sideSpeed = patch.Velocity.Dot(patch.Side);
+        double scale = HandlingContact.Scale(patch.Velocity.Dot(patch.Forward), lateralScale, grip * gravity);
+        if (geometry.FrontContact.Enabled)
+            return geometry.FrontContact.Evaluate(state, motion, patch, normal, normalLoss, capacity, scale, steeringRate, out response);
+        response = default;
+        return new(patch, normal, 0, -capacity * sideSpeed / Math.Sqrt(sideSpeed * sideSpeed + scale * scale), capacity, normalLoss);
     }
 
     private (double Normal, double DampingLoss) Support(Patch215 p)

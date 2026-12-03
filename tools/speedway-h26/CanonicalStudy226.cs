@@ -176,12 +176,19 @@ internal static partial class Study191
                     Reject(ex.Message, candidateDuration, s, (ex as ChassisEnvelope36)?.Candidate, null, null, null);
                     break;
                 }
+                var costs = GameCost232.Current;
+                long sweepStart = costs?.Start() ?? 0;
                 var tail = lab.Course.Mark(row.After, geometry);
                 double nextEdge = shape.Clearance(lab.Track, geometry, row.After, true);
                 double nextGround = shape.GroundMargin(geometry, row.After);
                 double sweep = Math.Min(edge, nextEdge) - shape.TransportBound(geometry, row) * .5;
                 double hard = Math.Min(floor, nextGround) - shape.TransportBound(geometry, row, groundOnly: true) * .5;
                 string? violation = hard <= 0 ? "swept hard-part ground" : CornerCourse216.Violation(tail, sweep);
+                if (costs is not null)
+                {
+                    costs.Sweeps++;
+                    costs.SweepTicks += System.Diagnostics.Stopwatch.GetTimestamp() - sweepStart;
+                }
                 if (violation is not null)
                 {
                     bool boundOnly = hard <= 0 && nextGround > 0 && floor > 0 ||
@@ -298,6 +305,9 @@ internal static partial class Study191
         var f = r.Motion.Flight;
         return new(Hash46(r.Schedule), Hash46(f.Steps.Select(s => s.After)), Hash46(f.Steps.Select(s =>
                 new { s.Plan, s.Contacts, s.Forces, s.EnergyResidual, s.ActuatorPower, s.Horizontal })),
-            Hash46([Config46(lab, g, clock)]), f.Steps.Length, f.Final, f.Stop, f.Boundary, f.Ground);
+            g.GamePhysics is { } model
+                ? Hash46<object>([Config46(lab, g, clock), model])
+                : Hash46([Config46(lab, g, clock)]),
+            f.Steps.Length, f.Final, f.Stop, f.Boundary, f.Ground);
     }
 }

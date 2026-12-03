@@ -61,28 +61,58 @@ public sealed class CrankClutch144
     {
         double omega=Omega;
         if(seconds==0) return _=>omega;
-        double c=2*Parameters.CrankInertiaKgMetersSquared/seconds;
-        var lines=new (double Lo,double Hi,double Numerator,double Denominator)[Engine500.Curve.Count];
-        for(int i=0;i<lines.Length;i++)
+        var lines = new (double Lo, double Hi, double Numerator, double Denominator)[Engine500.Curve.Count];
+        FillMidpointLines(lines, omega, throttle, seconds);
+        return torque => EvaluateMidpointLines(lines, torque);
+    }
+
+    private void FillMidpointLines((double Lo, double Hi, double Numerator, double Denominator)[] lines,
+        double omega, double throttle, double seconds)
+    {
+        double c = 2 * Parameters.CrankInertiaKgMetersSquared / seconds;
+        double drag = LossH26 is { } loss ? loss.NetViscosity(throttle) : Parameters.CrankDragNewtonMeterSeconds;
+        for (int i = 0; i < lines.Length; i++)
         {
-            var a=Engine500.Curve[i];
-            var b=i+1<lines.Length?Engine500.Curve[i+1]:new EngineTorquePoint(double.PositiveInfinity,0);
-            double lo=a.Rpm*Math.PI/30,hi=b.Rpm*Math.PI/30;
-            double slope=double.IsFinite(hi)?(b.NewtonMeters-a.NewtonMeters)/(hi-lo):0;
-            double intercept=a.NewtonMeters-slope*lo;
-            double denominator=LossH26 is null?c+Parameters.CrankDragNewtonMeterSeconds-throttle*slope:
-                c+LossH26.NetViscosity(throttle)-throttle*slope;
-            lines[i]=(lo,hi,c*omega+throttle*intercept,denominator);
+            var a = Engine500.Curve[i];
+            var b = i + 1 < lines.Length ? Engine500.Curve[i + 1] : new EngineTorquePoint(double.PositiveInfinity, 0);
+            double lo = a.Rpm * Math.PI / 30, hi = b.Rpm * Math.PI / 30;
+            double slope = double.IsFinite(hi) ? (b.NewtonMeters - a.NewtonMeters) / (hi - lo) : 0;
+            double intercept = a.NewtonMeters - slope * lo;
+            lines[i] = (lo, hi, c * omega + throttle * intercept, c + drag - throttle * slope);
         }
-        return torque=>
+    }
+
+    private static double EvaluateMidpointLines((double Lo, double Hi, double Numerator, double Denominator)[] lines,
+        double torque)
+    {
+        foreach (var line in lines)
         {
-            foreach(var line in lines)
-            {
-                double value=(line.Numerator-torque)/line.Denominator;
-                if(value>=line.Lo-1e-9&&value<=line.Hi+1e-9) return Math.Max(0,value);
-            }
-            throw new InvalidOperationException("No nonnegative crank midpoint; no hidden stall reset.");
-        };
+            double value = (line.Numerator - torque) / line.Denominator;
+            if (value >= line.Lo - 1e-9 && value <= line.Hi + 1e-9) return Math.Max(0, value);
+        }
+        throw new InvalidOperationException("No nonnegative crank midpoint; no hidden stall reset.");
+    }
+
+    // Optional single-owner scratch space for repeated MODEL trial evaluation.
+    // The affine equation and ordering are identical to the allocating evaluator.
+    public sealed class MidpointWorkspace64
+    {
+        private readonly (double Lo, double Hi, double Numerator, double Denominator)[] lines = new
+            (double, double, double, double)[Engine500.Curve.Count];
+        private readonly Func<double, double> evaluate;
+
+        public MidpointWorkspace64() => evaluate = Evaluate;
+
+        public Func<double, double> Prepare(CrankClutch144 shaft, double initialOmega, double throttle, double seconds)
+        {
+            if (!double.IsFinite(initialOmega) || initialOmega < 0 || !double.IsFinite(seconds) || seconds <= 0)
+                throw new ArgumentOutOfRangeException(nameof(initialOmega));
+            shaft.Omega = initialOmega;
+            shaft.FillMidpointLines(lines, initialOmega, throttle, seconds);
+            return evaluate;
+        }
+
+        private double Evaluate(double torque) => EvaluateMidpointLines(lines, torque);
     }
 
     public Engine500Command Prepare(double throttle,double ratio,double efficiency,double seconds,bool released,Func<double,RearWheelStep> wheelAtTorque)
