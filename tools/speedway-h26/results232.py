@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import json
 import math
+import shutil
 import statistics
 from pathlib import Path
 from verify219 import regression
@@ -139,6 +140,19 @@ def verify(root):
     for case in holdout["Results"]:
         trace = load(root / (case["Name"] + ".json.gz"))
         assert case["Exact"] and trace["ArchivedCommands"] == 0 and trace["Case"] == case
+    supplemental = {}
+    for model in ("B", "E"):
+        directory = root / "held-comparisons" / model
+        comparison = load(directory / "held-results.json")
+        freeze = load(directory / "held-freeze.json")
+        assert comparison["Model"] == freeze["Model"]
+        assert comparison["Starts"] == freeze["Starts"] == holdout["Starts"]
+        assert len(comparison["Results"]) == 4
+        for case in comparison["Results"]:
+            trace = load(directory / (case["Name"] + ".json.gz"))
+            assert case["Exact"] and trace["ArchivedCommands"] == 0 and trace["Case"] == case
+            assert same(trace["Tape"]["Expected"], case["Digest"])
+        supplemental[model] = sum(case["Four"] for case in comparison["Results"])
     parent, parent_failed = regression(root / "regression" / "base-matched.trx.gz")
     current, current_failed = regression(root / "regression" / "game-matched.trx.gz")
     assert parent_failed == current_failed and len(current_failed) == 10
@@ -146,7 +160,26 @@ def verify(root):
     assert current["passed"] == parent["passed"] + 10 and current["total"] == parent["total"] + 10
     return {"Mechanics": 440, "Sensitivity": 72, "Convergence": 40, "Racing": len(racing), "HighSpeed": len(high),
             "Regression": current,
-            "HeldCompleted": sum(r["Four"] for r in holdout["Results"]), "ReferenceReplays": len(refs["Results"])}
+            "HeldCompleted": sum(r["Four"] for r in holdout["Results"]), "MatchedHoldoutCompletion": supplemental,
+            "ReferenceReplays": len(refs["Results"])}
+
+
+def compact_holdout(root, source):
+    results = load(source / "held-results.json")
+    model = results["Model"]["Name"].removesuffix("-race")
+    if model not in {"B", "E"}:
+        raise ValueError(f"Unexpected supplemental model {model}")
+    output = root / "held-comparisons" / model
+    output.mkdir(parents=True, exist_ok=True)
+    for name in ("held-results.json", "held-freeze.json"):
+        shutil.copyfile(source / name, output / name)
+    for case in results["Results"]:
+        name = case["Name"] + ".json.gz"
+        trace = load(source / name)
+        # Complete command and schedule histories reproduce the omitted repeated full states.
+        trace.pop("AcceptedStates")
+        encoded = json.dumps(trace, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+        (output / name).write_bytes(gzip.compress(encoded, compresslevel=6, mtime=0))
 
 
 def manifest(root):
@@ -164,9 +197,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--summarize", action="store_true")
+    parser.add_argument("--compact-holdout", type=Path)
     parser.add_argument("--seal", action="store_true")
     args = parser.parse_args()
-    if args.summarize:
+    if args.compact_holdout:
+        compact_holdout(args.root, args.compact_holdout)
+    elif args.summarize:
         write(args.root / "summary.json", make_summary(args.root))
     else:
         print(json.dumps(verify(args.root), indent=2))
