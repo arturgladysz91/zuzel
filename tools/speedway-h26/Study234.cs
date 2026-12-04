@@ -71,9 +71,12 @@ internal static partial class Study191
     private static Start47 Review234(CanonicalRun46 run, Tape48 tape, double time)
     {
         int i = Array.FindLastIndex(run.Motion.Flight.Steps, step => step.After.Time <= time + 1e-10);
-        return i < 0 ? new(tape.Seed, [], tape.Clock, null, tape.Clock.Review!.Anchor!.Value)
+        return i < 0 ? new(tape.Seed, Prefix234(tape, time), tape.Clock, null, tape.Clock.Review!.Anchor!.Value)
             : AtReview48(run, tape.Clock, i);
     }
+
+    private static Activation215[] Prefix234(Tape48 tape, double review) =>
+        tape.Tape.TakeWhile(c => c.Requested < review - ReviewTolerance46).ToArray();
 
     private readonly record struct Certificate234(string Stop, int Steps, double Boundary, double Ground,
         State215 End, Forces215? Last, double DirectionChange, double EnergyChange)
@@ -89,7 +92,7 @@ internal static partial class Study191
             ? (at.State, Submit38(at, history, action))
             : PendingAction234.Compact(at.State, history, action, delay);
         var seed = at with { State = state };
-        var f = Window38(lab, g, model, seed, queue, horizon, H36Footprint, exact: true, forecast: true, maxSteps: 72);
+        var f = Window38(lab, g, model, seed, queue, horizon, H36Footprint, exact: true, forecast: true, maxSteps: 120);
         return CertificateFrom234(g, f, at.State);
     }
 

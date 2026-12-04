@@ -95,7 +95,8 @@ internal static partial class Study191
             var model = lab.Engine(plant);
             int omit = 0, index = 0, comparisons = 0;
             var lines = new List<Example234>();
-            foreach (var command in input.Tape.Tape)
+            var rejected = new List<string>();
+            foreach (var command in input.Tape.Tape.Where(q => q.Requested >= input.Tape.Seed.State.Time - ReviewTolerance46))
             {
                 var at = Review234(input.Run, input.Tape, command.Requested);
                 double edge = H36Footprint.Clearance(lab.Track, plant, at.Seed.State);
@@ -109,14 +110,14 @@ internal static partial class Study191
                         throw new InvalidDataException("Compact forecast differs from the full command history.");
                     comparisons++;
                 }
-                if (!proof.Verified) { omit++; continue; }
+                if (!proof.Verified) { omit++; rejected.Add(proof.Stop); continue; }
                 lines.Add(new(input.Item1, at.Seed.Distance, Key234(at.Seed.Distance),
                     Tag234(lab, at.Seed.Distance, x, command.Command), x, at.Seed.State.Command,
                     at.Queue.Skip(at.Seed.State.Next).ToArray(), command.Command,
                     proof.Boundary, proof.Ground, proof.Steps, ReviewProbe234));
             }
             Console.WriteLine($"{input.Item1}: {lines.Count} verified examples, {omit} omitted");
-            return (Examples: lines.ToArray(), Omitted: omit, Comparisons: comparisons);
+            return (Examples: lines.ToArray(), Omitted: omit, Comparisons: comparisons, Rejected: rejected.ToArray());
         }).ToArray();
         var examples = cases.SelectMany(x => x.Examples).ToArray();
         var fits = examples.GroupBy(e => Bucket234(e.Key)).Select(group =>
@@ -131,6 +132,7 @@ internal static partial class Study191
         Save(Path.Combine(output, "library.json.gz"), library, true);
         Save(Path.Combine(output, "library-summary.json"), new { library.OfflineSeconds, library.Verified,
             library.Omitted, library.Sources, Fits = fits.Length, CompactForecastParity = cases.Sum(c => c.Comparisons),
+            OmittedReasons = cases.SelectMany(x => x.Rejected).GroupBy(x => x).ToDictionary(x => x.Key, x => x.Count()),
             Coverage = Enum.GetValues<Technique234>().Select(t => new { Technique = t.ToString(), Count = examples.Count(x => x.Technique == t) }) });
     }
 

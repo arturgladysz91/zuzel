@@ -19,7 +19,7 @@ internal static partial class Study191
         internal (Command215? Action, double Score, Technique234? Technique) Offer(Lab38 lab, double station,
             double[] x, bool fitted, Skill234 skill, Tune234 tune)
         {
-            double phase = Phase234(station), key = Key234(station);
+            double phase = Phase234(station), key = Key234(station + .6 * skill.Anticipation);
             int bucket = Bucket234(key);
             Example234? first = null, second = null;
             double low = double.PositiveInfinity, next = double.PositiveInfinity;
@@ -93,7 +93,7 @@ internal static partial class Study191
             }
             steering += .018 * skill.Line * (1 - Smooth37((.9 - x[18]) / .4));
             steering = x[17] + skill.Precision * (steering - x[17]);
-            drive *= 1 - .5 * skill.SpinControl * Smooth37((Math.Abs(x[9]) - .32) / .42);
+            drive += .12 * (1 - skill.SpinControl) * Smooth37((Math.Abs(x[9]) - .24) / .36);
             return (new(new((float)Math.Clamp(steering, -Steering217.MaximumSteeringRadians, Steering217.MaximumSteeringRadians),
                 (float)Math.Clamp(drive, 0, 1)), new(Math.Clamp(pose.X, -.22, .22),
                 Math.Clamp(pose.Y, -.20, .20), Math.Clamp(pose.Z, -.18, .18))) { LeftFoot = prior.LeftFoot }, low, first.Technique);
