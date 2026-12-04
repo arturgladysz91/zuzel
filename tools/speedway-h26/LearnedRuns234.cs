@@ -111,8 +111,14 @@ internal static partial class Study191
                 .WithDegreeOfParallelism(batch.Item3).Select(One).ToArray();
             double wall = watch.Elapsed.TotalSeconds;
             double processCpu = (process.TotalProcessorTime - cpu).TotalSeconds;
-            var rows = result.Select((r, i) => Save234(lab, r.g, output, $"{batch.Item1}-{batch.Item2}-{batch.Item3}-{i}",
-                batch.Item1, r.start, r.run, Four45, Expert234, profile: false)).ToArray();
+            // Command-only verification is outside the measured job. Replaying several
+            // complete riders concurrently keeps receipt generation separate from live throughput.
+            var rows = Enumerable.Range(0, result.Length).AsParallel().AsOrdered().WithDegreeOfParallelism(4).Select(i =>
+            {
+                var r = result[i];
+                return Save234(lab, r.g, output, $"{batch.Item1}-{batch.Item2}-{batch.Item3}-{i}",
+                    batch.Item1, r.start, r.run, Four45, Expert234, profile: false);
+            }).ToArray();
             return new { Mode = batch.Item1, Riders = batch.Item2, Workers = batch.Item3, WallSeconds = wall,
                 ProcessCpuSeconds = processCpu, Runs = rows };
 
@@ -208,6 +214,25 @@ internal static partial class Study191
                 Console.WriteLine($"{name} {row.First.PeakKph:F2} km/h at peak, {row.First.End:F1} m");
                 return row;
             }).ToArray();
+    }
+
+    private static void AnchoredOnline234(Lab38 lab, string output, string libraryPath, string localResults)
+    {
+        var training = ReadPlain214<System.Text.Json.JsonElement>(localResults);
+        var candidates = System.Text.Json.JsonSerializer.Deserialize<SportRow234[]>(training.GetProperty("Trials"), Json)!;
+        var best = candidates.Where(r => r.First.Completed).OrderBy(r => r.First.Seconds).FirstOrDefault();
+        if (best is null)
+        {
+            Save(Path.Combine(output, "online.json"), new { Attempted = false, Reason = "No complete anchored maneuver" });
+            return;
+        }
+        var g = Carrier234(lab);
+        var start = Start234(lab, g);
+        var controller = new Policy234(ReadLibrary234(libraryPath));
+        var live = Run234(lab, g, Basis233(lab), start, controller, "H", Four45, Expert234,
+            best.Tune with { StartAt = OpeningEnd234 });
+        var proof = Save234(lab, g, output, "anchored-online", "H", start, live, Four45, Expert234);
+        Save(Path.Combine(output, "online.json"), new { Attempted = true, Source = best, Result = proof });
     }
 
     private sealed record SportRow234(string Name, Tune234 Tune, string? Parent, Metrics48 First, Metrics48[] Windows,

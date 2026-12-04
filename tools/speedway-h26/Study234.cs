@@ -35,6 +35,7 @@ internal static partial class Study191
             case "hybrid": Benchmark234(lab, output, arguments[1], guarded: true); break;
             case "sport-hybrid": Sport234(lab, output, arguments[1], "H"); break;
             case "sport-anchored": Sport234(lab, output, arguments[1], "H", anchored: true); break;
+            case "anchored-online": AnchoredOnline234(lab, output, arguments[1], arguments[2]); break;
             case "sport": Sport234(lab, output, arguments[1]); break;
             case "held": HeldStudy234(lab, output, arguments[1]); break;
             case "multi": Multi234(lab, output, arguments[1]); break;
