@@ -1,0 +1,1121 @@
+{
+  "Controls": {
+    "B-100-0": "FCA3465B3DEAA5DDCA2FE50F7E55FB52F3A0AC7204CE6E99E6E90B8BF3D75AE8",
+    "recourse-00": "1B3578A1EE1751625ACFFAAE8000991C19EEF4A780040FCD65E86FCF802430C3",
+    "recourse-03": "17E0DAE8EA5ABD1725DBE9A25250F575EBD8C2D21064272381906FD87792F02D",
+    "recourse-04": "AEB9D5E483C044C25070FE1E6CAEB54AB6548C69430A8814F4B23CB36CB47ABA",
+    "recourse-53": "13CC546A745AA076300C235005522424F98F3591B99823A238F595162D22D52D"
+  },
+  "FactorialEffects": {
+    "0.25": {
+      "Drive": {
+        "MeanLoad": -463.91281301335346,
+        "MeanReserve": -644.3805734272287,
+        "MeanYawMoment": -70.64245601434017,
+        "MeanRollMoment": -28.76762632678376,
+        "MeanCurvature": -0.00037888057119070753,
+        "InwardRadians": -0.0019853877252582475
+      },
+      "Steering": {
+        "MeanLoad": 5.522128005099667,
+        "MeanReserve": -43.40031765274147,
+        "MeanYawMoment": 36.816763186077985,
+        "MeanRollMoment": 31.553598309720957,
+        "MeanCurvature": 0.0004075931369816239,
+        "InwardRadians": 0.0023218314631576753
+      },
+      "Forward": {
+        "MeanLoad": 0.5617954146692554,
+        "MeanReserve": 0.7937231610201181,
+        "MeanYawMoment": -0.1648752007924026,
+        "MeanRollMoment": 0.05276731838367388,
+        "MeanCurvature": 5.649273771427335e-07,
+        "InwardRadians": 3.826964780184738e-06
+      },
+      "Drive x Steering": {
+        "MeanLoad": -1.5583266038432768,
+        "MeanReserve": 24.03384825506965,
+        "MeanYawMoment": -18.63246189843641,
+        "MeanRollMoment": -17.53192062970889,
+        "MeanCurvature": -0.0002117773081023671,
+        "InwardRadians": -0.001189438416403954
+      },
+      "Drive x Forward": {
+        "MeanLoad": 0.4252587714812748,
+        "MeanReserve": 0.4788852756282651,
+        "MeanYawMoment": 0.3163764596817975,
+        "MeanRollMoment": 0.044088954492401466,
+        "MeanCurvature": 1.0931517624878555e-06,
+        "InwardRadians": 6.136779895582478e-06
+      },
+      "Steering x Forward": {
+        "MeanLoad": 0.0008448348923977278,
+        "MeanReserve": -0.05148034049901895,
+        "MeanYawMoment": -0.027325865534691296,
+        "MeanRollMoment": 0.03852404711695856,
+        "MeanCurvature": 2.0421664444518137e-07,
+        "InwardRadians": 1.3247834416141302e-06
+      },
+      "All three": {
+        "MeanLoad": 0.0069354072953089485,
+        "MeanReserve": -0.04757430314877098,
+        "MeanYawMoment": 0.0843625046103833,
+        "MeanRollMoment": 0.023593604965088222,
+        "MeanCurvature": 6.278329571640781e-07,
+        "InwardRadians": 3.617451154847018e-06
+      }
+    },
+    "0.5": {
+      "Drive": {
+        "MeanLoad": -441.75447292060215,
+        "MeanReserve": -632.4600652008098,
+        "MeanYawMoment": -53.58711792270003,
+        "MeanRollMoment": -38.11400185854566,
+        "MeanCurvature": -6.164508771966647e-05,
+        "InwardRadians": 0.00011121436003391771
+      },
+      "Steering": {
+        "MeanLoad": -73.11554486213912,
+        "MeanReserve": -149.73265023899984,
+        "MeanYawMoment": 22.775592396610847,
+        "MeanRollMoment": 35.64716279342194,
+        "MeanCurvature": -1.949142572244217e-06,
+        "InwardRadians": -0.00012726251495354113
+      },
+      "Forward": {
+        "MeanLoad": 3.778697605451285,
+        "MeanReserve": 5.405755652956216,
+        "MeanYawMoment": 0.0014436393718151308,
+        "MeanRollMoment": 0.36417701449235884,
+        "MeanCurvature": 1.7018925516590496e-06,
+        "InwardRadians": 2.3431947163032874e-05
+      },
+      "Drive x Steering": {
+        "MeanLoad": 65.07529643669706,
+        "MeanReserve": 115.3300489615503,
+        "MeanYawMoment": -7.5775487851802135,
+        "MeanRollMoment": -20.17709251891754,
+        "MeanCurvature": -0.00014566200699476503,
+        "InwardRadians": -0.001990494231967954
+      },
+      "Drive x Forward": {
+        "MeanLoad": -0.5589493940840242,
+        "MeanReserve": -1.0955654648446824,
+        "MeanYawMoment": 0.46155300431451085,
+        "MeanRollMoment": -0.02953070278746872,
+        "MeanCurvature": 9.08177434277705e-07,
+        "InwardRadians": 1.1925552331204514e-05
+      },
+      "Steering x Forward": {
+        "MeanLoad": -1.464588094446654,
+        "MeanReserve": -2.398024003575827,
+        "MeanYawMoment": -0.02990401209167448,
+        "MeanRollMoment": 0.06997595086864217,
+        "MeanCurvature": 2.6597267060691977e-06,
+        "InwardRadians": 3.416075890538828e-05
+      },
+      "All three": {
+        "MeanLoad": 1.2838554027434697,
+        "MeanReserve": 1.9443881427521745,
+        "MeanYawMoment": 0.11464532774411662,
+        "MeanRollMoment": 0.09362375425110536,
+        "MeanCurvature": -1.0361351256144686e-06,
+        "InwardRadians": -1.2288014308747819e-05
+      }
+    }
+  },
+  "Envelope": {
+    "90": {
+      "ReachedKph": 89.48080412982479,
+      "DistanceToEntry": 34.174429294338665,
+      "RootFrontNormal": 622.867942190814,
+      "RootRearLongitudinalSlip": 0.03226501207586458,
+      "RetainedHalfSecond": 10,
+      "InwardQuarterSecond": 0,
+      "PairedQuarterSecondResponses": [
+        {
+          "MeanLoad": 3.5247131669569853,
+          "MeanReserve": -60.04616587995406,
+          "MeanYawMoment": 45.9581156275461,
+          "MeanRollMoment": 43.480323330818315,
+          "MeanCurvature": 0.0006618107990459624,
+          "InwardRadians": 0.0032686338210292654
+        },
+        {
+          "MeanLoad": 3.6392088684701775,
+          "MeanReserve": -60.9490409217326,
+          "MeanYawMoment": 46.70880457451128,
+          "MeanRollMoment": 44.58915981003999,
+          "MeanCurvature": 0.0006742835512665891,
+          "InwardRadians": 0.0033265555329315966
+        },
+        {
+          "MeanLoad": 3.1792707894717296,
+          "MeanReserve": -55.75742691572941,
+          "MeanYawMoment": 42.60111513016005,
+          "MeanRollMoment": 39.07350761082368,
+          "MeanCurvature": 0.000605435485674372,
+          "InwardRadians": 0.003044527852999135
+        },
+        {
+          "MeanLoad": 2.7142168734019947,
+          "MeanReserve": -45.8670652017546,
+          "MeanYawMoment": 34.82808029472514,
+          "MeanRollMoment": 30.71035986524248,
+          "MeanCurvature": 0.0004882476327055102,
+          "InwardRadians": 0.0024387466998674334
+        },
+        {
+          "MeanLoad": 1.7251146530230415,
+          "MeanReserve": -30.22301975703749,
+          "MeanYawMoment": 23.02566957470531,
+          "MeanRollMoment": 19.091837148017326,
+          "MeanCurvature": 0.0003116017068810406,
+          "InwardRadians": 0.0015645868189584355
+        }
+      ]
+    },
+    "100": {
+      "ReachedKph": 100.15200847365305,
+      "DistanceToEntry": 36.6678336827664,
+      "RootFrontNormal": 730.183211978791,
+      "RootRearLongitudinalSlip": -0.03350052535034129,
+      "RetainedHalfSecond": 10,
+      "InwardQuarterSecond": 5,
+      "PairedQuarterSecondResponses": [
+        {
+          "MeanLoad": 22.904467950616095,
+          "MeanReserve": -38.837252378674975,
+          "MeanYawMoment": 52.8968160742782,
+          "MeanRollMoment": 48.063005124567674,
+          "MeanCurvature": 0.0006721828100108036,
+          "InwardRadians": 0.0036903901181384313
+        },
+        {
+          "MeanLoad": 22.904467950616095,
+          "MeanReserve": -38.837252378674975,
+          "MeanYawMoment": 52.8968160742782,
+          "MeanRollMoment": 48.063005124567674,
+          "MeanCurvature": 0.0006721828100108036,
+          "InwardRadians": 0.0036903901181384313
+        },
+        {
+          "MeanLoad": 19.188780331462226,
+          "MeanReserve": -36.786723187052075,
+          "MeanYawMoment": 47.33560422980309,
+          "MeanRollMoment": 41.4434015488314,
+          "MeanCurvature": 0.000593369446210712,
+          "InwardRadians": 0.0032752824569310945
+        },
+        {
+          "MeanLoad": 14.911630203382117,
+          "MeanReserve": -30.540439659467552,
+          "MeanYawMoment": 37.81410070483668,
+          "MeanRollMoment": 31.958122696814623,
+          "MeanCurvature": 0.0004679954908051714,
+          "InwardRadians": 0.002601017187290111
+        },
+        {
+          "MeanLoad": 8.839502595587646,
+          "MeanReserve": -21.16686060030554,
+          "MeanYawMoment": 24.68857256826361,
+          "MeanRollMoment": 19.747902307670678,
+          "MeanCurvature": 0.0002952781557006225,
+          "InwardRadians": 0.0016497963802244442
+        }
+      ]
+    },
+    "105": {
+      "ReachedKph": 105.034369354242,
+      "DistanceToEntry": 41.6306546895413,
+      "RootFrontNormal": 654.8103964399754,
+      "RootRearLongitudinalSlip": 0.054541487960716756,
+      "RetainedHalfSecond": 8,
+      "InwardQuarterSecond": 1,
+      "PairedQuarterSecondResponses": [
+        {
+          "MeanLoad": 36.411236694810555,
+          "MeanReserve": -18.808519748807157,
+          "MeanYawMoment": 54.441532181709675,
+          "MeanRollMoment": 45.74181369363342,
+          "MeanCurvature": 0.0006662631171415249,
+          "InwardRadians": 0.003855359825677418
+        },
+        {
+          "MeanLoad": 36.411236694810555,
+          "MeanReserve": -18.808519748807157,
+          "MeanYawMoment": 54.441532181709675,
+          "MeanRollMoment": 45.74181369363342,
+          "MeanCurvature": 0.0006662631171415249,
+          "InwardRadians": 0.003855359825677418
+        },
+        {
+          "MeanLoad": 29.00340419557301,
+          "MeanReserve": -20.776499958191494,
+          "MeanYawMoment": 47.51358398399006,
+          "MeanRollMoment": 38.86028751434933,
+          "MeanCurvature": 0.0005730105878245132,
+          "InwardRadians": 0.003333826475167001
+        },
+        {
+          "MeanLoad": 20.735783122383395,
+          "MeanReserve": -18.66906966234899,
+          "MeanYawMoment": 36.47010954492881,
+          "MeanRollMoment": 28.9680298820549,
+          "MeanCurvature": 0.0004316384677888576,
+          "InwardRadians": 0.0025281372214607245
+        },
+        {
+          "MeanLoad": 10.88289333247252,
+          "MeanReserve": -15.16636848636574,
+          "MeanYawMoment": 23.011958097781367,
+          "MeanRollMoment": 17.62244764047822,
+          "MeanCurvature": 0.000260229641766358,
+          "InwardRadians": 0.0015313936913829984
+        }
+      ]
+    },
+    "110": {
+      "ReachedKph": 109.97015325442844,
+      "DistanceToEntry": 25.115271088352642,
+      "RootFrontNormal": 791.8386132351839,
+      "RootRearLongitudinalSlip": -0.032901345340158886,
+      "RetainedHalfSecond": 10,
+      "InwardQuarterSecond": 10,
+      "PairedQuarterSecondResponses": [
+        {
+          "MeanLoad": 25.785210421585703,
+          "MeanReserve": -40.30510124710736,
+          "MeanYawMoment": 57.574288562674376,
+          "MeanRollMoment": 49.35216716911683,
+          "MeanCurvature": 0.0006491409376783036,
+          "InwardRadians": 0.003911158099557888
+        },
+        {
+          "MeanLoad": 25.785210421585703,
+          "MeanReserve": -40.30510124710736,
+          "MeanYawMoment": 57.574288562674376,
+          "MeanRollMoment": 49.35216716911683,
+          "MeanCurvature": 0.0006491409376783036,
+          "InwardRadians": 0.003911158099557888
+        },
+        {
+          "MeanLoad": 21.200338276440675,
+          "MeanReserve": -37.93462556506415,
+          "MeanYawMoment": 50.77468760040003,
+          "MeanRollMoment": 41.95084682368039,
+          "MeanCurvature": 0.0005629341102392879,
+          "InwardRadians": 0.0034086317819492784
+        },
+        {
+          "MeanLoad": 16.121839037671066,
+          "MeanReserve": -30.95033666411291,
+          "MeanYawMoment": 39.749630360253676,
+          "MeanRollMoment": 31.71668704166747,
+          "MeanCurvature": 0.00043407288540079454,
+          "InwardRadians": 0.002644505000685804
+        },
+        {
+          "MeanLoad": 8.982740212872073,
+          "MeanReserve": -22.435042805036176,
+          "MeanYawMoment": 25.932694831933567,
+          "MeanRollMoment": 19.729745767081432,
+          "MeanCurvature": 0.0002740759429005605,
+          "InwardRadians": 0.0016770924769300422
+        }
+      ]
+    },
+    "115": {
+      "ReachedKph": 115.1952846639004,
+      "DistanceToEntry": 28.71757483171507,
+      "RootFrontNormal": 179.2531410335054,
+      "RootRearLongitudinalSlip": 0.22205192336569846,
+      "RetainedHalfSecond": 10,
+      "InwardQuarterSecond": 10,
+      "PairedQuarterSecondResponses": [
+        {
+          "MeanLoad": 14.748517342722778,
+          "MeanReserve": -24.490209747780284,
+          "MeanYawMoment": 33.76391744813753,
+          "MeanRollMoment": 23.844048896160245,
+          "MeanCurvature": 0.00033663225721035795,
+          "InwardRadians": 0.0022028385027095254
+        },
+        {
+          "MeanLoad": 12.188597300408787,
+          "MeanReserve": -54.54435829971089,
+          "MeanYawMoment": 51.79356892627152,
+          "MeanRollMoment": 45.22897837802914,
+          "MeanCurvature": 0.0004616483669554767,
+          "InwardRadians": 0.0029791331711654934
+        },
+        {
+          "MeanLoad": 14.45847784610703,
+          "MeanReserve": -45.895538787240184,
+          "MeanYawMoment": 48.34263189762214,
+          "MeanRollMoment": 39.685519513405225,
+          "MeanCurvature": 0.00044463701557676764,
+          "InwardRadians": 0.002877357920583634
+        },
+        {
+          "MeanLoad": 17.298214817943517,
+          "MeanReserve": -33.496695828833936,
+          "MeanYawMoment": 42.87044434647936,
+          "MeanRollMoment": 32.3623992639628,
+          "MeanCurvature": 0.00041304421865005075,
+          "InwardRadians": 0.002687482015940823
+        },
+        {
+          "MeanLoad": 15.706757251736917,
+          "MeanReserve": -23.91450584746343,
+          "MeanYawMoment": 34.40200651239911,
+          "MeanRollMoment": 24.183491212706514,
+          "MeanCurvature": 0.00034589638522517993,
+          "InwardRadians": 0.0022647785688523214
+        }
+      ]
+    },
+    "120": {
+      "ReachedKph": 119.9045734847463,
+      "DistanceToEntry": 20.87869965719267,
+      "RootFrontNormal": 389.32814564138494,
+      "RootRearLongitudinalSlip": 0.20137463744530246,
+      "RetainedHalfSecond": 6,
+      "InwardQuarterSecond": 8,
+      "PairedQuarterSecondResponses": [
+        {
+          "MeanLoad": 3.9241664108844674,
+          "MeanReserve": -12.083004811257013,
+          "MeanYawMoment": 13.18985565833044,
+          "MeanRollMoment": 9.290610046662025,
+          "MeanCurvature": 0.00011631914198031762,
+          "InwardRadians": 0.0007921426915702412
+        },
+        {
+          "MeanLoad": 28.45327004827101,
+          "MeanReserve": -14.047431124487503,
+          "MeanYawMoment": 42.684241587551256,
+          "MeanRollMoment": 29.7636068201587,
+          "MeanCurvature": 0.0004046365940154987,
+          "InwardRadians": 0.002720858582868413
+        },
+        {
+          "MeanLoad": 19.70487890005512,
+          "MeanReserve": -16.814869778204525,
+          "MeanYawMoment": 34.69569076963576,
+          "MeanRollMoment": 24.288278196028315,
+          "MeanCurvature": 0.000330844349612921,
+          "InwardRadians": 0.0022332381186052075
+        },
+        {
+          "MeanLoad": 11.151738868332899,
+          "MeanReserve": -15.13821604953813,
+          "MeanYawMoment": 23.571761419683178,
+          "MeanRollMoment": 16.549670681221542,
+          "MeanCurvature": 0.00021935637303673245,
+          "InwardRadians": 0.0014878275233480842
+        },
+        {
+          "MeanLoad": 3.934843020937379,
+          "MeanReserve": -11.777866451256358,
+          "MeanYawMoment": 12.961042595616629,
+          "MeanRollMoment": 9.144364484506035,
+          "MeanCurvature": 0.00011427325211003578,
+          "InwardRadians": 0.0007780097585827761
+        }
+      ]
+    }
+  },
+  "Sporting": {
+    "posture": {
+      "Attempts": 60,
+      "Unique": 60,
+      "Complete": 0,
+      "TwoComplete": 0,
+      "QualifiedAbove105": 0,
+      "QualifiedAbove110": 0,
+      "HighestObserved": {
+        "Id": "posture-14",
+        "Metrics": {
+          "Seconds": null,
+          "ApexSeconds": null,
+          "ExitKph": null,
+          "PeakKph": 118.52400458157501,
+          "EntryKph": null,
+          "NextApexKph": null,
+          "MinimumBendKph": null,
+          "NextExitKph": null,
+          "StraightSpeeds": [
+            null,
+            null,
+            105.4242593546556,
+            112.58184083593243,
+            118.13756942050341,
+            null,
+            null,
+            null
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 1.1475000000004412,
+              "Meters": 35.60397349013508
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0.7062500000004527,
+              "Meters": 22.726710514306056
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.8078851012720302,
+          "FullStraightSeconds": 0.04999999999997642,
+          "PoweredSlideSeconds": 0,
+          "FrontUnloadedSeconds": 0.1344999988616416,
+          "PeakAbsCurvature": 0.019766401393802573,
+          "Boundary": 1.9275019907708304,
+          "Ground": 0.13168263979445358,
+          "End": 465.0262349875064,
+          "Stop": "adaptive candidate exhaustion: roll forecast: orientation envelope",
+          "Completed": false,
+          "CorrectionMeters": 33.13380414831157,
+          "RollNearEntry": 0.541238006147845,
+          "HeadingNearEntry": 0.10185780271074485
+        }
+      },
+      "Fastest": null,
+      "HighestQualified": null,
+      "LongestOutside": 0,
+      "Reaches": {
+        "0.25": 60,
+        "0.5": 60,
+        "1": 60,
+        "2": 40
+      },
+      "Stops": {
+        "clock horizon": 40,
+        "adaptive candidate exhaustion: roll forecast: orientation envelope": 5,
+        "adaptive candidate exhaustion: swept hard-part ground": 3,
+        "adaptive candidate exhaustion: orientation envelope": 8,
+        "adaptive candidate exhaustion: roll forecast: chassis-ground envelope": 2,
+        "adaptive candidate exhaustion: pending continuation: forecast integration budget": 2
+      },
+      "DirectAfterRefusals": 0,
+      "DirectAfterRefusalsPassed": 0
+    },
+    "technique": {
+      "Attempts": 60,
+      "Unique": 60,
+      "Complete": 2,
+      "TwoComplete": 0,
+      "QualifiedAbove105": 0,
+      "QualifiedAbove110": 0,
+      "HighestObserved": {
+        "Id": "technique-14",
+        "Metrics": {
+          "Seconds": null,
+          "ApexSeconds": null,
+          "ExitKph": 74.11632694173146,
+          "PeakKph": 109.01567334568728,
+          "EntryKph": null,
+          "NextApexKph": null,
+          "MinimumBendKph": null,
+          "NextExitKph": null,
+          "StraightSpeeds": [
+            74.11632694173146,
+            83.9445777455552,
+            93.80847666022109,
+            102.48555092632986,
+            108.83585208152138,
+            null,
+            null,
+            null
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.6075000000004924,
+              "Meters": 17.88175584655477
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.8670983779636893,
+          "FullStraightSeconds": 0,
+          "PoweredSlideSeconds": 0,
+          "FrontUnloadedSeconds": 0.11524999772341873,
+          "PeakAbsCurvature": 0.030444262501541093,
+          "Boundary": 3.1350500614859422,
+          "Ground": 0.05495387991210369,
+          "End": 461.0339578421207,
+          "Stop": "adaptive candidate exhaustion: orientation envelope",
+          "Completed": false,
+          "CorrectionMeters": 41.328727020902335,
+          "RollNearEntry": 0.06244029164979164,
+          "HeadingNearEntry": 0.07156938240902022
+        }
+      },
+      "Fastest": {
+        "Id": "technique-49",
+        "Metrics": {
+          "Seconds": 12.1811322539705,
+          "ApexSeconds": 8.095941087517485,
+          "ExitKph": 73.72447010188712,
+          "PeakKph": 87.56258705934543,
+          "EntryKph": 80.56873505300865,
+          "NextApexKph": 67.17964605589977,
+          "MinimumBendKph": 65.59984414030278,
+          "NextExitKph": 74.47335255448266,
+          "StraightSpeeds": [
+            73.72447010188712,
+            80.50046246701332,
+            85.77009044026084,
+            87.22461553268239,
+            85.34114262955464,
+            83.22028496408319,
+            81.03083212587387,
+            80.56873505300865
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.2815386707925663,
+          "FullStraightSeconds": 0,
+          "PoweredSlideSeconds": 0.15750000000015463,
+          "FrontUnloadedSeconds": 0,
+          "PeakAbsCurvature": 0.030444262501541093,
+          "Boundary": 2.900196168225958,
+          "Ground": 0.04267194730224148,
+          "End": 597.5911699564548,
+          "Stop": "completed requested horizon",
+          "Completed": true,
+          "CorrectionMeters": 55.97343093907108,
+          "RollNearEntry": -0.501668068746179,
+          "HeadingNearEntry": 0.06081708994979396
+        }
+      },
+      "HighestQualified": {
+        "Id": "technique-49",
+        "Metrics": {
+          "Seconds": 12.1811322539705,
+          "ApexSeconds": 8.095941087517485,
+          "ExitKph": 73.72447010188712,
+          "PeakKph": 87.56258705934543,
+          "EntryKph": 80.56873505300865,
+          "NextApexKph": 67.17964605589977,
+          "MinimumBendKph": 65.59984414030278,
+          "NextExitKph": 74.47335255448266,
+          "StraightSpeeds": [
+            73.72447010188712,
+            80.50046246701332,
+            85.77009044026084,
+            87.22461553268239,
+            85.34114262955464,
+            83.22028496408319,
+            81.03083212587387,
+            80.56873505300865
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.2815386707925663,
+          "FullStraightSeconds": 0,
+          "PoweredSlideSeconds": 0.15750000000015463,
+          "FrontUnloadedSeconds": 0,
+          "PeakAbsCurvature": 0.030444262501541093,
+          "Boundary": 2.900196168225958,
+          "Ground": 0.04267194730224148,
+          "End": 597.5911699564548,
+          "Stop": "completed requested horizon",
+          "Completed": true,
+          "CorrectionMeters": 55.97343093907108,
+          "RollNearEntry": -0.501668068746179,
+          "HeadingNearEntry": 0.06081708994979396
+        }
+      },
+      "LongestOutside": 0,
+      "Reaches": {
+        "0.25": 60,
+        "0.5": 60,
+        "1": 60,
+        "2": 60
+      },
+      "Stops": {
+        "swept boundary clearance": 23,
+        "adaptive candidate exhaustion: roll forecast: orientation envelope": 10,
+        "adaptive candidate exhaustion: orientation envelope": 11,
+        "adaptive candidate exhaustion: roll forecast: chassis-ground envelope": 5,
+        "adaptive candidate exhaustion: swept hard-part ground": 7,
+        "completed requested horizon": 2,
+        "adaptive candidate exhaustion: pending continuation: forecast integration budget": 1,
+        "adaptive candidate exhaustion: roll forecast: rider travel envelope": 1
+      },
+      "DirectAfterRefusals": 0,
+      "DirectAfterRefusalsPassed": 0
+    },
+    "continuation": {
+      "Attempts": 60,
+      "Unique": 60,
+      "Complete": 7,
+      "TwoComplete": 0,
+      "QualifiedAbove105": 0,
+      "QualifiedAbove110": 0,
+      "HighestObserved": {
+        "Id": "continuation-29",
+        "Metrics": {
+          "Seconds": null,
+          "ApexSeconds": null,
+          "ExitKph": 74.14888039783298,
+          "PeakKph": 113.56741577560278,
+          "EntryKph": null,
+          "NextApexKph": null,
+          "MinimumBendKph": null,
+          "NextExitKph": null,
+          "StraightSpeeds": [
+            74.14888039783298,
+            84.22172215396547,
+            94.39037633004938,
+            103.27345266919562,
+            110.47775484381965,
+            112.87143823359092,
+            null,
+            null
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.8230023143909626,
+              "Meters": 24.802215334221433
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0.37750000000012146,
+              "Meters": 11.786056263444278
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.9252667185211851,
+          "FullStraightSeconds": 1.2600000000000966,
+          "PoweredSlideSeconds": 0.1374999999999784,
+          "FrontUnloadedSeconds": 0.33387499886173827,
+          "PeakAbsCurvature": 0.030444262501541093,
+          "Boundary": 3.140122043523659,
+          "Ground": 0.05495387991210369,
+          "End": 467.0845960409732,
+          "Stop": "adaptive candidate exhaustion: swept hard-part ground",
+          "Completed": false,
+          "CorrectionMeters": 47.73535364410266,
+          "RollNearEntry": 0.603512629145464,
+          "HeadingNearEntry": 0.05786643728964691
+        }
+      },
+      "Fastest": {
+        "Id": "continuation-00",
+        "Metrics": {
+          "Seconds": 12.164663896057586,
+          "ApexSeconds": 8.153958375251744,
+          "ExitKph": 73.77088769337803,
+          "PeakKph": 89.59601593216796,
+          "EntryKph": 80.15581990027675,
+          "NextApexKph": 67.17281026255998,
+          "MinimumBendKph": 63.43843341376861,
+          "NextExitKph": 74.61111425547087,
+          "StraightSpeeds": [
+            73.77088769337803,
+            80.92385502345056,
+            87.10924255912731,
+            89.21069097416452,
+            86.82029945623273,
+            83.86004266660436,
+            80.7849993805077,
+            80.15581990027675
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.27950904931103365,
+          "FullStraightSeconds": 0,
+          "PoweredSlideSeconds": 0,
+          "FrontUnloadedSeconds": 0,
+          "PeakAbsCurvature": 0.03291912290329203,
+          "Boundary": 2.6775456450865343,
+          "Ground": 0.04234734485804454,
+          "End": 597.5965510637851,
+          "Stop": "completed requested horizon",
+          "Completed": true,
+          "CorrectionMeters": 56.00468172222779,
+          "RollNearEntry": -0.463660690899503,
+          "HeadingNearEntry": 0.04526954497301272
+        }
+      },
+      "HighestQualified": {
+        "Id": "continuation-00",
+        "Metrics": {
+          "Seconds": 12.164663896057586,
+          "ApexSeconds": 8.153958375251744,
+          "ExitKph": 73.77088769337803,
+          "PeakKph": 89.59601593216796,
+          "EntryKph": 80.15581990027675,
+          "NextApexKph": 67.17281026255998,
+          "MinimumBendKph": 63.43843341376861,
+          "NextExitKph": 74.61111425547087,
+          "StraightSpeeds": [
+            73.77088769337803,
+            80.92385502345056,
+            87.10924255912731,
+            89.21069097416452,
+            86.82029945623273,
+            83.86004266660436,
+            80.7849993805077,
+            80.15581990027675
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.27950904931103365,
+          "FullStraightSeconds": 0,
+          "PoweredSlideSeconds": 0,
+          "FrontUnloadedSeconds": 0,
+          "PeakAbsCurvature": 0.03291912290329203,
+          "Boundary": 2.6775456450865343,
+          "Ground": 0.04234734485804454,
+          "End": 597.5965510637851,
+          "Stop": "completed requested horizon",
+          "Completed": true,
+          "CorrectionMeters": 56.00468172222779,
+          "RollNearEntry": -0.463660690899503,
+          "HeadingNearEntry": 0.04526954497301272
+        }
+      },
+      "LongestOutside": 0,
+      "Reaches": {
+        "0.25": 60,
+        "0.5": 60,
+        "1": 60,
+        "2": 60
+      },
+      "Stops": {
+        "completed requested horizon": 7,
+        "swept boundary clearance": 26,
+        "adaptive candidate exhaustion: orientation envelope": 10,
+        "adaptive candidate exhaustion: roll forecast: orientation envelope": 8,
+        "adaptive candidate exhaustion: pending continuation: forecast integration budget": 3,
+        "adaptive candidate exhaustion: roll forecast: chassis-ground envelope": 1,
+        "adaptive candidate exhaustion: swept hard-part ground": 5
+      },
+      "DirectAfterRefusals": 0,
+      "DirectAfterRefusalsPassed": 0
+    },
+    "early": {
+      "Attempts": 60,
+      "Unique": 60,
+      "Complete": 0,
+      "TwoComplete": 0,
+      "QualifiedAbove105": 0,
+      "QualifiedAbove110": 0,
+      "HighestObserved": {
+        "Id": "early-4-09",
+        "Metrics": {
+          "Seconds": null,
+          "ApexSeconds": null,
+          "ExitKph": null,
+          "PeakKph": 118.86416877312689,
+          "EntryKph": null,
+          "NextApexKph": null,
+          "MinimumBendKph": null,
+          "NextExitKph": null,
+          "StraightSpeeds": [
+            null,
+            null,
+            105.6195921566188,
+            113.00507773918822,
+            118.48651683334946,
+            116.75033811823978,
+            null,
+            null
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 1.3274999999999617,
+              "Meters": 41.48718080681161
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0.9025000000001042,
+              "Meters": 29.084351984876374
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.6884848637402357,
+          "FullStraightSeconds": 0.7699999999999141,
+          "PoweredSlideSeconds": 0,
+          "FrontUnloadedSeconds": 0.2057500000473739,
+          "PeakAbsCurvature": 0.024946958461261284,
+          "Boundary": 1.9143344892266085,
+          "Ground": 0.08131035579526963,
+          "End": 470.8462594778629,
+          "Stop": "clock horizon",
+          "Completed": false,
+          "CorrectionMeters": 38.48070070510156,
+          "RollNearEntry": 0.5408844622043575,
+          "HeadingNearEntry": 0.14210373260860187
+        }
+      },
+      "Fastest": null,
+      "HighestQualified": null,
+      "LongestOutside": 0,
+      "Reaches": {
+        "0.25": 60,
+        "0.5": 60,
+        "1": 60,
+        "2": 26
+      },
+      "Stops": {
+        "clock horizon": 12,
+        "adaptive candidate exhaustion: orientation envelope": 24,
+        "adaptive candidate exhaustion: roll forecast: orientation envelope": 17,
+        "adaptive candidate exhaustion: swept hard-part ground": 5,
+        "adaptive candidate exhaustion: pending continuation: forecast integration budget": 2
+      },
+      "DirectAfterRefusals": 0,
+      "DirectAfterRefusalsPassed": 0
+    },
+    "recourse": {
+      "Attempts": 60,
+      "Unique": 60,
+      "Complete": 0,
+      "TwoComplete": 0,
+      "QualifiedAbove105": 0,
+      "QualifiedAbove110": 0,
+      "HighestObserved": {
+        "Id": "fork-47",
+        "Metrics": {
+          "Seconds": null,
+          "ApexSeconds": null,
+          "ExitKph": null,
+          "PeakKph": 117.96561147026704,
+          "EntryKph": 117.19700843346723,
+          "NextApexKph": null,
+          "MinimumBendKph": 112.12570172880929,
+          "NextExitKph": null,
+          "StraightSpeeds": [
+            null,
+            96.99363939918337,
+            105.49065166951613,
+            112.85727506662379,
+            117.87934353087358,
+            117.90095862174454,
+            117.33089166520062,
+            117.19700843346723
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 1.544249998766876,
+              "Meters": 48.60211113141909
+            },
+            {
+              "Kph": 110,
+              "Seconds": 1.114011805412586,
+              "Meters": 36.04680608251296
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.708131823495305,
+          "FullStraightSeconds": 0.17999999999995267,
+          "PoweredSlideSeconds": 0,
+          "FrontUnloadedSeconds": 0.03729924177310181,
+          "PeakAbsCurvature": 0.03695811926947538,
+          "Boundary": 1.7147361412527824,
+          "Ground": 0.013766206891100585,
+          "End": 490.85122175443166,
+          "Stop": "adaptive candidate exhaustion: pending continuation: forecast integration budget",
+          "Completed": false,
+          "CorrectionMeters": 43.58542301143053,
+          "RollNearEntry": -0.5761464662617225,
+          "HeadingNearEntry": 0.0866821231598105
+        }
+      },
+      "Fastest": null,
+      "HighestQualified": null,
+      "LongestOutside": 0,
+      "Reaches": {
+        "0.25": 60,
+        "0.5": 60,
+        "1": 60,
+        "2": 60
+      },
+      "Stops": {
+        "swept boundary clearance": 58,
+        "adaptive candidate exhaustion: pending continuation: forecast integration budget": 1,
+        "adaptive candidate exhaustion: orientation envelope": 1
+      },
+      "DirectAfterRefusals": 10,
+      "DirectAfterRefusalsPassed": 0
+    },
+    "trim": {
+      "Attempts": 60,
+      "Unique": 60,
+      "Complete": 0,
+      "TwoComplete": 0,
+      "QualifiedAbove105": 0,
+      "QualifiedAbove110": 0,
+      "HighestObserved": {
+        "Id": "trim-38",
+        "Metrics": {
+          "Seconds": null,
+          "ApexSeconds": null,
+          "ExitKph": null,
+          "PeakKph": 106.02181783697525,
+          "EntryKph": 97.21034410867411,
+          "NextApexKph": null,
+          "MinimumBendKph": 86.70314713087124,
+          "NextExitKph": null,
+          "StraightSpeeds": [
+            null,
+            97.02674010036836,
+            103.65836937366966,
+            105.7516205777323,
+            103.15180965790633,
+            100.50134480144514,
+            97.79017416910858,
+            97.21034410867411
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 1.3437500000008162,
+              "Meters": 38.57389647833642
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.3532525290094157,
+          "FullStraightSeconds": 0.41999999999980064,
+          "PoweredSlideSeconds": 0,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.01721190725894121,
+          "Boundary": 0.5001285426883334,
+          "Ground": 0.05629032410025752,
+          "End": 501.27967337833104,
+          "Stop": "swept boundary clearance",
+          "Completed": false,
+          "CorrectionMeters": 43.54314276556952,
+          "RollNearEntry": -0.5760832935684944,
+          "HeadingNearEntry": 0.07972377437051836
+        }
+      },
+      "Fastest": null,
+      "HighestQualified": null,
+      "LongestOutside": 0,
+      "Reaches": {
+        "0.25": 60,
+        "0.5": 60,
+        "1": 60,
+        "2": 60
+      },
+      "Stops": {
+        "adaptive candidate exhaustion: orientation envelope": 1,
+        "swept boundary clearance": 59
+      },
+      "DirectAfterRefusals": 5,
+      "DirectAfterRefusalsPassed": 0
+    }
+  },
+  "Regression": {
+    "ExactBaselineReplays": 26,
+    "Model": {
+      "Failed": 10,
+      "Passed": 68
+    }
+  }
+}

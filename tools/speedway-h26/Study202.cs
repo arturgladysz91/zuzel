@@ -37,6 +37,7 @@ internal static partial class Study191
         researchRepository202=Directory.Exists(Path.Combine(workspace,"tools/speedway-h26"))?workspace:Path.Combine(workspace,"work/zuzel");
         Directory.CreateDirectory(output);
         switch(mode){
+            case "authority-235":Study235(workspace,output,args.Skip(3).ToArray());break;
             case "learn-234":Study234(workspace,output,args.Skip(3).ToArray());break;
             case "game-233":GameStudy233(workspace,output,args.Skip(3).ToArray());break;
             case "game-232":GameStudy232(workspace,output,args.Skip(3).ToArray());break;

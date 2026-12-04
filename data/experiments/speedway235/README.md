@@ -1,0 +1,11 @@
+# Study #235 evidence
+
+Read the [study report](../../../docs/experiments/speedway235/REPORT.md) and [trajectory overlay](authority.png).
+
+- `causal/fork.json` contains the exact divergent review, physical state, active command, pending FIFO, preceding forces, new activation and static reference.
+- `causal/controls` contains five immutable command tapes and independent replay receipts. Their accepted trajectories include pitch and vertical load decompositions and integrated angular momentum.
+- `causal/factorial`, `causal/intermediate` and `causal/envelope` contain the eight matched cells and full-axis check, 60 intermediate requests and 60 matched steering perturbations, respectively.
+- `early`, `sport`, `recourse` and `trim` contain the candidate summaries and command-only replay archives. All use exact C and full swept verification. A complete maneuver reaches the next geometric exit plus 22 m.
+- `analysis.json` contains measured effects and counts. `manifest.json` lists SHA-256 file hashes. `regression` contains the independently regenerated baseline and matched MODEL test receipt.
+
+Profile force, rider, pitch and curvature fields describe the accepted midpoint. Time, station and XY refer to the end of the accepted interval. `CommandCursor` and `Drive` report the command already active at interval start. Profile sampling keeps command edges. The archive field `FrameVelocity` is a translational proxy defined by COM velocity minus the rotated relative rider velocity weighted by rider mass fraction. It does not include rotation of the rider lever arm. Frame rotation is available in the pitch, roll and heading channels. Canonical proof uses the entire accepted schedule. `PitchMomentum` is total angular momentum projected onto the instantaneous horizontal pitch axis. `PitchIntegrals` use the fixed fork axis. `FrontBalanceError` and `PitchImpulseError` report closure in N and N·m·s, respectively. `FrontInwardReserve` is a directional force margin in N. `FrontYawBand` and `FrontRollBand` are directional moment spans in N·m, separate from the measured front moment components. `Outer` is samplewise static outer clearance, while corridor and qualification minima use the swept footprint.
