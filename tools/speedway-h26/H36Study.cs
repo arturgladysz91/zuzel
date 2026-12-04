@@ -472,11 +472,14 @@ internal static partial class Study191
         UnifiedModel215 model, RiderView mark, double reference, BendVisit bend, Tune36 tune, double requested,
         float equilibriumDrive, Activation215[] pending, CornerCourse216 course, Preparation37? preparation = null,
         Action<RollReference36>? observe = null, double rollReferenceScale = 1, Command215? commandBasis = null,
-        Func<RiderView, double, RollReference36>? referenceBasis = null, double responseSeconds = .065)
+        Func<RiderView, double, RollReference36>? referenceBasis = null, double responseSeconds = .065,
+        Forecast36? acceptedPrefix = null, Action<Forecast36>? prefixReceipt = null, int stepBudget = int.MaxValue)
     {
         double activation = state.Time + ReactionSeconds216;
-        var lead = Simulate(state, pending, activation);
-        int count = lead.Steps;
+        int count = 0;
+        var lead = acceptedPrefix ?? Simulate(state, pending, activation);
+        if (acceptedPrefix is null) count = lead.Steps;
+        prefixReceipt?.Invoke(lead);
         if (lead.Error is not null) return (null, count, "pending continuation: " + lead.Error);
         var x = lead.State;
         var body = course.Mark(x, g);
@@ -528,7 +531,7 @@ internal static partial class Study191
             Forces215? f = null;
             try
             {
-                while (s.Time < until - 1e-9 && steps < 160)
+                while (s.Time < until - 1e-9 && steps < 160 && steps < stepBudget - count)
                 {
                     var row = model.Step(s, plan, Math.Min(.005, until - s.Time));
                     s = row.After;

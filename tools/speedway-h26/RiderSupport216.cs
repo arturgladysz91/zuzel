@@ -42,7 +42,9 @@ internal sealed record SupportLoads216(SupportPad216 Seat, SupportPad216 LeftPeg
     internal double LegForce => Seat.LegForce + LeftPeg.LegForce + RightPeg.LegForce + LeftGrip.LegForce + RightGrip.LegForce;
 }
 
-internal sealed record RiderSupport216(double StiffnessScale = 1, double DampingScale = 1, double FrictionScale = 1)
+internal sealed record RiderSupport216(double StiffnessScale = 1, double DampingScale = 1, double FrictionScale = 1,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    bool QuadraticPads = false)
 {
     private static readonly Vec215 SteeringPivot = new(.45, 0, .19);
     // Coordinates are measured from the frame or rider COM as indicated, in meters.
@@ -112,9 +114,20 @@ internal sealed record RiderSupport216(double StiffnessScale = 1, double Damping
         var localVelocity = steered ? turned.Body(velocity - steerColumn * steerRate) : velocity;
         double x = delta.X / pad.HalfLength, y = delta.Y / pad.HalfWidth;
         double x2 = x * x, y2 = y * y;
-        double gap = delta.Z + pad.EdgeDrop * (x2 * x2 + y2 * y2) - pad.Groove * (x2 + y2);
-        var gradient = new Vec215(x * (4 * pad.EdgeDrop * x2 - 2 * pad.Groove) / pad.HalfLength,
-            y * (4 * pad.EdgeDrop * y2 - 2 * pad.Groove) / pad.HalfWidth, 1);
+        double gap;
+        Vec215 gradient;
+        if (QuadraticPads)
+        {
+            double curvature = pad.EdgeDrop - pad.Groove;
+            gap = delta.Z + curvature * (x2 + y2);
+            gradient = new Vec215(2 * curvature * x / pad.HalfLength, 2 * curvature * y / pad.HalfWidth, 1);
+        }
+        else
+        {
+            gap = delta.Z + pad.EdgeDrop * (x2 * x2 + y2 * y2) - pad.Groove * (x2 + y2);
+            gradient = new Vec215(x * (4 * pad.EdgeDrop * x2 - 2 * pad.Groove) / pad.HalfLength,
+                y * (4 * pad.EdgeDrop * y2 - 2 * pad.Groove) / pad.HalfWidth, 1);
+        }
         var contact = CompliantContact216.Evaluate(gap, gradient, localVelocity,
             pad.Stiffness * StiffnessScale, pad.Damping * DampingScale, pad.Friction * FrictionScale);
         if (steered) contact = contact with { Force = turned.Apply(contact.Force), Normal = turned.Apply(contact.Normal) };

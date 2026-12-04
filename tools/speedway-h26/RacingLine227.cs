@@ -99,6 +99,11 @@ internal static partial class Study191
             {
                 if (Math.Abs(at.State.Time - review) > ReviewTolerance46)
                     throw new InvalidOperationException("A decision crossed the declared review edge.");
+                if (g.GameOptions is { SkipReviewEvery: > 0 } cadence && slot > 0 && slot % cadence.SkipReviewEvery == 0)
+                {
+                    review = start.ReviewAnchor + ++slot * Cadence38;
+                    continue;
+                }
                 long cpu = ThreadTicks43(), wall = Stopwatch.GetTimestamp();
                 var previous = model.Rows.LastOrDefault()?.Forces ?? start.Last;
                 var opening = proposal.Opening;
@@ -123,6 +128,11 @@ internal static partial class Study191
                 {
                     model.Stop = choice.Note.Refusal ?? "controller refusal";
                     break;
+                }
+                if (g.GameOptions is { RiderAccuracy: < 1 } skill)
+                {
+                    double steering = at.State.Steer + skill.RiderAccuracy * (command.Bike.SteeringRadians - at.State.Steer);
+                    command = command with { Bike = command.Bike with { SteeringRadians = (float)steering } };
                 }
                 queue = [.. queue, new(review, review + ReactionSeconds216, command)];
                 review = start.ReviewAnchor + ++slot * Cadence38;

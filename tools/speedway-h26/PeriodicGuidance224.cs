@@ -88,6 +88,10 @@ internal static partial class Study191
         RollReference36 guide = default;
         double desiredOffset = mark.Road.OffsetMeters;
         int forecasts = 0, recovery = 0;
+        var configuration = g.GameOptions;
+        bool bounded = configuration?.BoundedController == true;
+        int budget = bounded ? (int)configuration!.ForecastBudget : int.MaxValue;
+        Forecast36? reusedPrefix = null;
         bool risking = (ground < .010 && rollRate < -.16) ||
             (aperture < -.045 && rollRate < -.75) || (frontLoad < 75 && Math.Abs(rollRate) > .55);
 
@@ -98,13 +102,20 @@ internal static partial class Study191
 
         var pick = new List<(Command215 Cmd, double Score, RollReference36 Guide, double Offset)>();
         if (first.Command is { } held) Check(held);
-        foreach (int attempt in new[] { 1, 2, 3 })
+        // Prioritize recovery strength by the frozen roll trend over the
+        // irrevocable activation interval. It only prioritizes real forecasts.
+        double predictedAperture = aperture + ReactionSeconds216 * rollRate;
+        int[] order = bounded && predictedAperture < -.015 ? [3, 2, 1] : [1, 2, 3];
+        foreach (int attempt in order)
         {
+            if (bounded && forecasts >= budget - 40) break;
             recovery++;
             var option = Solver(attempt);
             if (option.Command is { } command) Check(command);
             else lastRejection = option.Stop ?? lastRejection;
         }
+        if (bounded && pick.Count == 0 && forecasts < budget && tape.Length > 0)
+            Check(tape[^1].Command);
         if (pick.Count == 0)
             return Finish(null, "adaptive candidate exhaustion: " + lastRejection);
         var best = pick.MaxBy(x => x.Score);
@@ -117,7 +128,10 @@ internal static partial class Study191
             var gains = rescue == 0 ? tune : tune with { Damping = tune.Damping + 2.5 * rescue };
             var result = H36Control(s, g, model, mark, reference, bend, gains, p.StraightKph, .16f, tape, lab.Course,
                 observe: q => guide = q, referenceBasis: (body, station) => Target(body, station, rescue),
-                responseSeconds: rescue == 0 ? plan?.FeedbackSeconds ?? .065 : .065);
+                responseSeconds: rescue == 0 ? plan?.FeedbackSeconds ?? .065 : .065,
+                acceptedPrefix: reusedPrefix,
+                prefixReceipt: configuration?.ExactGeometry == true ? value => reusedPrefix = value : null,
+                stepBudget: bounded ? Math.Max(0, budget - forecasts - 40) : int.MaxValue);
             forecasts += result.Steps;
             return result;
         }
@@ -126,7 +140,9 @@ internal static partial class Study191
         {
             // The medium forecast carries the submitted FIFO. The tested action remains
             // executable for two review intervals after its physical activation.
-            var possible = Window38(lab, g, model, at, Submit38(at, tape, command), BrakeReaction44, shape, forecast: true);
+            if (bounded && forecasts >= budget) return;
+            var possible = Window38(lab, g, model, at, Submit38(at, tape, command), BrakeReaction44, shape,
+                exact: bounded, forecast: true, maxSteps: bounded ? budget - forecasts : 2201);
             forecasts += possible.Steps.Length;
             if (possible.Stop != "verified interval") { lastRejection = possible.Stop; return; }
             var target = possible.Final;

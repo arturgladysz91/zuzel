@@ -33,7 +33,8 @@ internal static partial class Study191
 
         internal UnifiedModel215 Engine(Geometry215 geometry, RiderSupport216? support, Actuator215 actuator,
             bool drive, double gravity = Gravity216) => new(geometry, spec, Settings202("H28-F"), Physics,
-                Surface.SampleSurface(0, 2), actuator, Release, drive, gravity, support: support);
+                Surface.SampleSurface(0, 2), actuator, Release, drive, gravity,
+                support: support is not null && geometry.GameOptions?.QuadraticPads == true ? support with { QuadraticPads = true } : support);
 
         internal State215 Rest(Geometry215 geometry, RiderSupport216 support, double speed = 0, double roll = 0)
         {

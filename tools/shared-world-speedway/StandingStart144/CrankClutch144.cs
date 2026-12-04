@@ -129,9 +129,13 @@ public sealed class CrankClutch144
         Evaluate64(throttle,ratio,efficiency,seconds,released,wheelAtTorque,null);
 
     public ClutchTrial64 Evaluate64(double throttle,double ratio,double efficiency,double seconds,bool released,
-        Func<double,RearWheelTrial64> wheelAtTorque,Func<double,double>? engineMidpoint)
+        Func<double,RearWheelTrial64> wheelAtTorque,Func<double,double>? engineMidpoint) =>
+        Evaluate64(throttle,ratio,efficiency,seconds,released,wheelAtTorque,engineMidpoint,false);
+
+    public ClutchTrial64 Evaluate64(double throttle,double ratio,double efficiency,double seconds,bool released,
+        Func<double,RearWheelTrial64> wheelAtTorque,Func<double,double>? engineMidpoint,bool skipUnusedTrial)
     {
-        var trial=Solve(throttle,ratio,efficiency,seconds,released,wheelAtTorque,static wheel=>wheel.MidOmega,engineMidpoint);
+        var trial=Solve(throttle,ratio,efficiency,seconds,released,wheelAtTorque,static wheel=>wheel.MidOmega,engineMidpoint,skipUnusedTrial);
         return new(trial.Torque,trial.EngineMid,trial.Engagement,trial.Residual,trial.Queries,trial.Wheel);
     }
 
@@ -147,7 +151,7 @@ public sealed class CrankClutch144
 
     private (double Torque,double EngineMid,double Engagement,double Residual,int Queries,T Wheel) Solve<T>(
         double throttle,double ratio,double efficiency,double seconds,bool released,Func<double,T> wheelAtTorque,
-        Func<T,double> midOmega,Func<double,double>? engineMidpoint=null)
+        Func<T,double> midOmega,Func<double,double>? engineMidpoint=null,bool skipUnusedTrial=false)
     {
         if(!double.IsFinite(throttle)||throttle is <0 or >1||!double.IsFinite(seconds)||seconds is <0 or >.020001
             ||!double.IsFinite(ratio)||ratio<=0||efficiency is <=0 or >1)throw new ArgumentException("Physical midpoint interval required.");
@@ -159,7 +163,7 @@ public sealed class CrankClutch144
             var slip=engine-ratio*midOmega(wheel);
             return(torque-Math.Clamp(p.ClutchViscosityNewtonMeterSeconds*engagement*slip,-capacity,capacity),engine,wheel);
         }
-        double chosen=0;var point=At(0);
+        double chosen=0;var point=skipUnusedTrial&&capacity>0?default:At(0);
         if(capacity>0){
             var lower=-capacity;var upper=capacity;var a=At(lower);var b=At(upper);
             if(a.Residual>1e-8||b.Residual< -1e-8)throw new InvalidOperationException("Unbracketed passive clutch solve.");

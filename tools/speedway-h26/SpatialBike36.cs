@@ -22,6 +22,11 @@ internal sealed record SpatialBike36(double BarWidth = .80, double EngineRadius 
     internal const int RingSections = 12;
     private const double TyreSection = .05;
     private static readonly Vec215 SteeringPivot = new(.45, 0, .19);
+    private static readonly (double Cosine, double Sine)[] RingTrig = Enumerable.Range(1, RingSections).Select(i =>
+    {
+        double angle = 2 * Math.PI * i / RingSections;
+        return (Math.Cos(angle), Math.Sin(angle));
+    }).ToArray();
     internal const double FastDiskRadius = 1.65;
     private readonly record struct BodyPart(Vec215 A, Vec215 B, double Radius);
 
@@ -92,7 +97,8 @@ internal sealed record SpatialBike36(double BarWidth = .80, double EngineRadius 
             for (int i = 1; i <= RingSections; i++)
             {
                 double angle = 2 * Math.PI * i / RingSections;
-                var next = hub + (direction * Math.Cos(angle) + up * Math.Sin(angle)) * centerRadius;
+                var (cosine, sine) = g.GameOptions?.ExactGeometry == true ? RingTrig[i - 1] : (Math.Cos(angle), Math.Sin(angle));
+                var next = hub + (direction * cosine + up * sine) * centerRadius;
                 parts.Add(new(prior, next, TyreSection + sagitta, false));
                 prior = next;
             }
@@ -100,6 +106,18 @@ internal sealed record SpatialBike36(double BarWidth = .80, double EngineRadius 
     }
 
     internal double TransportBound(Geometry215 g, Step215 row, bool groundOnly = false)
+    {
+        var (translation, articulation) = TransportParts(g, row);
+        return (groundOnly ? Math.Abs(translation.Z) : translation.Norm) + articulation;
+    }
+
+    internal (double Boundary, double Ground) TransportBounds(Geometry215 g, Step215 row)
+    {
+        var (translation, articulation) = TransportParts(g, row);
+        return (translation.Norm + articulation, Math.Abs(translation.Z) + articulation);
+    }
+
+    private (Vec215 Translation, double Articulation) TransportParts(Geometry215 g, Step215 row)
     {
         double seconds = row.After.Time - row.Before.Time;
         var m = g.Motion(row.Midpoint);
@@ -118,8 +136,7 @@ internal sealed record SpatialBike36(double BarWidth = .80, double EngineRadius 
         double relative = m.RiderRate.Norm * Math.Max(g.Base.RiderFraction, 1 - g.Base.RiderFraction) + legSpeed;
         double steer = Math.Abs(row.Forces.SteerRate) * (BarWidth / 2 + .35);
         var translation = row.After.Center - row.Before.Center;
-        return (groundOnly ? Math.Abs(translation.Z) : translation.Norm) +
-            seconds * (m.WorldRate.Norm * (radius + seconds * (relative + steer)) + relative + steer);
+        return (translation, seconds * (m.WorldRate.Norm * (radius + seconds * (relative + steer)) + relative + steer));
     }
 
     internal double Clearance(RacingLineGeometry track, Geometry215 g, State215 s, bool exact = true)
@@ -133,7 +150,7 @@ internal sealed record SpatialBike36(double BarWidth = .80, double EngineRadius 
         var parts = Parts(g, s);
         Span<MechanicalCapsule> projected = stackalloc MechanicalCapsule[parts.Length];
         for (int i = 0; i < parts.Length; i++) projected[i] = parts[i].Project();
-        return track.ProjectedClearance(projected);
+        return track.ProjectedClearance(projected, g.GameOptions?.ExactGeometry == true);
     }
 
     private double MaxArm(Geometry215 g, State215 s) =>

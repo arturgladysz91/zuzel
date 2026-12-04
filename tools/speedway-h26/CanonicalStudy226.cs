@@ -108,6 +108,7 @@ internal static partial class Study191
         private readonly ClockPlan46 plan;
         private readonly Clock46 clock;
         private double edge, floor;
+        private SharedWorldSpeedway.RiderView? previousMark;
         private int prescribedCursor;
         private readonly Stamp46[]? prescribed;
         internal readonly List<Stamp46> Timetable = [];
@@ -130,7 +131,8 @@ internal static partial class Study191
         internal Propagator46(Lab38 lab, Geometry215 geometry, ClockPlan46 plan, Checkpoint38 seed,
             Stamp46[]? prescribed = null)
         {
-            if (plan.StepTicks is <= 0 or > 5_000_000_000 || Clock46.Tick(seed.State.Time) < plan.Origin ||
+            if (plan.StepTicks <= 0 || plan.StepTicks > Clock46.Tick(Math.Max(.005, geometry.GameOptions?.NominalStepSeconds ?? .005))
+                || Clock46.Tick(seed.State.Time) < plan.Origin ||
                 plan.EndTick < Clock46.Tick(seed.State.Time))
                 throw new ArgumentOutOfRangeException(nameof(plan));
             this.lab = lab;
@@ -156,7 +158,7 @@ internal static partial class Study191
                 Math.Min(clock.Next(Clock46.Tick(s.Time)), plan.EndTick);
             double requested = reviewEnd is { } window ? Math.Min(Clock46.Seconds(plan.StepTicks), window - s.Time) :
                 Clock46.Seconds(epoch) - s.Time;
-            if (requested <= 0 || requested > .005001)
+            if (requested <= 0 || requested > Math.Max(.005001, (geometry.GameOptions?.NominalStepSeconds ?? 0) + 1e-6))
                 throw new InvalidOperationException("Invalid H45 epoch interval");
             if (prescribed is { } schedule && prescribedCursor < schedule.Length)
             {
@@ -166,7 +168,17 @@ internal static partial class Study191
                 requested = expected.Requested;
             }
             double candidateDuration = requested;
-            var mark = lab.Course.Mark(s, geometry);
+            if (requested > .002500001 && geometry.GameOptions?.NominalStepSeconds > .0025)
+            {
+                var previous = Rows.LastOrDefault()?.Forces;
+                var motion = geometry.Motion(s);
+                if (previous is null || previous.Front.Normal < 180 || previous.Rear.Normal < 160 ||
+                    Math.Abs(motion.BodyRate.X) > .75 || Math.Abs(motion.BodyRate.Y) > .55 ||
+                    floor < .08 || edge < 1.15)
+                    candidateDuration = Math.Min(requested, .0025);
+            }
+            bool reuse = geometry.GameOptions?.ExactGeometry == true;
+            var mark = reuse && previousMark.HasValue ? previousMark.Value : lab.Course.Mark(s, geometry);
             for (int retry = 0; ; retry++)
             {
                 Step215 row;
@@ -181,8 +193,10 @@ internal static partial class Study191
                 var tail = lab.Course.Mark(row.After, geometry);
                 double nextEdge = shape.Clearance(lab.Track, geometry, row.After, true);
                 double nextGround = shape.GroundMargin(geometry, row.After);
-                double sweep = Math.Min(edge, nextEdge) - shape.TransportBound(geometry, row) * .5;
-                double hard = Math.Min(floor, nextGround) - shape.TransportBound(geometry, row, groundOnly: true) * .5;
+                var (boundaryTravel, groundTravel) = reuse ? shape.TransportBounds(geometry, row) :
+                    (shape.TransportBound(geometry, row), shape.TransportBound(geometry, row, groundOnly: true));
+                double sweep = Math.Min(edge, nextEdge) - boundaryTravel * .5;
+                double hard = Math.Min(floor, nextGround) - groundTravel * .5;
                 string? violation = hard <= 0 ? "swept hard-part ground" : CornerCourse216.Violation(tail, sweep);
                 if (costs is not null)
                 {
@@ -213,6 +227,7 @@ internal static partial class Study191
                 if (Clock46.Tick(row.After.Time) > epoch || row.After.Time <= s.Time)
                     throw new InvalidOperationException("H45 epoch was crossed or the clock did not advance");
                 State = new(row.After, distance);
+                if (reuse) previousMark = tail;
                 Rows.Add(row);
                 Stations.Add(distance);
                 Timetable.Add(stamp);
@@ -231,6 +246,7 @@ internal static partial class Study191
                 throw new InvalidOperationException("The shared prefix must use the same root.");
             var f = prefix.Motion.Flight;
             State = f.Final;
+            previousMark = null;
             Rows.AddRange(f.Steps);
             Stations.AddRange(f.Distances);
             Timetable.AddRange(prefix.Schedule);
@@ -305,6 +321,7 @@ internal static partial class Study191
         var f = r.Motion.Flight;
         return new(Hash46(r.Schedule), Hash46(f.Steps.Select(s => s.After)), Hash46(f.Steps.Select(s =>
                 new { s.Plan, s.Contacts, s.Forces, s.EnergyResidual, s.ActuatorPower, s.Horizontal })),
+            g.GameOptions is { } options ? Hash46<object>([Config46(lab, g, clock), g.GamePhysics!, options]) :
             g.GamePhysics is { } model
                 ? Hash46<object>([Config46(lab, g, clock), model])
                 : Hash46([Config46(lab, g, clock)]),

@@ -41,6 +41,50 @@ internal sealed class CurveBoundaryAudit
         =>outer.Distance(p,p)-ChordAllowanceMeters-RacingLineGeometry.NumericalAllowanceMeters;
     internal double InnerPointDistance(MeterPoint p)
         =>inner.Distance(p,p)-ChordAllowanceMeters-RacingLineGeometry.NumericalAllowanceMeters;
+
+    private readonly record struct Endpoint(ulong Key, bool Present, double Offset, double Width);
+
+    internal (double Inner, double Outer) ReusedClearance(ReadOnlySpan<MechanicalCapsule> capsules)
+    {
+        if (capsules.Length > 48) return Clearance(capsules);
+        Span<Endpoint> cache = stackalloc Endpoint[128];
+        cache.Clear();
+        double inside = double.PositiveInfinity, outside = double.PositiveInfinity;
+        foreach (var capsule in capsules)
+        {
+            double margin = capsule.RadiusMeters + ChordAllowanceMeters + RacingLineGeometry.NumericalAllowanceMeters;
+            inside = Math.Min(inside, inner.Distance(capsule.Start, capsule.End, Cutoff(inside, margin)) - margin);
+            outside = Math.Min(outside, outer.Distance(capsule.Start, capsule.End, Cutoff(outside, margin)) - margin);
+            ApplySign(Lookup(capsule.Start, cache), margin, ref inside, ref outside);
+            ApplySign(Lookup(capsule.End, cache), margin, ref inside, ref outside);
+        }
+        return (inside, outside);
+
+        // The small outward padding protects the cutoff conversion. The returned
+        // clearance still comes from the original point/segment kernel.
+        static double Cutoff(double current, double margin) => Math.Max(0, current + margin) + 1e-8;
+        static void ApplySign(Endpoint p, double margin, ref double i, ref double o)
+        {
+            if (p.Offset < -1) i = Math.Min(i, p.Offset + 1 - margin);
+            if (p.Offset > p.Width - 1) o = Math.Min(o, p.Width - 1 - p.Offset - margin);
+        }
+    }
+
+    private Endpoint Lookup(MeterPoint point, Span<Endpoint> cache)
+    {
+        var position = new System.Numerics.Vector2((float)point.X, (float)point.Y);
+        ulong key = ((ulong)BitConverter.SingleToUInt32Bits(position.X) << 32) |
+            BitConverter.SingleToUInt32Bits(position.Y);
+        int slot = (int)(((key ^ (key >> 33)) * 0xff51afd7ed558ccdUL) >> 57);
+        while (cache[slot].Present)
+        {
+            if (cache[slot].Key == key) return cache[slot];
+            slot = (slot + 1) & 127;
+        }
+        var projected = frame.Project(position);
+        return cache[slot] = new(key, true, projected.OffsetMeters, frame.PhysicalWidthMeters(projected));
+    }
+
     private sealed class Boundary
     {
         private readonly MeterPoint[] points;
@@ -49,13 +93,13 @@ internal sealed class CurveBoundaryAudit
         public Boundary(MeterPoint[] points){this.points=points;tree=new Box[4*points.Length];Build(1,0,points.Length-1);}
         private Box Build(int node,int start,int count){Box box;if(count==1){var a=points[start];var b=points[start+1];box=new(Math.Min(a.X,b.X),Math.Min(a.Y,b.Y),Math.Max(a.X,b.X),Math.Max(a.Y,b.Y),start,count);}
             else{var a=Build(node*2,start,count/2);var b=Build(node*2+1,start+count/2,count-count/2);box=new(Math.Min(a.X0,b.X0),Math.Min(a.Y0,b.Y0),Math.Max(a.X1,b.X1),Math.Max(a.Y1,b.Y1),start,count);}return tree[node]=box;}
-        public double Distance(MeterPoint a,MeterPoint b)
+        public double Distance(MeterPoint a,MeterPoint b,double cutoff=double.PositiveInfinity)
         {
-            var best=double.PositiveInfinity;var x0=Math.Min(a.X,b.X);var x1=Math.Max(a.X,b.X);var y0=Math.Min(a.Y,b.Y);var y1=Math.Max(a.Y,b.Y);
+            double initial=cutoff*cutoff;var best=initial;var x0=Math.Min(a.X,b.X);var x1=Math.Max(a.X,b.X);var y0=Math.Min(a.Y,b.Y);var y1=Math.Max(a.Y,b.Y);
             double Bound(int i){var box=tree[i];var x=Math.Max(0,Math.Max(box.X0-x1,x0-box.X1));var y=Math.Max(0,Math.Max(box.Y0-y1,y0-box.Y1));return x*x+y*y;}
             void Visit(int i){if(Bound(i)>=best)return;var box=tree[i];if(box.Count==1){best=Math.Min(best,SegmentSquared(a,b,points[box.Start],points[box.Start+1]));return;}
                 var l=i*2;var r=l+1;if(Bound(l)>Bound(r))(l,r)=(r,l);Visit(l);Visit(r);}
-            Visit(1);return Math.Sqrt(best);
+            Visit(1);return best==initial?double.PositiveInfinity:Math.Sqrt(best);
         }
         private static double PointSquared(MeterPoint p,MeterPoint a,MeterPoint b){var d=b-a;var square=MeterPoint.Dot(d,d);var delta=p-a-d*(square==0?0:Math.Clamp(MeterPoint.Dot(p-a,d)/square,0,1));return MeterPoint.Dot(delta,delta);}
         private static double SegmentSquared(MeterPoint a,MeterPoint b,MeterPoint c,MeterPoint d){var u=b-a;var v=d-c;var cross=MeterPoint.Cross(u,v);

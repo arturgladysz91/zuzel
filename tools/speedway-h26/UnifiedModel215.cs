@@ -82,7 +82,8 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
         var costs = GameCost232.Current;
         long startCost = costs?.Start() ?? 0;
         if (costs is not null) costs.Calls++;
-        if (!double.IsFinite(duration) || duration is <= 0 or > .005001)
+        if (!double.IsFinite(duration) || duration <= 0 ||
+            duration > Math.Max(.005001, (geometry.GameOptions?.NominalStepSeconds ?? 0) + 1e-6))
             throw new ArgumentOutOfRangeException(nameof(duration));
         if (audit is not null) audit.Requested = duration;
         while (start.Next < queue.Length && queue[start.Next].Time <= start.Time + 5e-12)
@@ -341,7 +342,8 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
         if (costs is not null) costs.TyreTicks += Stopwatch.GetTimestamp() - tyreStart;
         long transmissionStart = costs?.Start() ?? 0;
         ClutchTrial64 trial = default;
-        if (drivetrain)
+        bool compact = drivetrain && geometry.GameOptions?.CompactDrive == true;
+        if (drivetrain && !compact)
         {
             var shaft = midpointWorkspace is null ? new CrankClutch144(launch, shiftedCrank, loss) :
                 reusableShaft ??= new CrankClutch144(launch, shiftedCrank, loss);
@@ -349,7 +351,7 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
                 midpointWorkspace.Prepare(shaft, shiftedCrank, throttle, dt);
             trial = shaft.Evaluate64(throttle, ratio, engine.Efficiency, dt, initial.Time >= release - 5e-12,
                 torque => RearWheelDynamics.EvaluateCombined64(u, side, shiftedWheel, geometry.Base.Mass, shearCapacity, torque, 0, dt, wheel),
-                engineMidpoint);
+                engineMidpoint, skipUnusedTrial: geometry.GameOptions?.ExactGeometry == true);
         }
         if (costs is not null)
         {
@@ -361,7 +363,7 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
         double fx = drivetrain ? trial.Wheel.Force : 0;
         double fy = drivetrain ? RearWheelDynamics.CoupledLateralForce(shearCapacity, side, trial.Wheel) : -cr * side / Math.Sqrt(1 + side * side);
         double slip = geometry.Base.Radius * rim - u;
-        if (drivetrain && geometry.GamePhysics?.DirectTyre == true)
+        if (drivetrain && (compact || geometry.GamePhysics?.DirectTyre == true))
         {
             double mobility = geometry.Base.Radius * geometry.Base.Radius / geometry.Base.WheelInertia + 1 / geometry.Base.Mass;
             double relaxation = shearCapacity * mobility * wheel.MinimumContactRelaxationSeconds;
@@ -375,9 +377,16 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
         double rpm = crank * 30 / Math.PI;
         double viscous = drivetrain ? loss.Mechanical(crank) + loss.Pumping(crank, throttle) : 0;
         double gross = drivetrain ? throttle * (Engine500.Torque(rpm) + loss.Mechanical(crank)) : 0;
-        double drive = trial.Torque * ratio * (trial.Torque >= 0 ? engine.Efficiency : 1 / engine.Efficiency);
+        double torque = trial.Torque;
+        if (compact)
+        {
+            double fraction = initial.Time < release - 5e-12 ? 0 : Math.Clamp((rpm - 1500) / 2500, 0, 1);
+            double engagement = fraction * fraction * (3 - 2 * fraction);
+            torque = engagement * Math.Clamp(4 * (crank - ratio * rim), -80, 80);
+        }
+        double drive = torque * ratio * (torque >= 0 ? engine.Efficiency : 1 / engine.Efficiency);
         double bearing = drivetrain ? wheel.BearingResistanceNewtonMeterSeconds * rim : 0;
-        double crankDerivative = gross - viscous - trial.Torque;
+        double crankDerivative = gross - viscous - torque;
         // Soil displacement acts on the carrier velocity. The corresponding equivalent
         // contact couple cancels its spin work, leaving shear as the rotor reaction.
         var wheelForce = soilForce == 0 ? rr.Force : rr.Force - rear.Forward * soilForce;
@@ -405,7 +414,7 @@ internal sealed class UnifiedModel215(Geometry215 geometry, RiderSpec rider, Han
         return new(ff, rr, muscle, drag, rpm, gross - viscous,
             crankDerivative, wheelDerivative, slip / Math.Sqrt(u * u + wheel.LowSpeedMetersPerSecond * wheel.LowSpeedMetersPerSecond),
             steeringRate, gross * crank, viscous * crank,
-            trial.Torque * (crank - ratio * rim) + (trial.Torque * ratio - drive) * rim,
+            torque * (crank - ratio * rim) + (torque * ratio - drive) * rim,
             bearing * rim, slideLoss - drag.Dot(p), steeringPower, yawBand, rollBand)
         {
             PassiveSupport = passive, LeftFoot = legLoads, FrontResponse = frontResponse,

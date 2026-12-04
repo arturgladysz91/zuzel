@@ -58,11 +58,13 @@ public sealed class RacingLineGeometry
     }
 
     /// <summary>Clearance of supplied horizontal capsule projections against this straight/arc course.</summary>
-    public double ProjectedClearance(ReadOnlySpan<MechanicalCapsule> capsules)
+    public double ProjectedClearance(ReadOnlySpan<MechanicalCapsule> capsules) => ProjectedClearance(capsules, false);
+
+    public double ProjectedClearance(ReadOnlySpan<MechanicalCapsule> capsules, bool reuseExact)
     {
         if (curve is not null)
         {
-            var (inside, outside) = curve.Clearance(capsules);
+            var (inside, outside) = reuseExact ? curve.ReusedClearance(capsules) : curve.Clearance(capsules);
             return Math.Min(inside, outside);
         }
         double clearance = double.PositiveInfinity;

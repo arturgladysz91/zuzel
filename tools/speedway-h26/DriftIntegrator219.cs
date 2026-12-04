@@ -20,7 +20,7 @@ internal static partial class Study191
     private static Flight38 Window38(Lab38 lab, Geometry215 g, UnifiedModel215 model,
         Checkpoint38 start, Activation215[] commands, double seconds, SpatialBike36? envelope = null,
         bool exact = false, bool forecast = false, double finishAt = double.PositiveInfinity,
-        Action<RejectedStep45>? rejected = null, Action<LegacyStep46>? observed = null)
+        Action<RejectedStep45>? rejected = null, Action<LegacyStep46>? observed = null, int maxSteps = 2201)
     {
         var shape = envelope ?? H36Footprint;
         var state = start.State;
@@ -33,7 +33,7 @@ internal static partial class Study191
         string reason = "verified interval";
         while (state.Time < end - 1e-9 && t < finishAt)
         {
-            if (steps.Count > 2200) { reason = "integration step budget"; break; }
+            if (steps.Count >= maxSteps) { reason = "integration step budget"; break; }
             double duration = Math.Min(end - state.Time, forecast ? .005 : StepSeconds216);
             try
             {
