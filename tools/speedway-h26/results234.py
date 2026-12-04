@@ -1,6 +1,8 @@
 """Check the H53-L experiment evidence and seal the exact files."""
 import argparse
 import collections
+import gzip
+import re
 import statistics
 from pathlib import Path
 
@@ -18,6 +20,10 @@ def verify(root):
     assert library_summary["CompactForecastParity"] > 0
     assert len(set(e["Technique"] for e in library["Examples"])) == 9
     assert all(e["Boundary"] >= .50 and e["Ground"] > 0 and e["Seconds"] == .110 for e in library["Examples"])
+    original = gzip.decompress((root / "train/library-original.json.gz").read_bytes())
+    reviewed = gzip.decompress((root / "train/library.json.gz").read_bytes())
+    label = rb'("Technique":\s*)[0-8]'
+    assert re.sub(label, rb"\1?", original) == re.sub(label, rb"\1?", reviewed)
     bench = load(root / "benchmark/benchmark.json")
     assert bench["ReferenceExact"] and bench["Workers"] == 1 and bench["ReactionSeconds216"] == .05
     hold = load(root / "held/held.json")
@@ -37,6 +43,30 @@ def verify(root):
         assert sport[group + "Unique"] == len({r["Commands"] for r in trials})
         assert all(r["First"]["Boundary"] >= .5 and r["First"]["Ground"] > 0
                    for r in trials if r["First"]["Completed"])
+    hybrid = root / "hybrid"
+    hb = load(hybrid / "benchmark/benchmark.json")
+    hh = load(hybrid / "held/held.json")
+    hs = load(hybrid / "sport/sport.json")
+    hm = load(hybrid / "multi/multi.json")
+    assert hb["ReferenceExact"] and hb["Candidate"] == "H" and hh["Freeze"]["Policy"] == "H"
+    assert len(hh["Runs"]) == 29 and len(hh["Freeze"]["Fresh"]) == 20
+    initial = {(s["SpeedDelta"], s["LaneDelta"], s["RiderMassDelta"]) for s in hold["Freeze"]["Fresh"]}
+    followup = {(s["SpeedDelta"], s["LaneDelta"], s["RiderMassDelta"]) for s in hh["Freeze"]["Fresh"]}
+    assert initial.isdisjoint(followup)
+    assert hm["SameMotion"] and hm["LiveControllers"] and not hm["SharedWorld"]
+    for directory, rows in (("benchmark", hb["Runs"]), ("held", hh["Runs"])):
+        for row in rows:
+            proof = load(hybrid / directory / (row["Name"] + ".json.gz"))
+            assert row["Exact"] and proof["CommandOnly"] and same(proof["Tape"]["Expected"], row["Digest"])
+            assert all(q["Time"] - q["Requested"] >= .05 - 1e-10 for q in proof["Tape"]["Tape"])
+            if row["Full"]:
+                assert row["Digest"]["Boundary"] >= .50 and row["Digest"]["Ground"] > 0
+    for group in ("Discovery", "Refined"):
+        trials = hs[group]
+        assert len(trials) == 60 and all(r["Exact"] for r in trials)
+        assert hs[group + "Unique"] == len({r["Commands"] for r in trials})
+        assert all(r["First"]["Boundary"] >= .5 and r["First"]["Ground"] > 0
+                   for r in trials if r["First"]["Completed"])
     cause = load(root / "causes/causes.json")
     assert [r["TargetKph"] for r in cause["Cases"]] == [105, 110, 115, 120]
     multi = load(root / "multi/multi.json")
@@ -52,11 +82,13 @@ def verify(root):
     legacy = load(root / "regression/legacy-source.json")
     assert legacy["Base"] == legacy["Current"] == legacy["Lineage"][-1]["SHA256"]
     assert all(x == legacy["Lineage"][-2]["SHA256"] for x in legacy["Expected"].values())
-    finished = [r for r in sport["Discovery"] + sport["Refined"] if r["First"]["Completed"]]
-    fresh = hold["Runs"][:20]
+    finished = [r for v in (sport, hs) for r in v["Discovery"] + v["Refined"] if r["First"]["Completed"]]
+    fresh = hh["Runs"][:20]
     timings = [r["FourLapSeconds"] for r in fresh if r["Full"]]
     return {"Baselines": len(base["rows"]), "Training": library_summary, "Selected": bench["Candidate"],
-            "NominalCompletions": collections.Counter(r["Mode"] for r in bench["Runs"] if r["Full"]),
+            "NominalCompletions": collections.Counter(r["Mode"] for r in bench["Runs"] + hb["Runs"] if r["Full"]),
+            "Hybrid": {"Nominal": hb["Runs"], "DiscoveryUnique": hs["DiscoveryUnique"],
+                       "RefinedUnique": hs["RefinedUnique"], "Workload": hm["Jobs"]},
             "FreshCompleted": len(timings), "FreshMedianSeconds": statistics.median(timings) if timings else None,
             "FastestCompleted": min(finished, key=lambda x: x["First"]["Seconds"], default=None),
             "HighestCompleted": max(finished, key=lambda x: x["First"]["PeakKph"] or 0, default=None),

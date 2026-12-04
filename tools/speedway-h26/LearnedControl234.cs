@@ -170,10 +170,17 @@ internal static partial class Study191
                 double edge = H36Footprint.Clearance(lab.Track, g, at.State);
                 double ground = H36Footprint.GroundMargin(g, at.State);
                 var x = Observe234(lab, g, at, last, queue.Length - at.State.Next, edge, ground);
-                var offer = policy.Offer(lab, at.Distance, x, mode == "C", skill, tune);
+                bool guarded = mode == "H";
+                double phase = Phase234(at.Distance);
+                bool envelope = !guarded || (at.Distance >= OpeningEnd234 && phase >= lab.Bend.Length + 4 &&
+                    phase <= Half44 - 24 && x[7] > 315 && Math.Abs(x[2]) < .10 &&
+                    Math.Abs(x[4]) < .29 && Math.Abs(x[5]) < .47 && Math.Abs(x[9]) < .20 &&
+                    edge > 1.15 && ground > .079);
+                var offer = envelope ? policy.Offer(lab, at.Distance, x, mode is "C" or "H", skill, tune)
+                    : (Action: (Command215?)null, Score: double.PositiveInfinity, Technique: (Technique234?)null);
                 double proposalTime = Stopwatch.GetElapsedTime(wall).TotalMilliseconds;
                 primaryBytes += GC.GetAllocatedBytesForCurrentThread() - bytes;
-                string status = "outside learned domain";
+                string status = envelope ? "outside learned domain" : "inverse outside settled straight";
                 string? fallback = null;
                 Command215? action = null;
                 int probeSteps = 0;
@@ -182,7 +189,14 @@ internal static partial class Study191
                 {
                     var proof = Probe(primary);
                     status = proof.Stop;
-                    if (proof.Verified) action = primary;
+                    if (proof.Verified)
+                    {
+                        if (!guarded || (proof.Ground > .06 && proof.Boundary > .85 &&
+                            Math.Abs(RollRate36(proof.End, g.Motion(proof.End).BodyRate)) < .61 &&
+                            proof.Last?.Front.Normal > 210))
+                            action = primary;
+                        else status = "forecast outside settled reserve";
+                    }
                 }
                 bool issued = action.HasValue;
                 int searches = 0;
@@ -190,15 +204,24 @@ internal static partial class Study191
                 {
                     long inverseStart = GC.GetAllocatedBytesForCurrentThread();
                     var route = Route234(basis, inherited, at.Distance + skill.Anticipation);
-                    var candidate = Choose44(lab, g, world.Model, H36Footprint, at, last, queue, route, basis);
+                    var candidate = Choose44(lab, g, world.Model, H36Footprint, at, last, queue, route, basis,
+                        customReference: guarded && tune.Athletic && at.Distance >= tune.StartAt ? Guided234 : null);
                     inverseBytes += GC.GetAllocatedBytesForCurrentThread() - inverseStart;
                     searches = candidate.Note.ForecastSteps;
                     fallback = candidate.Note.Refusal ?? "proposed";
                     if (candidate.Command is { } local)
                     {
-                        var proof = Probe(local);
-                        fallback = proof.Stop;
-                        if (proof.Verified) action = local;
+                        if (guarded)
+                        {
+                            fallback = "inherited physical inverse";
+                            action = local;
+                        }
+                        else
+                        {
+                            var proof = Probe(local);
+                            fallback = proof.Stop;
+                            if (proof.Verified) action = local;
+                        }
                     }
                 }
                 var note = new StateDecision44(at.State.Time, at.Distance, basis.Id, action?.Bike.Drive ?? at.State.Command.Bike.Drive,
@@ -214,6 +237,35 @@ internal static partial class Study191
                 queue = [.. queue, new(review, review + skill.Reaction, accepted)];
                 queueBytes += GC.GetAllocatedBytesForCurrentThread() - oldQueue;
                 review = start.ReviewAnchor + ++slot * Cadence38;
+
+                RollReference36 Guided234(ReferenceContext44 c, RollReference36 original)
+                {
+                    if (c.Rescue > 0) return original;
+                    double near = Phase234(c.Station), toEntry = Half44 - near, fromExit = near - lab.Bend.Length;
+                    double opening = Smooth37((fromExit + 27) / 32);
+                    double early = Smooth37((tune.EarlyMeters - toEntry) / 13) *
+                        (1 - Smooth37((tune.ReleaseLead - toEntry) / 10));
+                    double swept = Smooth37((edge - .65) / .86);
+                    double load = Smooth37((c.FrontLoad - 180) / 350);
+                    double slip = 1 - Smooth37((Math.Abs(c.Slip) - .21) / .32);
+                    double outward = 1 - Smooth37((-x[2] - .015) / .11);
+                    double power = tune.DriveGain * opening * load * slip * swept * outward *
+                        Smooth37((toEntry - tune.ReleaseLead) / 11);
+                    double slide = Smooth37((near + 5) / 17) * (1 - Smooth37((near - 37) / 32)) *
+                        (near < lab.Bend.Length ? 1 : 0);
+                    double roll = original.Roll - .11 * early * load * tune.RollGain +
+                        .075 * tune.Outside * opening * swept * outward * Smooth37((toEntry - 25) / 17);
+                    double request = original.Drive * (1 - .62 * early) + power + tune.SlideDrive * slide * slip * load +
+                        tune.Exit * opening * load * slip * Smooth37((toEntry - 28) / 14);
+                    var posture = original.Rider + new Vec215(tune.Forward * Math.Max(early, slide), -.023 * early, 0);
+                    return original with
+                    {
+                        Roll = Math.Clamp(roll, c.Floor, Geometry215.MaxRoll),
+                        Drive = (float)Math.Clamp(request, 0, 1),
+                        Rider = new(Math.Clamp(posture.X, -.22, .22), Math.Clamp(posture.Y, -.20, .20),
+                            Math.Clamp(posture.Z, -.18, .18))
+                    };
+                }
 
                 Certificate234 Probe(Command215 proposed)
                 {

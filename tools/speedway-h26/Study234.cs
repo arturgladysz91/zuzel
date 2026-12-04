@@ -32,6 +32,8 @@ internal static partial class Study191
             case "train": Train234(lab, output); break;
             case "causes": Causes234(lab, output); break;
             case "benchmark": Benchmark234(lab, output, arguments[1]); break;
+            case "hybrid": Benchmark234(lab, output, arguments[1], guarded: true); break;
+            case "sport-hybrid": Sport234(lab, output, arguments[1], "H"); break;
             case "sport": Sport234(lab, output, arguments[1]); break;
             case "held": HeldStudy234(lab, output, arguments[1]); break;
             case "multi": Multi234(lab, output, arguments[1]); break;

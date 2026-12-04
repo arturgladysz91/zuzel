@@ -1,0 +1,62 @@
+{
+  "OfflineSeconds": 93.0774616,
+  "Verified": 2927,
+  "Omitted": 45,
+  "Sources": [
+    "nominal",
+    "B-100-0",
+    "B-22",
+    "dev-wide",
+    "dev-inside"
+  ],
+  "Fits": 131,
+  "CompactForecastParity": 65,
+  "OmittedReasons": {
+    "integration step budget": 45
+  },
+  "Coverage": [
+    {
+      "Technique": "StraightAcceleration",
+      "Count": 212
+    },
+    {
+      "Technique": "OutwardAlignment",
+      "Count": 256
+    },
+    {
+      "Technique": "Countersteering",
+      "Count": 261
+    },
+    {
+      "Technique": "HighSpeedPreparation",
+      "Count": 36
+    },
+    {
+      "Technique": "SlideInitiation",
+      "Count": 467
+    },
+    {
+      "Technique": "PoweredSlide",
+      "Count": 47
+    },
+    {
+      "Technique": "RollRecovery",
+      "Count": 1173
+    },
+    {
+      "Technique": "ExitAcceleration",
+      "Count": 459
+    },
+    {
+      "Technique": "EmergencyRecovery",
+      "Count": 16
+    }
+  ],
+  "LabelReview": {
+    "Rows": 36,
+    "Seconds": 0.19075700000030338,
+    "OriginalSHA256": "de2f636bc8c5d35bc937e9f6e80ae3f3a9a344192f12976a187b83b9ef6dbe0d",
+    "ReviewedSHA256": "5234ed6ee982dde1720505d4b0db7314472064f9709185ce350addce509e6a7a",
+    "Changed": "Only role labels. Numeric JSON and verified controls preserved byte for byte."
+  }
+}

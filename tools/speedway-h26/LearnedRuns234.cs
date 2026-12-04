@@ -24,8 +24,8 @@ internal static partial class Study191
         var decisions = live.Decisions;
         var row = new Receipt234(name, mode, skill, full, f.Final.Distance, f.Stop, time, laps, live.Cost,
             Timing234(live.Run.Decisions), decisions.Count(d => d.IssuedLibrary),
-            decisions.Count(d => d.Primary == "outside learned domain"),
-            decisions.Count(d => d.Primary is not ("outside learned domain" or "verified interval")),
+            decisions.Count(d => d.Primary is "outside learned domain" or "inverse outside settled straight"),
+            decisions.Count(d => d.Primary is not ("outside learned domain" or "verified interval" or "inverse outside settled straight")),
             decisions.Count(d => !d.IssuedLibrary), decisions.Sum(d => d.ProbeSteps), digest,
             SameMotion46(tape.Expected, digest));
         if (profile)
@@ -36,14 +36,14 @@ internal static partial class Study191
         return row;
     }
 
-    private static void Benchmark234(Lab38 lab, string output, string libraryPath)
+    private static void Benchmark234(Lab38 lab, string output, string libraryPath, bool guarded = false)
     {
         var library = ReadLibrary234(libraryPath);
         var policy = new Policy234(library);
         var g = Carrier234(lab);
         var start = Start234(lab, g);
         var basis = Basis233(lab);
-        var modes = new[] { "A", "B", "C", "B", "C" };
+        var modes = guarded ? new[] { "A", "H", "H" } : ["A", "B", "C", "B", "C"];
         var warmed = start with { Clock = End229(start.Clock, start.Seed.State.Time + .35) };
         foreach (var m in modes.Distinct()) _ = Run234(lab, g, basis, warmed, policy, m, Four45, Expert234, Neutral234);
         var measured = modes.Select((mode, i) => (mode, name: $"{mode}-{i + 1}")).Select(k =>
@@ -63,7 +63,7 @@ internal static partial class Study191
     {
         var policy = new Policy234(ReadLibrary234(libraryPath));
         var mode = BenchmarkMode234(output);
-        var fresh = Enumerable.Range(31, 20).Select(i => new Held233($"fresh-{i - 30:00}",
+        var fresh = Enumerable.Range(mode == "H" ? 51 : 31, 20).Select(i => new Held233($"fresh-{i - 30:00}",
             1.65 * (Radical47(i, 2) - .5), .58 * (Radical47(i, 3) - .5),
             10 * (Radical47(i, 5) - .5), i % 4 == 0 ? .045 : 0, 1)).ToArray();
         Skill234[] skills =
@@ -128,7 +128,7 @@ internal static partial class Study191
             Jobs = jobs });
     }
 
-    private static void Sport234(Lab38 lab, string output, string libraryPath)
+    private static void Sport234(Lab38 lab, string output, string libraryPath, string mode = "C")
     {
         var library = ReadLibrary234(libraryPath);
         var policy = new Policy234(library);
@@ -151,8 +151,8 @@ internal static partial class Study191
         if (selected is not null)
         {
             var rolling = Start234(lab, g);
-            var whole = Run234(lab, g, guide, rolling, policy, "C", Four45, Expert234, selected.Tune with { StartAt = 300 });
-            Save234(lab, g, output, "selected-autonomous", "C", rolling, whole, Four45, Expert234);
+            var whole = Run234(lab, g, guide, rolling, policy, mode, Four45, Expert234, selected.Tune with { StartAt = 300 });
+            Save234(lab, g, output, "selected-autonomous", mode, rolling, whole, Four45, Expert234);
         }
         Save(Path.Combine(output, "sport.json"), new { root.Seed, First = first, Discovery = trials, Refined = refined,
             Selected = selected, DiscoveryUnique = trials.Select(t => t.Commands).Distinct().Count(),
@@ -180,7 +180,7 @@ internal static partial class Study191
                 var windows = Enumerable.Range(0, linked).Select(j => j == 0 ? first : Shift231(first, j)).ToArray();
                 double finish = windows[^1].Finish;
                 var at = root with { Clock = End229(root.Clock, root.Seed.State.Time + 46, finish) };
-                var live = Run234(lab, plant, guide, at, policy, "C", finish, Expert234, tune);
+                var live = Run234(lab, plant, guide, at, policy, mode, finish, Expert234, tune);
                 var flow = live.Run;
                 string name = $"{stage}-{i:00}";
                 var tape = Capture229(lab, plant, name, at.Clock, flow);
