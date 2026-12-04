@@ -49,6 +49,7 @@ def verify(root):
     hs = load(hybrid / "sport/sport.json")
     hm = load(hybrid / "multi/multi.json")
     assert hb["ReferenceExact"] and hb["Candidate"] == "H" and hh["Freeze"]["Policy"] == "H"
+    assert same(hb["Runs"][1]["Digest"], hb["Runs"][2]["Digest"])
     assert len(hh["Runs"]) == 29 and len(hh["Freeze"]["Fresh"]) == 20
     initial = {(s["SpeedDelta"], s["LaneDelta"], s["RiderMassDelta"]) for s in hold["Freeze"]["Fresh"]}
     followup = {(s["SpeedDelta"], s["LaneDelta"], s["RiderMassDelta"]) for s in hh["Freeze"]["Fresh"]}
@@ -71,6 +72,11 @@ def verify(root):
     assert len(anchor["Trials"]) == 60 and all(r["Exact"] for r in anchor["Trials"])
     assert anchor["Unique"] == len({r["Commands"] for r in anchor["Trials"]})
     assert anchor["Control"]["Completed"]
+    online = load(hybrid / "online/online.json")
+    assert online["Attempted"] and online["Result"]["Exact"]
+    assert online["Source"]["Name"] == min(
+        (r for r in anchor["Trials"] if r["First"]["Completed"]), key=lambda r: r["First"]["Seconds"]
+    )["Name"]
     cause = load(root / "causes/causes.json")
     assert [r["TargetKph"] for r in cause["Cases"]] == [105, 110, 115, 120]
     multi = load(root / "multi/multi.json")
@@ -83,6 +89,9 @@ def verify(root):
     controls, native_fail = regression(root / "regression/native-control.trx.gz")
     assert fail == old and model["passed"] == reference["passed"] + 2
     assert controls["passed"] == 20 and not native_fail
+    historical, historical_failures = regression(root / "regression/historical.trx.gz")
+    assert historical["failed"] == historical["total"] == 2
+    assert all("C7B9E196" in text and "6959843E" in text for text in historical_failures.values())
     legacy = load(root / "regression/legacy-source.json")
     assert legacy["Base"] == legacy["Current"] == legacy["Lineage"][-1]["SHA256"]
     assert all(x == legacy["Lineage"][-2]["SHA256"] for x in legacy["Expected"].values())
