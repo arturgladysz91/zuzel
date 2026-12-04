@@ -71,6 +71,7 @@ internal static partial class Study191
             }
             if (tune.Athletic && station >= tune.StartAt)
             {
+                var inDomain = (Steering: steering, Drive: drive, Posture: pose);
                 double toEntry = Half44 - phase;
                 double fromExit = phase - lab.Bend.Length;
                 double outwardAim = Smooth37((fromExit + 27) / 27) * Smooth37((toEntry + 8) / 21);
@@ -90,6 +91,12 @@ internal static partial class Study191
                 steering += -.022 * widening * settled + .014 * widening * Smooth37((-x[2] - .015) / .1);
                 steering += -.025 * pre + .018 * pre * Math.Clamp(-x[5], 0, 1.3);
                 pose += new Vec215(tune.Forward * Math.Max(pre, bend), -.032 * pre, 0);
+                if (tune.Strength != 1)
+                {
+                    steering = inDomain.Steering + tune.Strength * (steering - inDomain.Steering);
+                    drive = inDomain.Drive + tune.Strength * (drive - inDomain.Drive);
+                    pose = inDomain.Posture + (pose - inDomain.Posture) * tune.Strength;
+                }
             }
             steering += .018 * skill.Line * (1 - Smooth37((.9 - x[18]) / .4));
             steering = x[17] + skill.Precision * (steering - x[17]);
@@ -258,6 +265,12 @@ internal static partial class Study191
                     double request = original.Drive * (1 - .62 * early) + power + tune.SlideDrive * slide * slip * load +
                         tune.Exit * opening * load * slip * Smooth37((toEntry - 28) / 14);
                     var posture = original.Rider + new Vec215(tune.Forward * Math.Max(early, slide), -.023 * early, 0);
+                    if (tune.Strength != 1)
+                    {
+                        roll = original.Roll + tune.Strength * (roll - original.Roll);
+                        request = original.Drive + tune.Strength * (request - original.Drive);
+                        posture = original.Rider + (posture - original.Rider) * tune.Strength;
+                    }
                     return original with
                     {
                         Roll = Math.Clamp(roll, c.Floor, Geometry215.MaxRoll),

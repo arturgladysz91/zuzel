@@ -67,6 +67,10 @@ def verify(root):
         assert hs[group + "Unique"] == len({r["Commands"] for r in trials})
         assert all(r["First"]["Boundary"] >= .5 and r["First"]["Ground"] > 0
                    for r in trials if r["First"]["Completed"])
+    anchor = load(hybrid / "anchored/anchored.json")
+    assert len(anchor["Trials"]) == 60 and all(r["Exact"] for r in anchor["Trials"])
+    assert anchor["Unique"] == len({r["Commands"] for r in anchor["Trials"]})
+    assert anchor["Control"]["Completed"]
     cause = load(root / "causes/causes.json")
     assert [r["TargetKph"] for r in cause["Cases"]] == [105, 110, 115, 120]
     multi = load(root / "multi/multi.json")
@@ -83,12 +87,16 @@ def verify(root):
     assert legacy["Base"] == legacy["Current"] == legacy["Lineage"][-1]["SHA256"]
     assert all(x == legacy["Lineage"][-2]["SHA256"] for x in legacy["Expected"].values())
     finished = [r for v in (sport, hs) for r in v["Discovery"] + v["Refined"] if r["First"]["Completed"]]
+    finished.extend(r for r in anchor["Trials"] if r["First"]["Completed"])
     fresh = hh["Runs"][:20]
     timings = [r["FourLapSeconds"] for r in fresh if r["Full"]]
-    return {"Baselines": len(base["rows"]), "Training": library_summary, "Selected": bench["Candidate"],
+    return {"Baselines": len(base["rows"]), "Training": library_summary, "Selected": hb["Candidate"], "PrototypeTriage": bench["Candidate"],
+            "Recommended": "Exact C with refine-10",
             "NominalCompletions": collections.Counter(r["Mode"] for r in bench["Runs"] + hb["Runs"] if r["Full"]),
             "Hybrid": {"Nominal": hb["Runs"], "DiscoveryUnique": hs["DiscoveryUnique"],
-                       "RefinedUnique": hs["RefinedUnique"], "Workload": hm["Jobs"]},
+                       "RefinedUnique": hs["RefinedUnique"], "AnchoredUnique": anchor["Unique"],
+                       "AnchoredCompletions": sum(r["First"]["Completed"] for r in anchor["Trials"]),
+                       "Workload": hm["Jobs"]},
             "FreshCompleted": len(timings), "FreshMedianSeconds": statistics.median(timings) if timings else None,
             "FastestCompleted": min(finished, key=lambda x: x["First"]["Seconds"], default=None),
             "HighestCompleted": max(finished, key=lambda x: x["First"]["PeakKph"] or 0, default=None),

@@ -128,7 +128,7 @@ internal static partial class Study191
             Jobs = jobs });
     }
 
-    private static void Sport234(Lab38 lab, string output, string libraryPath, string mode = "C")
+    private static void Sport234(Lab38 lab, string output, string libraryPath, string mode = "C", bool anchored = false)
     {
         var library = ReadLibrary234(libraryPath);
         var policy = new Policy234(library);
@@ -142,7 +142,19 @@ internal static partial class Study191
         int ix = eligible.MinBy(i => Math.Abs(prefix.Motion.Flight.Distances[i] - fork));
         var root = AtReview48(prefix, trainingTape.Clock, ix);
         var first = window with { Start = root.Seed.Distance };
-        var trials = Search("discovery", null);
+        var trials = Search(anchored ? "anchored" : "discovery", null);
+        if (anchored)
+        {
+            var clock = End229(root.Clock, root.Seed.State.Time + 32, first.Finish);
+            var baseline = Run234(lab, g, guide, root with { Clock = clock }, policy, "H", first.Finish, Expert234, Neutral234);
+            var marker = Observe48(g, baseline.Run, first);
+            var tape = Capture229(lab, g, "matched-neutral", clock, baseline.Run);
+            Save(Path.Combine(output, "matched-neutral.json.gz"), new { Tape = tape, Metrics = marker,
+                Profile = ProfileLine47(lab, g, baseline.Run, 12) }, true);
+            Save(Path.Combine(output, "anchored.json"), new { Root = root.Seed, First = first, Control = marker,
+                Trials = trials, Unique = trials.Select(t => t.Commands).Distinct().Count() });
+            return;
+        }
         var completions = trials.Where(x => x.First.Completed).OrderBy(x => x.First.Seconds).Take(6).ToArray();
         var seeds = completions.Length > 0 ? completions : trials.OrderByDescending(x => x.First.End).Take(6).ToArray();
         var refined = Search("recourse", seeds);
@@ -176,6 +188,8 @@ internal static partial class Study191
                     Exit = original.Exit + .25 * (U(13) - .5),
                     RollGain = original.RollGain + .4 * (U(17) - .5)
                 };
+                if (anchored)
+                    tune = tune with { Strength = .015 + .36 * U(23) };
                 int linked = stage == "recourse" && i >= 44 ? (i >= 56 ? 4 : 2) : 1;
                 var windows = Enumerable.Range(0, linked).Select(j => j == 0 ? first : Shift231(first, j)).ToArray();
                 double finish = windows[^1].Finish;

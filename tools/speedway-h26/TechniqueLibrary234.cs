@@ -26,7 +26,7 @@ internal static partial class Study191
         double Recovery = 1, double SpinControl = 1, double Line = 0, double Risk = 1);
     private sealed record Tune234(double Outside = 0, double EarlyMeters = 0, double DriveGain = 0,
         double ReleaseLead = 0, double SlideDrive = 0, double Forward = 0, double RollGain = 1,
-        double Exit = 0, double StartAt = -1e9, bool Athletic = false);
+        double Exit = 0, double StartAt = -1e9, bool Athletic = false, double Strength = 1);
     private static readonly Skill234 Expert234 = new("reference");
     private static readonly Tune234 Neutral234 = new();
 
