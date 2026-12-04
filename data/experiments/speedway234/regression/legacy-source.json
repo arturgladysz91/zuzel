@@ -1,0 +1,32 @@
+{
+  "Source": "tools/shared-world-speedway/ContactAdapter.cs",
+  "BaseCommit": "ed18149c831f90b645840b0e8b015ca914114b61",
+  "Base": "6959843E167192E4B7DAD177A2EC9CFAC3289AAD513DFE0E5DFF5FE22D1A2151",
+  "Current": "6959843E167192E4B7DAD177A2EC9CFAC3289AAD513DFE0E5DFF5FE22D1A2151",
+  "Expected": {
+    "docs/experiments/tyre-law-regularization/results.json": "C7B9E19665CB00F73BB39D147BB5A5432B0852E13A761E4C61DC0DEFD8B44CFC",
+    "docs/experiments/autonomous-acceleration/results.json": "C7B9E19665CB00F73BB39D147BB5A5432B0852E13A761E4C61DC0DEFD8B44CFC"
+  },
+  "Lineage": [
+    {
+      "Commit": "ca5339bc2bdd370d9e82ad889b76d8929014adcc",
+      "Summary": "Prototype one shared Box2D speedway world with causal rider control",
+      "SHA256": "9D5B762C95EBE4BB9EBD4A6F4C46DF3EA95846ABF58CE810ED3AD85C17F22B63"
+    },
+    {
+      "Commit": "690c5eee1b6b7dfd6259a1b89be7b46fe4ccc11b",
+      "Summary": "Diagnose pre-contact control divergence with bounded physical-time telemetry",
+      "SHA256": "30090160DF64A17CFAD5458468B1117A16872B22448DE22D6903D1991654AEE7"
+    },
+    {
+      "Commit": "c5cd35e37e7f44d877067671577e4e4cddc56ccf",
+      "Summary": "Add opt-in two-contact motorcycle forces and physical steering audit",
+      "SHA256": "C7B9E19665CB00F73BB39D147BB5A5432B0852E13A761E4C61DC0DEFD8B44CFC"
+    },
+    {
+      "Commit": "cf56aff36763e4eca526d1ad4a56e4d28dae6374",
+      "Summary": "Study 203: audit H26 contact authority and validate H27-P rider posture",
+      "SHA256": "6959843E167192E4B7DAD177A2EC9CFAC3289AAD513DFE0E5DFF5FE22D1A2151"
+    }
+  ]
+}
