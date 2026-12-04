@@ -52,8 +52,12 @@ def investigate(root):
     assert runtime["TierExact"] and runtime["OptimizationExact"]
     follow_up = load(root / "fast-primary/runtime.json")
     assert follow_up["Workers"] == 1 and follow_up["ReactionSeconds216"] == .05
-    assert follow_up["FeedbackSeconds"] == .033 and follow_up["RepeatExact"]
-    for directory, campaign in (("runtime", runtime), ("fast-primary", follow_up)):
+    assert follow_up["FeedbackSeconds"] == .022 and follow_up["ReferenceFeedbackSeconds"] == .033 and follow_up["RepeatExact"]
+    repeat = load(root / "primary-repeat/runtime.json")
+    assert repeat["FeedbackSeconds"] == .033 and repeat["RepeatExact"]
+    reference_c = next(run for run in runtime["Results"] if run["Name"] == "C")
+    assert all(same(run["Digest"], reference_c["Digest"]) for run in repeat["Results"])
+    for directory, campaign in (("runtime", runtime), ("primary-repeat", repeat), ("fast-primary", follow_up)):
         for run in campaign["Results"]:
             proof = load(root / directory / (run["Name"] + "-runtime.json.gz"))
             assert proof["CommandOnly"] and same(proof["Tape"]["Expected"], proof["Replayed"])
@@ -95,6 +99,10 @@ def investigate(root):
     model, model_failures = regression(root / "regression/model.trx.gz")
     assert model_failures == base_failures and model["passed"] == base["passed"] + 2
     assert all("Box2D construction forbidden" in text for text in model_failures.values())
+    partial, partial_failures = regression(root / "regression/exploratory-aborted.trx.gz")
+    assert sum("Box2D construction forbidden" in text for text in partial_failures.values()) == 2
+    legacy = load(root / "regression/legacy-source-check.json")
+    assert legacy["Base"] == legacy["Current"] and all(value != legacy["Base"] for value in legacy["HistoricalExpected"].values())
     forecasts = {}
     for fname in ("matched-forecast.json", "stress-B-32.json", "stress-B-11.json", "stress-B-53.json"):
         forecast = load(root / "forecast" / fname)
@@ -108,8 +116,10 @@ def investigate(root):
             "Racing": racing, "FreshCompleted": len(scores),
             "FreshMedianSeconds": statistics.median(scores) if scores else None, "Skill": robust[20:],
             "ModelRegression": model, "NativeControlRegression": native, "NativeControlFailures": list(native_failures),
-            "Forecast": forecasts, "ShortPrimary": [{k: run[k] for k in ("Name", "Complete", "Wall", "Timing")}
-                                                      for run in follow_up["Results"]]}
+            "ExploratoryAbortedRegression": partial,
+            "Forecast": forecasts, "PrimaryCampaigns":
+                {str(c["FeedbackSeconds"]): [{k: run[k] for k in ("Name", "Complete", "Wall", "Timing")}
+                                             for run in c["Results"]] for c in (repeat, follow_up)}}
 
 
 if __name__ == "__main__":

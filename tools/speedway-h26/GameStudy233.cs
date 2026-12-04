@@ -40,7 +40,7 @@ internal static partial class Study191
             case "sustain": Sustain233(lab, output); break;
             case "mesh": Mesh233(lab, output); break;
             case "runtime": Runtime233(lab, output); break;
-            case "fast-primary": Runtime233(lab, output, shortPrimary: true); break;
+            case "fast-primary": Runtime233(lab, output, primaryProbeSeconds: .022); break;
             case "race": Race233(lab, output); break;
             case "recourse": Recourse233(lab, output); break;
             case "robust": Robust233(lab, output); break;
@@ -106,13 +106,18 @@ internal static partial class Study191
             [], reference.Clock, null, reference.Clock.Review!.Anchor!.Value);
     }
 
-    private static void Runtime233(Lab38 lab, string output, bool shortPrimary = false)
+    private static void Runtime233(Lab38 lab, string output, double? primaryProbeSeconds = null)
     {
         var nominal = Autonomous48(lab);
         var basis = Basis233(lab);
-        // Revisit the 33 ms response horizon previously screened in Study #225.
-        // This changes only the primary steering inversion, not the physical delay or the rescue horizon.
-        if (shortPrimary) basis = basis with { FeedbackSeconds = .033 };
+        double referenceFeedbackSeconds = basis.FeedbackSeconds;
+        bool shortPrimary = primaryProbeSeconds.HasValue;
+        if (primaryProbeSeconds is { } probe)
+        {
+            if (probe >= referenceFeedbackSeconds) throw new ArgumentOutOfRangeException(nameof(primaryProbeSeconds));
+            // Shorten the steering inversion while preserving physical activation, accepted steps and rescue.
+            basis = basis with { FeedbackSeconds = probe };
+        }
         var root = new Start47(nominal.Seed, [], nominal.Clock, null, nominal.Clock.Review!.Anchor!.Value);
         var stock = lab.Geometry(true);
         (string Name, GamePhysics232 Model, GameOptions233? Options)[] recipes = shortPrimary
@@ -155,7 +160,7 @@ internal static partial class Study191
         var runtime = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription;
         if (shortPrimary)
             Save(Path.Combine(output, "runtime.json"), new { Base233, Workers = 1, ReactionSeconds216,
-                Runtime = runtime, basis.FeedbackSeconds, Results = results,
+                Runtime = runtime, basis.FeedbackSeconds, ReferenceFeedbackSeconds = referenceFeedbackSeconds, Results = results,
                 RepeatExact = SameMotion46(results[0].Digest, results[1].Digest) });
         else
             Save(Path.Combine(output, "runtime.json"), new { Base233, Workers = 1, ReactionSeconds216,
