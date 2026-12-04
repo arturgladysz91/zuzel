@@ -40,14 +40,18 @@ internal static partial class Study191
             case "sustain": Sustain233(lab, output); break;
             case "mesh": Mesh233(lab, output); break;
             case "runtime": Runtime233(lab, output); break;
+            case "fast-primary": Runtime233(lab, output, shortPrimary: true); break;
             case "race": Race233(lab, output); break;
             case "recourse": Recourse233(lab, output); break;
             case "robust": Robust233(lab, output); break;
             case "multi": Multi233(lab, output); break;
             case "forecast": Forecast233(lab, output, arguments[1]); break;
+            case "forecast-stress":
+                foreach (string recording in arguments.Skip(1)) Forecast233(lab, output, recording, stress: true);
+                break;
             case "mesh-lap": MeshLap233(lab, output); break;
             case "native-control": NativeControl233(output); break;
-            default: throw new ArgumentException("Expected baseline, sustain, mesh, runtime, race, recourse, robust, multi, forecast, mesh-lap or native-control.");
+            default: throw new ArgumentException("Expected baseline, sustain, mesh, runtime, fast-primary, race, recourse, robust, multi, forecast, forecast-stress, mesh-lap or native-control.");
         }
     }
 
@@ -102,15 +106,20 @@ internal static partial class Study191
             [], reference.Clock, null, reference.Clock.Review!.Anchor!.Value);
     }
 
-    private static void Runtime233(Lab38 lab, string output)
+    private static void Runtime233(Lab38 lab, string output, bool shortPrimary = false)
     {
         var nominal = Autonomous48(lab);
         var basis = Basis233(lab);
+        // Revisit the 33 ms response horizon previously screened in Study #225.
+        // This changes only the primary steering inversion, not the physical delay or the rescue horizon.
+        if (shortPrimary) basis = basis with { FeedbackSeconds = .033 };
         var root = new Start47(nominal.Seed, [], nominal.Clock, null, nominal.Clock.Review!.Anchor!.Value);
         var stock = lab.Geometry(true);
-        var recipes = new[] { ("A", RaceModel233("A"), (GameOptions233?)null),
-            ("B-reference", GamePhysics232.Find("B"), null), ("B", RaceModel233("B"), null),
-            ("C", RaceModel233("B"), Exact233), ("C-bounded", RaceModel233("B"), Bounded233) };
+        (string Name, GamePhysics232 Model, GameOptions233? Options)[] recipes = shortPrimary
+            ? [("C-short-1", RaceModel233("B"), Bounded233), ("C-short-2", RaceModel233("B"), Bounded233)]
+            : [("A", RaceModel233("A"), null), ("B-reference", GamePhysics232.Find("B"), null),
+                ("B", RaceModel233("B"), null), ("C", RaceModel233("B"), Exact233),
+                ("C-bounded", RaceModel233("B"), Bounded233)];
         var results = recipes.Select(recipe =>
         {
             var (name, model, options) = recipe;
@@ -143,10 +152,16 @@ internal static partial class Study191
                 live.ControllerCpu, live.IntegrationCpu, Timing = Timing44(live.Decisions), SimulatedSeconds = f.Final.State.Time - start.Seed.State.Time,
                 ForecastSteps = live.Decisions.Sum(x => x.ForecastSteps), Complete = f.Final.Distance >= Four45, Digest = digest, Costs = counts.Receipt() };
         }).ToArray();
-        Save(Path.Combine(output, "runtime.json"), new { Base233, Workers = 1, ReactionSeconds216,
-            Runtime = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription, Results = results,
-            TierExact = SameMotion46(results[1].Digest, results[2].Digest),
-            OptimizationExact = SameMotion46(results[2].Digest, results[3].Digest) &&
-                results[2].Digest.Boundary == results[3].Digest.Boundary && results[2].Digest.Ground == results[3].Digest.Ground });
+        var runtime = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription;
+        if (shortPrimary)
+            Save(Path.Combine(output, "runtime.json"), new { Base233, Workers = 1, ReactionSeconds216,
+                Runtime = runtime, basis.FeedbackSeconds, Results = results,
+                RepeatExact = SameMotion46(results[0].Digest, results[1].Digest) });
+        else
+            Save(Path.Combine(output, "runtime.json"), new { Base233, Workers = 1, ReactionSeconds216,
+                Runtime = runtime, Results = results,
+                TierExact = SameMotion46(results[1].Digest, results[2].Digest),
+                OptimizationExact = SameMotion46(results[2].Digest, results[3].Digest) &&
+                    results[2].Digest.Boundary == results[3].Digest.Boundary && results[2].Digest.Ground == results[3].Digest.Ground });
     }
 }

@@ -50,10 +50,14 @@ def investigate(root):
     runtime = load(root / "runtime/runtime.json")
     assert runtime["Workers"] == 1 and runtime["ReactionSeconds216"] == .05
     assert runtime["TierExact"] and runtime["OptimizationExact"]
-    for run in runtime["Results"]:
-        proof = load(root / "runtime" / (run["Name"] + "-runtime.json.gz"))
-        assert proof["CommandOnly"] and same(proof["Tape"]["Expected"], proof["Replayed"])
-        assert len(proof["Misses"]) == run["Timing"]["Missed50"]
+    follow_up = load(root / "fast-primary/runtime.json")
+    assert follow_up["Workers"] == 1 and follow_up["ReactionSeconds216"] == .05
+    assert follow_up["FeedbackSeconds"] == .033 and follow_up["RepeatExact"]
+    for directory, campaign in (("runtime", runtime), ("fast-primary", follow_up)):
+        for run in campaign["Results"]:
+            proof = load(root / directory / (run["Name"] + "-runtime.json.gz"))
+            assert proof["CommandOnly"] and same(proof["Tape"]["Expected"], proof["Replayed"])
+            assert len(proof["Misses"]) == run["Timing"]["Missed50"]
     robust = load(root / "robust/robustness.json")
     freeze = load(root / "robust/freeze.json")
     assert len(freeze["Held"]) == 20 and len(robust) == 23 and all(x["Exact"] for x in robust)
@@ -91,14 +95,21 @@ def investigate(root):
     model, model_failures = regression(root / "regression/model.trx.gz")
     assert model_failures == base_failures and model["passed"] == base["passed"] + 2
     assert all("Box2D construction forbidden" in text for text in model_failures.values())
-    forecast = load(root / "forecast/matched-forecast.json")
-    assert forecast["PredictorRejectsOnItsOwn"] == 0
+    forecasts = {}
+    for fname in ("matched-forecast.json", "stress-B-32.json", "stress-B-11.json", "stress-B-53.json"):
+        forecast = load(root / "forecast" / fname)
+        assert forecast["PredictorRejectsOnItsOwn"] == 0
+        assert all(c["Bounded"]["Note"]["ForecastSteps"] <= 360 for c in forecast["Cases"])
+        assert forecast["MissedViable"] == sum(c["MissedViable"] for c in forecast["Cases"])
+        forecasts[fname] = {k: v for k, v in forecast.items() if k != "Cases"}
+        forecasts[fname]["Count"] = len(forecast["Cases"])
     scores = [item["Time"] for item in robust[:20] if item["Full"]]
     return {"Baselines": len(references), "PulseReplays": len(pulses), "SustainedTrials": len(sustain),
             "Racing": racing, "FreshCompleted": len(scores),
             "FreshMedianSeconds": statistics.median(scores) if scores else None, "Skill": robust[20:],
             "ModelRegression": model, "NativeControlRegression": native, "NativeControlFailures": list(native_failures),
-            "Forecast": {k: v for k, v in forecast.items() if k != "Cases"}}
+            "Forecast": forecasts, "ShortPrimary": [{k: run[k] for k in ("Name", "Complete", "Wall", "Timing")}
+                                                      for run in follow_up["Results"]]}
 
 
 if __name__ == "__main__":

@@ -98,10 +98,11 @@ internal static partial class Study191
         var source = ReplayCanonical46(lab, g, input, boost.Clock, controllerStop: boost.RefusalTime);
         if (start.Seed != old.Seed) throw new InvalidOperationException("The approaches do not share the same root.");
         var f = source.Motion.Flight;
-        var indices = Reviews48(source, boost.Clock).ToArray();
         var reserves = PrefixMinima48(lab, g, f, 0);
         var historic = Original229(lab, "recovery", "recovery-21");
         var window = historic.Trial.Window with { Start = start.Seed.Distance };
+        var indices = Reviews48(source, boost.Clock).Where(i => f.Distances[i] < window.Entry).ToArray();
+        if (indices.Length == 0) throw new InvalidOperationException("No pre-entry reviews were physically reached.");
         var basis = Basis233(lab);
         var envelope = Envelope233(lab);
         var dir = Path.Combine(output, "tapes");

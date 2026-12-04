@@ -6,26 +6,30 @@ namespace SpeedwayHandling;
 
 internal static partial class Study191
 {
-    private static void Forecast233(Lab38 lab, string output, string recording)
+    private static void Forecast233(Lab38 lab, string output, string recording, bool stress = false)
     {
         var archive = Read199<JsonElement>(recording);
         var tape = archive.GetProperty("Tape").Deserialize<Tape48>(Json)!;
-        var reviews = archive.GetProperty("Live").Deserialize<StateDecision44[]>(Json)!;
-        var g = Plant233(lab, RaceModel233("B"), Exact233);
-        var bounded = Plant233(lab, RaceModel233("B"), Bounded233);
+        var reviews = archive.GetProperty(stress ? "Decisions" : "Live").Deserialize<StateDecision44[]>(Json)!;
+        var physics = stress ? GamePhysics232.Find("B") : RaceModel233("B");
+        var g = Plant233(lab, physics, Exact233);
+        var bounded = Plant233(lab, physics, Bounded233);
         var proof = Replay48(lab, g, tape);
         var f = proof.Motion.Flight;
         var plan = Basis233(lab);
         var guide = Autonomous48(lab).Proposal;
         var setup = plan.Route with { PreviewMeters = plan.Route.PreviewMeters + guide.Preview,
             Damping = plan.Route.Damping + guide.Damping, LeadMeters = plan.Route.LeadMeters + guide.Lead };
-        var examples = reviews.OrderByDescending(r => r.Milliseconds).Take(12)
+        var examples = stress ? reviews.Where(r => r.RecoveryAttempts > 0)
+            .OrderByDescending(r => r.ForecastSteps).Take(14).OrderBy(r => r.Time).ToArray() :
+            reviews.OrderByDescending(r => r.Milliseconds).Take(12)
             .Concat(reviews.OrderByDescending(r => r.ForecastSteps).Take(8))
             .Concat(reviews.Where((_, i) => i % 93 == 11)).DistinctBy(x => x.Time).OrderBy(x => x.Time).ToArray();
         var cases = examples.Select(review =>
         {
             int i = Array.FindLastIndex(f.Steps, step => step.After.Time <= review.Time + 1e-10);
-            var start = AtReview48(proof, tape.Clock, i);
+            var start = i < 0 ? new Start47(tape.Seed, [], tape.Clock, null, tape.Clock.Review!.Anchor!.Value) :
+                AtReview48(proof, tape.Clock, i);
             var at = start.Seed;
             var opening = guide.Opening!;
             double blend = Smooth37((at.Distance - opening.Handoff) / 14);
@@ -50,10 +54,12 @@ internal static partial class Study191
                 Window38(lab, g, lab.Engine(g), at, Submit38(at, start.Queue, q), BrakeReaction44,
                     H36Footprint, exact: true, forecast: true).Stop == "verified interval";
         }).ToArray();
-        Save(Path.Combine(output, "matched-forecast.json"), new
+        string filename = stress ? $"stress-{tape.Name}.json" : "matched-forecast.json";
+        Save(Path.Combine(output, filename), new
         {
             Cases = cases, PredictorRejectsOnItsOwn = 0, MissedViable = cases.Count(x => x.MissedViable),
-            ActionChanges = cases.Count(x => x.ActionChanged), Source = tape.Name
+            ActionChanges = cases.Count(x => x.ActionChanged), Source = tape.Name,
+            CommonPolicy = guide.Id, StressSample = stress
         });
     }
 
