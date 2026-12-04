@@ -187,6 +187,11 @@ internal static partial class Study191
                 stop = "R physical orientation or rider travel";
                 break;
             }
+            if (next.Extra is { } ext && (ext.FootExtension is < -.14 or > 1.14 || f.Rotation?.BootGap < -.085))
+            {
+                stop = "R left-foot travel or compression envelope";
+                break;
+            }
             if (next.FrontAirSeconds > .18)
             {
                 stop = "R sustained front support loss";
@@ -214,7 +219,9 @@ internal static partial class Study191
                 Frame.PhysicalPosition(newRoad), clear.Outer, outer, next.Velocity.Dot(outward), f.Tangent, next.Yaw,
                 Math.Atan2(next.Velocity.Y, next.Velocity.X), next.Roll, next.RollRate, next.Steer, f.SteerRate,
                 f.Curvature, f.FrontN, f.RearN, f.RearSlip, f.FxFront, f.FyFront, f.FxRear, f.FyRear, f.EngineRpm,
-                next.Wheel, f.TyreWatts, f.Loss, step.Seconds));
+                next.Wheel, f.TyreWatts, f.Loss, step.Seconds)
+            { YawRate = next.YawRate, RearSlipAngle = f.RearSlipAngle, FrontSlipAngle = f.FrontSlipAngle,
+                BootNormal = f.Rotation?.BootNormal ?? 0 });
             double dtAccepted = step.Seconds;
             energy = new(energy.Engine + f.EnginePower * dtAccepted, energy.Rider + f.RiderPower * dtAccepted,
                 energy.Tyres + f.TyreWatts * dtAccepted, energy.Soil + f.SoilWatts * dtAccepted,

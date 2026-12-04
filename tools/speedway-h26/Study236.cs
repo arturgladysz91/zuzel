@@ -110,7 +110,13 @@ internal static partial class Study191
         PhysicalTrackPosition Measurement, double Outer, double SweptOuter, double Outward, double Along,
         double Heading, double Direction, double Roll, double RollRate, double Steering, double SteeringRate,
         double Curvature, double FrontNormal, double RearNormal, double RearSlip, double FrontFx, double FrontFy,
-        double RearFx, double RearFy, double Rpm, double RearOmega, double TyreWatts, double LossWatts, double Step);
+        double RearFx, double RearFy, double Rpm, double RearOmega, double TyreWatts, double LossWatts, double Step)
+    {
+        public double YawRate { get; init; }
+        public double RearSlipAngle { get; init; }
+        public double FrontSlipAngle { get; init; }
+        public double BootNormal { get; init; }
+    }
     private sealed record Summary236(double ReachedStation, double AcceptedSeconds, double PathMeters, double? Time,
         double? PeakKph, double? EntryKph, double? MinimumBendKph, double? ExitKph, double? Plus22Kph,
         double LossJoules, double TyreLossJoules, double Boundary, double Ground, double Corridor, int Corrections,
@@ -137,9 +143,17 @@ internal static partial class Study191
                 RollRate36(s, m.BodyRate), s.Steer, tyre.SteerRate, Inward229(g, r) / Math.Max(1e-8, Math.Pow(speed / 3.6, 2)),
                 tyre.Front.Normal, tyre.Rear.Normal, tyre.RearSlip, tyre.Front.Longitudinal, tyre.Front.Lateral,
                 tyre.Rear.Longitudinal, tyre.Rear.Lateral, tyre.EngineRpm, s.Wheel / g.Base.WheelInertia - m.BodyRate.Y,
-                Math.Max(0, tyre.SlideLoss + tyre.Drag.Dot(r.Midpoint.Momentum / g.Base.Mass)), tyre.Loss, r.Plan.Duration);
+                Math.Max(0, tyre.SlideLoss + tyre.Drag.Dot(r.Midpoint.Momentum / g.Base.Mass)), tyre.Loss, r.Plan.Duration)
+            {
+                YawRate = RollDynamics237.FromWorld(s.Pose.Yaw, s.Pose.Pitch, m.WorldRate).Yaw,
+                RearSlipAngle = Slip(tyre.Rear.Patch), FrontSlipAngle = Slip(tyre.Front.Patch),
+                BootNormal = tyre.LeftFoot?.Force.Z ?? 0
+            };
         }).ToArray();
         return Summarize236(rows, root.State.Time, root.Distance, root.State.Center.Plane, f.Boundary, f.Ground, f.Stop, w, stride);
+
+        static double Slip(Patch215 patch) => Math.Atan2(patch.Velocity.Dot(patch.Side),
+            Math.Max(.15, Math.Abs(patch.Velocity.Dot(patch.Forward))));
     }
 
     private static Trace236 Summarize236(Motion236[] rows, double start, double startStation, Vec214 position,

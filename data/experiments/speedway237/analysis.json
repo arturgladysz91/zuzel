@@ -1,0 +1,2358 @@
+{
+  "References": 5,
+  "Linked": [
+    {
+      "Group": "exit/refine",
+      "Proposed": 12,
+      "Unique": 12,
+      "Complete": 4,
+      "Qualified": {
+        "105": 0,
+        "110": 0,
+        "115": 0,
+        "120": 0
+      },
+      "Fastest": {
+        "Plan": {
+          "Id": "A-0",
+          "Arm": "A",
+          "Fork": 0,
+          "ReleaseLead": 0,
+          "Drive": 0,
+          "RollGain": 0,
+          "RateGain": 0,
+          "Direction": 0,
+          "Forward": 0,
+          "Steering": 0,
+          "Widen": 0,
+          "Recovery": 0,
+          "Warm": 0
+        },
+        "First": {
+          "Seconds": 9.269266992237686,
+          "ApexSeconds": 5.470532202168304,
+          "ExitKph": null,
+          "PeakKph": 102.23549385100186,
+          "EntryKph": 88.3463081289222,
+          "NextApexKph": 71.25703776919879,
+          "MinimumBendKph": 66.59415095306494,
+          "NextExitKph": 85.97977619725388,
+          "StraightSpeeds": [
+            null,
+            97.02674010036836,
+            101.78473695440974,
+            98.6524971880747,
+            95.42219755060601,
+            92.2523563082925,
+            89.04593274500327,
+            88.3463081289222
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.44500000000018924,
+              "Meters": 12.52616336376851
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.2253357504333576,
+          "FullStraightSeconds": 0.47999999999977383,
+          "PoweredSlideSeconds": 1.1575000000009985,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03305478222698184,
+          "Boundary": 0.9535797448187687,
+          "Ground": 0.010659699606774953,
+          "End": 756.9669569761867,
+          "Stop": "completed requested horizon",
+          "Completed": true,
+          "CorrectionMeters": 40.22529292054851,
+          "RollNearEntry": -0.6190122101328364,
+          "HeadingNearEntry": 0.09211250070107457
+        },
+        "Second": {
+          "Seconds": 18.196677436396005,
+          "ApexSeconds": 14.075740749973779,
+          "ExitKph": null,
+          "PeakKph": 92.79896232822198,
+          "EntryKph": 83.48362810875645,
+          "NextApexKph": 71.27932341345378,
+          "MinimumBendKph": 65.48129931377574,
+          "NextExitKph": 74.02444349863052,
+          "StraightSpeeds": [
+            null,
+            null,
+            null,
+            92.21365711173131,
+            90.15125270047479,
+            87.18787950417345,
+            84.10966965730138,
+            83.48362810875645
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.18764112503150138,
+          "FullStraightSeconds": 0,
+          "PoweredSlideSeconds": 1.1575000000009985,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03305478222698184,
+          "Boundary": 0.9535797448187687,
+          "Ground": 0.010659699606774953,
+          "End": 756.9669569761867,
+          "Stop": "completed requested horizon",
+          "Completed": true,
+          "CorrectionMeters": 54.72975462930545,
+          "RollNearEntry": -0.4083583980937566,
+          "HeadingNearEntry": 0.12698783799663318
+        },
+        "LinkedSeconds": 18.196677436396005,
+        "Stop": "completed requested horizon",
+        "Commands": "70E870BCBDD104A1E66ECC40DC1A1480D323A9404B87BEE876BFCD86C782F34D",
+        "End": 756.9669569761867,
+        "Elapsed": 18.197499999999987,
+        "Steps": 10674
+      },
+      "Peak": {
+        "Plan": {
+          "Id": "A-5",
+          "Arm": "A",
+          "Fork": 5,
+          "ReleaseLead": 0,
+          "Drive": 0,
+          "RollGain": 0,
+          "RateGain": 0,
+          "Direction": 0,
+          "Forward": 0,
+          "Steering": 0,
+          "Widen": 0,
+          "Recovery": 0,
+          "Warm": 0
+        },
+        "First": {
+          "Seconds": 9.21342759842766,
+          "ApexSeconds": 5.470532202168304,
+          "ExitKph": null,
+          "PeakKph": 102.23549385100186,
+          "EntryKph": 88.3463081289222,
+          "NextApexKph": 71.25703776919879,
+          "MinimumBendKph": 66.59415095306494,
+          "NextExitKph": 91.0371440960071,
+          "StraightSpeeds": [
+            null,
+            97.02674010036836,
+            101.78473695440974,
+            98.6524971880747,
+            95.42219755060601,
+            92.2523563082925,
+            89.04593274500327,
+            88.3463081289222
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.44500000000018924,
+              "Meters": 12.52616336376851
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.2253357504333576,
+          "FullStraightSeconds": 0.47999999999977383,
+          "PoweredSlideSeconds": 1.2225000000010433,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03305478222698184,
+          "Boundary": 0.5000986140681621,
+          "Ground": 0.010659699606774953,
+          "End": 599.4168113501163,
+          "Stop": "swept boundary clearance",
+          "Completed": true,
+          "CorrectionMeters": 40.22529292054851,
+          "RollNearEntry": -0.6190122101328364,
+          "HeadingNearEntry": 0.09211250070107457
+        },
+        "Second": {
+          "Seconds": null,
+          "ApexSeconds": null,
+          "ExitKph": null,
+          "PeakKph": 98.7363948214319,
+          "EntryKph": null,
+          "NextApexKph": null,
+          "MinimumBendKph": null,
+          "NextExitKph": null,
+          "StraightSpeeds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.44578440368729755,
+          "FullStraightSeconds": 0,
+          "PoweredSlideSeconds": 1.2225000000010433,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03305478222698184,
+          "Boundary": 0.5000986140681621,
+          "Ground": 0.010659699606774953,
+          "End": 599.4168113501163,
+          "Stop": "swept boundary clearance",
+          "Completed": false,
+          "CorrectionMeters": 10.478674323532559,
+          "RollNearEntry": -0.056302034304546916,
+          "HeadingNearEntry": -0.0810070562456209
+        },
+        "LinkedSeconds": null,
+        "Stop": "swept boundary clearance",
+        "Commands": "F73017C49AEE8492183FBAA142842740B2CD1F2EBF6D06A8F16B540FA23397FF",
+        "End": 599.4168113501163,
+        "Elapsed": 9.281562499999982,
+        "Steps": 5683
+      },
+      "Stops": {
+        "completed requested horizon": 4,
+        "swept boundary clearance": 8
+      }
+    },
+    {
+      "Group": "exit/B",
+      "Proposed": 72,
+      "Unique": 69,
+      "Complete": 4,
+      "Qualified": {
+        "105": 0,
+        "110": 0,
+        "115": 0,
+        "120": 0
+      },
+      "Fastest": {
+        "Plan": {
+          "Id": "B-18",
+          "Arm": "B",
+          "Fork": 0,
+          "ReleaseLead": 26.62962962962963,
+          "Drive": 0.890625,
+          "RollGain": 0.2256,
+          "RateGain": 0.0386734693877551,
+          "Direction": 0.09187603305785125,
+          "Forward": 0.065,
+          "Steering": -0.016773529411764704,
+          "Widen": 0.001440443213296399,
+          "Recovery": 0.8021739130434782,
+          "Warm": 0
+        },
+        "First": {
+          "Seconds": 9.269266992237686,
+          "ApexSeconds": 5.470532202168304,
+          "ExitKph": null,
+          "PeakKph": 102.23549385100186,
+          "EntryKph": 88.3463081289222,
+          "NextApexKph": 71.25703776919879,
+          "MinimumBendKph": 66.59415095306494,
+          "NextExitKph": 85.97977619725388,
+          "StraightSpeeds": [
+            null,
+            97.02674010036836,
+            101.78473695440974,
+            98.6524971880747,
+            95.42219755060601,
+            92.2523563082925,
+            89.04593274500327,
+            88.3463081289222
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.44500000000018924,
+              "Meters": 12.52616336376851
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.2253357504333576,
+          "FullStraightSeconds": 0.47999999999977383,
+          "PoweredSlideSeconds": 1.1575000000009985,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03305478222698184,
+          "Boundary": 0.9535797448187687,
+          "Ground": 0.010659699606774953,
+          "End": 757.0011280806178,
+          "Stop": "completed requested horizon",
+          "Completed": true,
+          "CorrectionMeters": 40.22529292054851,
+          "RollNearEntry": -0.6190122101328364,
+          "HeadingNearEntry": 0.09211250070107457
+        },
+        "Second": {
+          "Seconds": 18.16535494297823,
+          "ApexSeconds": 14.075740749973779,
+          "ExitKph": null,
+          "PeakKph": 92.79896232822198,
+          "EntryKph": 83.48362810875645,
+          "NextApexKph": 71.27932341345378,
+          "MinimumBendKph": 65.57791116001833,
+          "NextExitKph": 75.24513802657745,
+          "StraightSpeeds": [
+            null,
+            null,
+            null,
+            92.21365711173131,
+            90.15125270047479,
+            87.18787950417345,
+            84.10966965730138,
+            83.48362810875645
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.18764112503150138,
+          "FullStraightSeconds": 0,
+          "PoweredSlideSeconds": 1.1575000000009985,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03305478222698184,
+          "Boundary": 0.9535797448187687,
+          "Ground": 0.010659699606774953,
+          "End": 757.0011280806178,
+          "Stop": "completed requested horizon",
+          "Completed": true,
+          "CorrectionMeters": 54.72975462930545,
+          "RollNearEntry": -0.4083583980937566,
+          "HeadingNearEntry": 0.12698783799663318
+        },
+        "LinkedSeconds": 18.16535494297823,
+        "Stop": "completed requested horizon",
+        "Commands": "4B89B10C9C9C5AB7A30939092DD4B752C799FDA5880D9C1C2405EA4CC0DE439E",
+        "End": 757.0011280806178,
+        "Elapsed": 18.167499999999958,
+        "Steps": 10531
+      },
+      "Peak": {
+        "Plan": {
+          "Id": "B-62",
+          "Arm": "B",
+          "Fork": 2,
+          "ReleaseLead": 15.91358024691358,
+          "Drive": 0.9921875,
+          "RollGain": 0.18528,
+          "RateGain": 0.014486880466472302,
+          "Direction": 0.09501652892561985,
+          "Forward": 0.133,
+          "Steering": 0.01357941176470588,
+          "Widen": 0.16853185595567866,
+          "Recovery": 0.7314744801512287,
+          "Warm": 8
+        },
+        "First": {
+          "Seconds": 9.20198942300576,
+          "ApexSeconds": 5.470532202168304,
+          "ExitKph": null,
+          "PeakKph": 102.23549385100186,
+          "EntryKph": 88.3463081289222,
+          "NextApexKph": 71.25703776919879,
+          "MinimumBendKph": 66.59415095306494,
+          "NextExitKph": 91.0371440960071,
+          "StraightSpeeds": [
+            null,
+            97.02674010036836,
+            101.78473695440974,
+            98.6524971880747,
+            95.42219755060601,
+            92.2523563082925,
+            89.04593274500327,
+            88.3463081289222
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.44500000000018924,
+              "Meters": 12.52616336376851
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.2253357504333576,
+          "FullStraightSeconds": 0.47999999999977383,
+          "PoweredSlideSeconds": 1.2225000000010433,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03305478222698184,
+          "Boundary": 0.5001320118113208,
+          "Ground": 0.010659699606774953,
+          "End": 601.1846708090396,
+          "Stop": "swept boundary clearance",
+          "Completed": true,
+          "CorrectionMeters": 40.22529292054851,
+          "RollNearEntry": -0.6190122101328364,
+          "HeadingNearEntry": 0.09211250070107457
+        },
+        "Second": {
+          "Seconds": null,
+          "ApexSeconds": null,
+          "ExitKph": null,
+          "PeakKph": 103.05292811684089,
+          "EntryKph": null,
+          "NextApexKph": null,
+          "MinimumBendKph": null,
+          "NextExitKph": null,
+          "StraightSpeeds": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.284661558474118,
+              "Meters": 8.03766373909337
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.5862504855737299,
+          "FullStraightSeconds": 0,
+          "PoweredSlideSeconds": 1.2225000000010433,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03305478222698184,
+          "Boundary": 0.5001320118113208,
+          "Ground": 0.010659699606774953,
+          "End": 601.1846708090396,
+          "Stop": "swept boundary clearance",
+          "Completed": false,
+          "CorrectionMeters": 20.256248401740876,
+          "RollNearEntry": -0.1659987898247214,
+          "HeadingNearEntry": -0.05176169848378552
+        },
+        "LinkedSeconds": null,
+        "Stop": "swept boundary clearance",
+        "Commands": "D980F16AE4A6B0A489C97532457A5B2A57AB16A0580056D18403ECC77DE10E9F",
+        "End": 601.1846708090396,
+        "Elapsed": 9.329661558473877,
+        "Steps": 5762
+      },
+      "Stops": {
+        "completed requested horizon": 4,
+        "chassis-ground envelope": 10,
+        "orientation envelope": 7,
+        "swept boundary clearance": 48
+      }
+    },
+    {
+      "Group": "exit/C",
+      "Proposed": 60,
+      "Unique": 60,
+      "Complete": 0,
+      "Qualified": {
+        "105": 0,
+        "110": 0,
+        "115": 0,
+        "120": 0
+      },
+      "Fastest": null,
+      "Peak": {
+        "Plan": {
+          "Id": "C-30",
+          "Arm": "C",
+          "Fork": 0,
+          "ReleaseLead": 28.160493827160494,
+          "Drive": 0.984375,
+          "RollGain": 0.10464000000000001,
+          "RateGain": 0.03034693877551021,
+          "Direction": 0.10129752066115705,
+          "Forward": 0.053000000000000005,
+          "Steering": 0.019226470588235293,
+          "Widen": 0.32986149584487534,
+          "Recovery": 0.39725897920604913,
+          "Warm": 0
+        },
+        "First": {
+          "Seconds": 9.185467381066157,
+          "ApexSeconds": 5.470532202168304,
+          "ExitKph": null,
+          "PeakKph": 102.23549385100186,
+          "EntryKph": 88.3463081289222,
+          "NextApexKph": 71.25703776919879,
+          "MinimumBendKph": 66.59415095306494,
+          "NextExitKph": 90.76907023561097,
+          "StraightSpeeds": [
+            null,
+            97.02674010036836,
+            101.78473695440974,
+            98.6524971880747,
+            95.42219755060601,
+            92.2523563082925,
+            89.04593274500327,
+            88.3463081289222
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.44500000000018924,
+              "Meters": 12.52616336376851
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.2253357504333576,
+          "FullStraightSeconds": 0.47999999999977383,
+          "PoweredSlideSeconds": 1.2411335990399432,
+          "FrontUnloadedSeconds": 0.3405354284723696,
+          "PeakAbsCurvature": 0.04789782966310868,
+          "Boundary": 0.500189581982222,
+          "Ground": 0.010659699606774953,
+          "End": 610.9642607004733,
+          "Stop": "swept boundary clearance",
+          "Completed": true,
+          "CorrectionMeters": 40.22529292054851,
+          "RollNearEntry": -0.6190122101328364,
+          "HeadingNearEntry": 0.09211250070107457
+        },
+        "Second": {
+          "Seconds": null,
+          "ApexSeconds": null,
+          "ExitKph": null,
+          "PeakKph": 110.1825564066933,
+          "EntryKph": null,
+          "NextApexKph": null,
+          "MinimumBendKph": null,
+          "NextExitKph": null,
+          "StraightSpeeds": [
+            null,
+            null,
+            null,
+            108.55147182962666,
+            null,
+            null,
+            null,
+            null
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.7460515165320277,
+              "Meters": 21.865348977415586
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0.04648443112985833,
+              "Meters": 1.4216927043438086
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.752414914675458,
+          "FullStraightSeconds": 0,
+          "PoweredSlideSeconds": 1.2411335990399432,
+          "FrontUnloadedSeconds": 0.3405354284723696,
+          "PeakAbsCurvature": 0.04789782966310868,
+          "Boundary": 0.500189581982222,
+          "Ground": 0.010659699606774953,
+          "End": 610.9642607004733,
+          "Stop": "swept boundary clearance",
+          "Completed": false,
+          "CorrectionMeters": 33.792712971070394,
+          "RollNearEntry": 0.40676217048659824,
+          "HeadingNearEntry": -0.15599494888618978
+        },
+        "LinkedSeconds": null,
+        "Stop": "swept boundary clearance",
+        "Commands": "3F30B4097B3AEC1F38424E28129FDE4BBB55D45790DCBE5606B6FC9F8798ACF8",
+        "End": 610.9642607004733,
+        "Elapsed": 9.634882812499992,
+        "Steps": 6245
+      },
+      "Stops": {
+        "swept boundary clearance": 51,
+        "chassis-ground envelope": 6,
+        "orientation envelope": 3
+      }
+    },
+    {
+      "Group": "exit/D",
+      "Proposed": 60,
+      "Unique": 60,
+      "Complete": 0,
+      "Qualified": {
+        "105": 0,
+        "110": 0,
+        "115": 0,
+        "120": 0
+      },
+      "Fastest": null,
+      "Peak": {
+        "Plan": {
+          "Id": "D-54",
+          "Arm": "D",
+          "Fork": 0,
+          "ReleaseLead": 25.098765432098766,
+          "Drive": 0.9609375,
+          "RollGain": 0.07008,
+          "RateGain": 0.04224198250728863,
+          "Direction": 0.025925619834710742,
+          "Forward": 0.029000000000000005,
+          "Steering": -0.010420588235294117,
+          "Widen": 0.46814404432132956,
+          "Recovery": 0.4358223062381852,
+          "Warm": 0
+        },
+        "First": {
+          "Seconds": 9.275154484023364,
+          "ApexSeconds": 5.470532202168304,
+          "ExitKph": null,
+          "PeakKph": 102.23549385100186,
+          "EntryKph": 88.3463081289222,
+          "NextApexKph": 71.25703776919879,
+          "MinimumBendKph": 66.59415095306494,
+          "NextExitKph": 83.57215665847158,
+          "StraightSpeeds": [
+            null,
+            97.02674010036836,
+            101.78473695440974,
+            98.6524971880747,
+            95.42219755060601,
+            92.2523563082925,
+            89.04593274500327,
+            88.3463081289222
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.44500000000018924,
+              "Meters": 12.52616336376851
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.2253357504333576,
+          "FullStraightSeconds": 0.47999999999977383,
+          "PoweredSlideSeconds": 1.1575000000009985,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03305478222698184,
+          "Boundary": 0.501865854601332,
+          "Ground": 0.010659699606774953,
+          "End": 667.793974117888,
+          "Stop": "swept boundary clearance",
+          "Completed": true,
+          "CorrectionMeters": 40.22529292054851,
+          "RollNearEntry": -0.6190122101328364,
+          "HeadingNearEntry": 0.09211250070107457
+        },
+        "Second": {
+          "Seconds": null,
+          "ApexSeconds": null,
+          "ExitKph": null,
+          "PeakKph": 107.3639524155034,
+          "EntryKph": 102.68575403127925,
+          "NextApexKph": null,
+          "MinimumBendKph": 90.12079025028982,
+          "NextExitKph": null,
+          "StraightSpeeds": [
+            null,
+            null,
+            null,
+            104.29656351916657,
+            107.23727082158898,
+            105.31494622359159,
+            103.12637878510782,
+            102.68575403127925
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 1.3335522144480008,
+              "Meters": 38.857124604932444
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.5100863589938174,
+          "FullStraightSeconds": 0,
+          "PoweredSlideSeconds": 1.1575000000009985,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03305478222698184,
+          "Boundary": 0.501865854601332,
+          "Ground": 0.010659699606774953,
+          "End": 667.793974117888,
+          "Stop": "swept boundary clearance",
+          "Completed": false,
+          "CorrectionMeters": 58.18904566045282,
+          "RollNearEntry": -0.49055881836826476,
+          "HeadingNearEntry": 0.1437765758652352
+        },
+        "LinkedSeconds": null,
+        "Stop": "swept boundary clearance",
+        "Commands": "D4961482E6BD163005ACE15A5639F6FE6B9262B049853B2B6493B998A095E1EA",
+        "End": 667.793974117888,
+        "Elapsed": 12.120625,
+        "Steps": 7732
+      },
+      "Stops": {
+        "swept boundary clearance": 57,
+        "adaptive candidate exhaustion: swept hard-part ground": 2,
+        "adaptive candidate exhaustion: roll forecast: orientation envelope": 1
+      }
+    },
+    {
+      "Group": "settled",
+      "Proposed": 60,
+      "Unique": 60,
+      "Complete": 23,
+      "Qualified": {
+        "105": 0,
+        "110": 0,
+        "115": 0,
+        "120": 0
+      },
+      "Fastest": {
+        "Plan": {
+          "Id": "settled-27",
+          "Arm": "D",
+          "Fork": 0,
+          "ReleaseLead": 24.71604938271605,
+          "Drive": 0.6328125,
+          "RollGain": 0,
+          "RateGain": 0,
+          "Direction": 0,
+          "Forward": 0.12904000000000002,
+          "Steering": -0.005178775510204081,
+          "Widen": 0.346694214876033,
+          "Recovery": 0.32426035502958583,
+          "Warm": 0
+        },
+        "First": {
+          "Seconds": 9.26584955080698,
+          "ApexSeconds": 5.470532202168304,
+          "ExitKph": null,
+          "PeakKph": 102.23549385100186,
+          "EntryKph": 88.3463081289222,
+          "NextApexKph": 71.25703776919879,
+          "MinimumBendKph": 66.59415095306494,
+          "NextExitKph": 85.97977619725388,
+          "StraightSpeeds": [
+            null,
+            97.02674010036836,
+            101.78473695440974,
+            98.6524971880747,
+            95.42219755060601,
+            92.2523563082925,
+            89.04593274500327,
+            88.3463081289222
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.44500000000018924,
+              "Meters": 12.52616336376851
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.2253357504333576,
+          "FullStraightSeconds": 0.47999999999977383,
+          "PoweredSlideSeconds": 2.057500000001748,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03328009147285883,
+          "Boundary": 0.9148162162495694,
+          "Ground": 0.010659699606774953,
+          "End": 756.9708908827347,
+          "Stop": "completed requested horizon",
+          "Completed": true,
+          "CorrectionMeters": 40.22529292054851,
+          "RollNearEntry": -0.6190122101328364,
+          "HeadingNearEntry": 0.09211250070107457
+        },
+        "Second": {
+          "Seconds": 17.967771866716827,
+          "ApexSeconds": 13.949733377070007,
+          "ExitKph": null,
+          "PeakKph": 95.35581588246524,
+          "EntryKph": 87.13301155725094,
+          "NextApexKph": 70.81386255620689,
+          "MinimumBendKph": 65.82991208661703,
+          "NextExitKph": 74.2794402076529,
+          "StraightSpeeds": [
+            null,
+            null,
+            null,
+            95.20592077827979,
+            93.24969538352111,
+            90.45936146308718,
+            87.69773326164257,
+            87.13301155725094
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.2372661575011679,
+          "FullStraightSeconds": 0,
+          "PoweredSlideSeconds": 2.057500000001748,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03328009147285883,
+          "Boundary": 0.9148162162495694,
+          "Ground": 0.010659699606774953,
+          "End": 756.9708908827347,
+          "Stop": "completed requested horizon",
+          "Completed": true,
+          "CorrectionMeters": 56.64677128676062,
+          "RollNearEntry": -0.4651044273192095,
+          "HeadingNearEntry": 0.1308834202043442
+        },
+        "LinkedSeconds": 17.967771866716827,
+        "Stop": "completed requested horizon",
+        "Commands": "2311307A069D75ABFCAB7D8AA64788FB304EAF7B1A2148858DEE24BEA47A1FF2",
+        "End": 756.9708908827347,
+        "Elapsed": 17.968749999999968,
+        "Steps": 10767
+      },
+      "Peak": {
+        "Plan": {
+          "Id": "settled-54",
+          "Arm": "B",
+          "Fork": 0,
+          "ReleaseLead": 25.098765432098766,
+          "Drive": 0.96328125,
+          "RollGain": 0,
+          "RateGain": 0,
+          "Direction": 0,
+          "Forward": 0.057280000000000005,
+          "Steering": 0.00494075801749271,
+          "Widen": 0.16446280991735537,
+          "Recovery": 0.39082840236686395,
+          "Warm": 0
+        },
+        "First": {
+          "Seconds": 9.24326201107927,
+          "ApexSeconds": 5.470532202168304,
+          "ExitKph": null,
+          "PeakKph": 102.23549385100186,
+          "EntryKph": 88.3463081289222,
+          "NextApexKph": 71.25703776919879,
+          "MinimumBendKph": 66.59415095306494,
+          "NextExitKph": 85.97977619725388,
+          "StraightSpeeds": [
+            null,
+            97.02674010036836,
+            101.78473695440974,
+            98.6524971880747,
+            95.42219755060601,
+            92.2523563082925,
+            89.04593274500327,
+            88.3463081289222
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.44500000000018924,
+              "Meters": 12.52616336376851
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.2253357504333576,
+          "FullStraightSeconds": 0.47999999999977383,
+          "PoweredSlideSeconds": 1.1575000000009985,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03305478222698184,
+          "Boundary": 0.5001578751084472,
+          "Ground": 0.010659699606774953,
+          "End": 608.5568457872959,
+          "Stop": "swept boundary clearance",
+          "Completed": true,
+          "CorrectionMeters": 40.22529292054851,
+          "RollNearEntry": -0.6190122101328364,
+          "HeadingNearEntry": 0.09211250070107457
+        },
+        "Second": {
+          "Seconds": null,
+          "ApexSeconds": null,
+          "ExitKph": null,
+          "PeakKph": 107.4718636455254,
+          "EntryKph": null,
+          "NextApexKph": null,
+          "MinimumBendKph": null,
+          "NextExitKph": null,
+          "StraightSpeeds": [
+            null,
+            null,
+            null,
+            106.72559183351066,
+            null,
+            null,
+            null,
+            null
+          ],
+          "Bands": [
+            {
+              "Kph": 100,
+              "Seconds": 0.49031250000039817,
+              "Meters": 14.201244431802728
+            },
+            {
+              "Kph": 110,
+              "Seconds": 0,
+              "Meters": 0
+            },
+            {
+              "Kph": 120,
+              "Seconds": 0,
+              "Meters": 0
+            }
+          ],
+          "MeanStraightDrive": 0.7537476736366177,
+          "FullStraightSeconds": 0.1800000000001503,
+          "PoweredSlideSeconds": 1.1575000000009985,
+          "FrontUnloadedSeconds": 0.012299241773101812,
+          "PeakAbsCurvature": 0.03305478222698184,
+          "Boundary": 0.5001578751084472,
+          "Ground": 0.010659699606774953,
+          "End": 608.5568457872959,
+          "Stop": "swept boundary clearance",
+          "Completed": false,
+          "CorrectionMeters": 23.118951256214284,
+          "RollNearEntry": 0.2380600997267174,
+          "HeadingNearEntry": -0.06946802314993722
+        },
+        "LinkedSeconds": null,
+        "Stop": "swept boundary clearance",
+        "Commands": "A3C46831ABAFE5F3AC89725DF3C0B50BEB3352023AE16AA53FE29393D16BC678",
+        "End": 608.5568457872959,
+        "Elapsed": 9.620312500000008,
+        "Steps": 5862
+      },
+      "Stops": {
+        "adaptive candidate exhaustion: roll forecast: chassis-ground envelope": 3,
+        "completed requested horizon": 23,
+        "adaptive candidate exhaustion: swept hard-part ground": 8,
+        "adaptive candidate exhaustion: pending continuation: chassis-ground envelope": 1,
+        "adaptive candidate exhaustion: orientation envelope": 1,
+        "swept boundary clearance": 3,
+        "chassis-ground envelope": 21
+      }
+    }
+  ],
+  "HistoricalStock": {
+    "CommonStationSeconds": 17.833769428924935,
+    "SamePhysicalConfiguration": false,
+    "First": {
+      "Seconds": 12.288934777079117,
+      "ApexSeconds": 8.506473402855857,
+      "ExitKph": null,
+      "PeakKph": 100.98892337829606,
+      "EntryKph": 88.96873748195976,
+      "NextApexKph": 71.3731501593491,
+      "MinimumBendKph": 66.90172848922023,
+      "NextExitKph": 87.52048020336828,
+      "StraightSpeeds": [
+        null,
+        97.21304635279135,
+        100.26346892444951,
+        97.5924318402846,
+        94.89094010467295,
+        92.24091777911252,
+        89.5563938942212,
+        88.96873748195976
+      ],
+      "Bands": [
+        {
+          "Kph": 100,
+          "Seconds": 0.2823256106899387,
+          "Meters": 7.891896114333299
+        },
+        {
+          "Kph": 110,
+          "Seconds": 0,
+          "Meters": 0
+        },
+        {
+          "Kph": 120,
+          "Seconds": 0,
+          "Meters": 0
+        }
+      ],
+      "MeanStraightDrive": 0.20861723692010536,
+      "FullStraightSeconds": 0.41999999999980064,
+      "PoweredSlideSeconds": 2.5694004497485476,
+      "FrontUnloadedSeconds": 0.011286594397545011,
+      "PeakAbsCurvature": 0.03364333741925195,
+      "Boundary": 1.0414330045921951,
+      "Ground": 0.004840794045873963,
+      "End": 756.9752262861821,
+      "Stop": "completed requested horizon",
+      "Completed": true,
+      "CorrectionMeters": 37.54174536307575,
+      "RollNearEntry": -0.5689090527783601,
+      "HeadingNearEntry": 0.08737729011652107
+    },
+    "Second": {
+      "Seconds": 20.833769428924935,
+      "ApexSeconds": 16.881623233666065,
+      "ExitKph": null,
+      "PeakKph": 102.48892537101392,
+      "EntryKph": 91.2773443487968,
+      "NextApexKph": 70.97689618986107,
+      "MinimumBendKph": 66.52891865302549,
+      "NextExitKph": 87.56643867900904,
+      "StraightSpeeds": [
+        null,
+        null,
+        null,
+        100.44884817419506,
+        97.34481790953912,
+        94.57845018212528,
+        91.85831523260131,
+        91.2773443487968
+      ],
+      "Bands": [
+        {
+          "Kph": 100,
+          "Seconds": 0.5476249898500448,
+          "Meters": 15.434664381961097
+        },
+        {
+          "Kph": 110,
+          "Seconds": 0,
+          "Meters": 0
+        },
+        {
+          "Kph": 120,
+          "Seconds": 0,
+          "Meters": 0
+        }
+      ],
+      "MeanStraightDrive": 0.26859289341450493,
+      "FullStraightSeconds": 0,
+      "PoweredSlideSeconds": 2.5694004497485476,
+      "FrontUnloadedSeconds": 0.011286594397545011,
+      "PeakAbsCurvature": 0.03364333741925195,
+      "Boundary": 1.0414330045921951,
+      "Ground": 0.004840794045873963,
+      "End": 756.9752262861821,
+      "Stop": "completed requested horizon",
+      "Completed": true,
+      "CorrectionMeters": 57.99370340563464,
+      "RollNearEntry": -0.5262438390241745,
+      "HeadingNearEntry": 0.13459310017289397
+    }
+  },
+  "R0FrozenReplays": 54,
+  "Mechanics": {
+    "R0": {
+      "Cases": 25,
+      "Full": 4,
+      "MedianRollErrorDegrees": 17.941803762081204
+    },
+    "R1": {
+      "Cases": 25,
+      "Full": 4,
+      "MedianRollErrorDegrees": 18.752818724712185
+    },
+    "R2": {
+      "Cases": 25,
+      "Full": 10,
+      "MedianRollErrorDegrees": 7.594394399632593
+    },
+    "R3": {
+      "Cases": 25,
+      "Full": 7,
+      "MedianRollErrorDegrees": 18.618450927270153
+    },
+    "R4": {
+      "Cases": 25,
+      "Full": 5,
+      "MedianRollErrorDegrees": 17.163751528452423
+    },
+    "R5": {
+      "Cases": 25,
+      "Full": 14,
+      "MedianRollErrorDegrees": 5.82978997461676
+    },
+    "R5-boot": {
+      "Cases": 25,
+      "Full": 13,
+      "MedianRollErrorDegrees": 5.601965710526645
+    }
+  },
+  "Benchmarks": {
+    "mechanics/coast-equilibrium": {
+      "Accepted": 0.6,
+      "Repetitions": 24,
+      "CPU-C": 5.046875,
+      "Bytes-C": 1926666816,
+      "R": {
+        "R0/0.005": {
+          "PlantWall": 0.008657399999999999,
+          "GeometryWall": 2.2959321999999998,
+          "TotalCpu": 2.34375,
+          "Allocated": 39870528,
+          "Steps": 2880
+        },
+        "R0/0.01": {
+          "PlantWall": 0.0042465,
+          "GeometryWall": 1.1495263,
+          "TotalCpu": 1.171875,
+          "Allocated": 20048064,
+          "Steps": 1440
+        },
+        "R0/0.02": {
+          "PlantWall": 0.0026927,
+          "GeometryWall": 0.6120674,
+          "TotalCpu": 0.625,
+          "Allocated": 10437120,
+          "Steps": 744
+        },
+        "R1/0.005": {
+          "PlantWall": 0.0104663,
+          "GeometryWall": 2.300306,
+          "TotalCpu": 2.34375,
+          "Allocated": 42957888,
+          "Steps": 2880
+        },
+        "R1/0.01": {
+          "PlantWall": 0.0052385999999999995,
+          "GeometryWall": 1.1523299,
+          "TotalCpu": 1.171875,
+          "Allocated": 21591744,
+          "Steps": 1440
+        },
+        "R1/0.02": {
+          "PlantWall": 0.0025643,
+          "GeometryWall": 0.5949966,
+          "TotalCpu": 0.625,
+          "Allocated": 11234688,
+          "Steps": 744
+        },
+        "R2/0.005": {
+          "PlantWall": 0.0118867,
+          "GeometryWall": 2.3041131,
+          "TotalCpu": 2.34375,
+          "Allocated": 42957888,
+          "Steps": 2880
+        },
+        "R2/0.01": {
+          "PlantWall": 0.0058816,
+          "GeometryWall": 1.1472734,
+          "TotalCpu": 1.140625,
+          "Allocated": 21591744,
+          "Steps": 1440
+        },
+        "R2/0.02": {
+          "PlantWall": 0.0032283,
+          "GeometryWall": 0.5976857,
+          "TotalCpu": 0.609375,
+          "Allocated": 11234688,
+          "Steps": 744
+        },
+        "R3/0.005": {
+          "PlantWall": 0.0093566,
+          "GeometryWall": 2.2965213,
+          "TotalCpu": 2.328125,
+          "Allocated": 42957888,
+          "Steps": 2880
+        },
+        "R3/0.01": {
+          "PlantWall": 0.0046648,
+          "GeometryWall": 1.1484904,
+          "TotalCpu": 1.171875,
+          "Allocated": 21591744,
+          "Steps": 1440
+        },
+        "R3/0.02": {
+          "PlantWall": 0.0024812,
+          "GeometryWall": 0.5952112,
+          "TotalCpu": 0.625,
+          "Allocated": 11234688,
+          "Steps": 744
+        },
+        "R4/0.005": {
+          "PlantWall": 0.013208899999999999,
+          "GeometryWall": 2.3295494,
+          "TotalCpu": 2.359375,
+          "Allocated": 44708928,
+          "Steps": 2880
+        },
+        "R4/0.01": {
+          "PlantWall": 0.0060233,
+          "GeometryWall": 1.1493141,
+          "TotalCpu": 1.171875,
+          "Allocated": 22467264,
+          "Steps": 1440
+        },
+        "R4/0.02": {
+          "PlantWall": 0.0031931999999999998,
+          "GeometryWall": 0.5957625,
+          "TotalCpu": 0.609375,
+          "Allocated": 11687040,
+          "Steps": 744
+        },
+        "R5/0.005": {
+          "PlantWall": 0.0116831,
+          "GeometryWall": 2.3139249,
+          "TotalCpu": 2.375,
+          "Allocated": 42957888,
+          "Steps": 2880
+        },
+        "R5/0.01": {
+          "PlantWall": 0.0057895,
+          "GeometryWall": 1.1500078,
+          "TotalCpu": 1.15625,
+          "Allocated": 21591744,
+          "Steps": 1440
+        },
+        "R5/0.02": {
+          "PlantWall": 0.0029855,
+          "GeometryWall": 0.5964344,
+          "TotalCpu": 0.609375,
+          "Allocated": 11234688,
+          "Steps": 744
+        },
+        "R5-boot/0.005": {
+          "PlantWall": 0.0136658,
+          "GeometryWall": 2.2986905,
+          "TotalCpu": 2.328125,
+          "Allocated": 44708928,
+          "Steps": 2880
+        },
+        "R5-boot/0.01": {
+          "PlantWall": 0.0070843,
+          "GeometryWall": 1.1506312,
+          "TotalCpu": 1.1875,
+          "Allocated": 22467264,
+          "Steps": 1440
+        },
+        "R5-boot/0.02": {
+          "PlantWall": 0.0035031,
+          "GeometryWall": 0.5945922,
+          "TotalCpu": 0.625,
+          "Allocated": 11687040,
+          "Steps": 744
+        }
+      }
+    },
+    "mechanics/straight-equilibrium": {
+      "Accepted": 0.6,
+      "Repetitions": 6,
+      "CPU-C": 1.109375,
+      "Bytes-C": 377449488,
+      "R": {
+        "R0/0.005": {
+          "PlantWall": 0.0023258000000000003,
+          "GeometryWall": 0.573403,
+          "TotalCpu": 0.578125,
+          "Allocated": 9967632,
+          "Steps": 720
+        },
+        "R0/0.01": {
+          "PlantWall": 0.0011976,
+          "GeometryWall": 0.2874294,
+          "TotalCpu": 0.296875,
+          "Allocated": 5012016,
+          "Steps": 360
+        },
+        "R0/0.02": {
+          "PlantWall": 0.0006117,
+          "GeometryWall": 0.1504236,
+          "TotalCpu": 0.15625,
+          "Allocated": 2609280,
+          "Steps": 186
+        },
+        "R1/0.005": {
+          "PlantWall": 0.0024893,
+          "GeometryWall": 0.5721219,
+          "TotalCpu": 0.59375,
+          "Allocated": 10739472,
+          "Steps": 720
+        },
+        "R1/0.01": {
+          "PlantWall": 0.0013357,
+          "GeometryWall": 0.2882018,
+          "TotalCpu": 0.296875,
+          "Allocated": 5397936,
+          "Steps": 360
+        },
+        "R1/0.02": {
+          "PlantWall": 0.0006566,
+          "GeometryWall": 0.1483944,
+          "TotalCpu": 0.15625,
+          "Allocated": 2808672,
+          "Steps": 186
+        },
+        "R2/0.005": {
+          "PlantWall": 0.0032753,
+          "GeometryWall": 0.5724954,
+          "TotalCpu": 0.5625,
+          "Allocated": 10739472,
+          "Steps": 720
+        },
+        "R2/0.01": {
+          "PlantWall": 0.0017078,
+          "GeometryWall": 0.2955249,
+          "TotalCpu": 0.3125,
+          "Allocated": 5397936,
+          "Steps": 360
+        },
+        "R2/0.02": {
+          "PlantWall": 0.0009443,
+          "GeometryWall": 0.1529575,
+          "TotalCpu": 0.15625,
+          "Allocated": 2808672,
+          "Steps": 186
+        },
+        "R3/0.005": {
+          "PlantWall": 0.0024482,
+          "GeometryWall": 0.5742619,
+          "TotalCpu": 0.59375,
+          "Allocated": 10739472,
+          "Steps": 720
+        },
+        "R3/0.01": {
+          "PlantWall": 0.001246,
+          "GeometryWall": 0.2866368,
+          "TotalCpu": 0.296875,
+          "Allocated": 5397936,
+          "Steps": 360
+        },
+        "R3/0.02": {
+          "PlantWall": 0.0006326,
+          "GeometryWall": 0.1482822,
+          "TotalCpu": 0.15625,
+          "Allocated": 2808672,
+          "Steps": 186
+        },
+        "R4/0.005": {
+          "PlantWall": 0.0030868000000000002,
+          "GeometryWall": 0.5729884,
+          "TotalCpu": 0.578125,
+          "Allocated": 11177232,
+          "Steps": 720
+        },
+        "R4/0.01": {
+          "PlantWall": 0.0017044999999999999,
+          "GeometryWall": 0.2981328,
+          "TotalCpu": 0.3125,
+          "Allocated": 5616816,
+          "Steps": 360
+        },
+        "R4/0.02": {
+          "PlantWall": 0.0008422,
+          "GeometryWall": 0.1484013,
+          "TotalCpu": 0.15625,
+          "Allocated": 2921760,
+          "Steps": 186
+        },
+        "R5/0.005": {
+          "PlantWall": 0.0029909999999999997,
+          "GeometryWall": 0.5777229,
+          "TotalCpu": 0.59375,
+          "Allocated": 10739472,
+          "Steps": 720
+        },
+        "R5/0.01": {
+          "PlantWall": 0.0014858,
+          "GeometryWall": 0.2866814,
+          "TotalCpu": 0.296875,
+          "Allocated": 5397936,
+          "Steps": 360
+        },
+        "R5/0.02": {
+          "PlantWall": 0.0008129999999999999,
+          "GeometryWall": 0.1507781,
+          "TotalCpu": 0.15625,
+          "Allocated": 2808672,
+          "Steps": 186
+        },
+        "R5-boot/0.005": {
+          "PlantWall": 0.0035256000000000003,
+          "GeometryWall": 0.574154,
+          "TotalCpu": 0.578125,
+          "Allocated": 11177232,
+          "Steps": 720
+        },
+        "R5-boot/0.01": {
+          "PlantWall": 0.0017253,
+          "GeometryWall": 0.2870417,
+          "TotalCpu": 0.28125,
+          "Allocated": 5616816,
+          "Steps": 360
+        },
+        "R5-boot/0.02": {
+          "PlantWall": 0.0009594,
+          "GeometryWall": 0.1487931,
+          "TotalCpu": 0.171875,
+          "Allocated": 2921760,
+          "Steps": 186
+        }
+      }
+    },
+    "mechanics/standing-full-launch": {
+      "Accepted": 1.8,
+      "Repetitions": 6,
+      "CPU-C": 4.5625,
+      "Bytes-C": 1440278016,
+      "R": {
+        "R0/0.005": {
+          "PlantWall": 0.0069513,
+          "GeometryWall": 1.8325902,
+          "TotalCpu": 1.84375,
+          "Allocated": 30674256,
+          "Steps": 2160
+        },
+        "R0/0.01": {
+          "PlantWall": 0.0037032000000000002,
+          "GeometryWall": 0.9237667,
+          "TotalCpu": 0.953125,
+          "Allocated": 15365616,
+          "Steps": 1080
+        },
+        "R0/0.02": {
+          "PlantWall": 0.0016456,
+          "GeometryWall": 0.4637842,
+          "TotalCpu": 0.46875,
+          "Allocated": 7786368,
+          "Steps": 546
+        },
+        "R1/0.005": {
+          "PlantWall": 0.0076701,
+          "GeometryWall": 1.8296565,
+          "TotalCpu": 1.828125,
+          "Allocated": 32989776,
+          "Steps": 2160
+        },
+        "R1/0.01": {
+          "PlantWall": 0.0039367,
+          "GeometryWall": 0.9220571,
+          "TotalCpu": 0.9375,
+          "Allocated": 16523376,
+          "Steps": 1080
+        },
+        "R1/0.02": {
+          "PlantWall": 0.0020285,
+          "GeometryWall": 0.46653310000000003,
+          "TotalCpu": 0.46875,
+          "Allocated": 8371680,
+          "Steps": 546
+        },
+        "R2/0.005": {
+          "PlantWall": 0.0101183,
+          "GeometryWall": 1.8706276,
+          "TotalCpu": 1.90625,
+          "Allocated": 32989776,
+          "Steps": 2160
+        },
+        "R2/0.01": {
+          "PlantWall": 0.0046957,
+          "GeometryWall": 0.9183865,
+          "TotalCpu": 0.9375,
+          "Allocated": 16523376,
+          "Steps": 1080
+        },
+        "R2/0.02": {
+          "PlantWall": 0.0023503,
+          "GeometryWall": 0.4693851,
+          "TotalCpu": 0.46875,
+          "Allocated": 8371680,
+          "Steps": 546
+        },
+        "R3/0.005": {
+          "PlantWall": 0.0079613,
+          "GeometryWall": 1.8694647,
+          "TotalCpu": 1.875,
+          "Allocated": 32989776,
+          "Steps": 2160
+        },
+        "R3/0.01": {
+          "PlantWall": 0.0038028,
+          "GeometryWall": 0.9204009,
+          "TotalCpu": 0.9375,
+          "Allocated": 16523376,
+          "Steps": 1080
+        },
+        "R3/0.02": {
+          "PlantWall": 0.0019482,
+          "GeometryWall": 0.4666123,
+          "TotalCpu": 0.484375,
+          "Allocated": 8371680,
+          "Steps": 546
+        },
+        "R4/0.005": {
+          "PlantWall": 0.0098248,
+          "GeometryWall": 1.843874,
+          "TotalCpu": 1.875,
+          "Allocated": 34303056,
+          "Steps": 2160
+        },
+        "R4/0.01": {
+          "PlantWall": 0.0050477,
+          "GeometryWall": 0.9208242,
+          "TotalCpu": 0.9375,
+          "Allocated": 17180016,
+          "Steps": 1080
+        },
+        "R4/0.02": {
+          "PlantWall": 0.0029304,
+          "GeometryWall": 0.4697923,
+          "TotalCpu": 0.484375,
+          "Allocated": 8703648,
+          "Steps": 546
+        },
+        "R5/0.005": {
+          "PlantWall": 0.0089573,
+          "GeometryWall": 1.8340611,
+          "TotalCpu": 1.84375,
+          "Allocated": 32989776,
+          "Steps": 2160
+        },
+        "R5/0.01": {
+          "PlantWall": 0.0043714,
+          "GeometryWall": 0.9200503,
+          "TotalCpu": 0.921875,
+          "Allocated": 16523376,
+          "Steps": 1080
+        },
+        "R5/0.02": {
+          "PlantWall": 0.0022847,
+          "GeometryWall": 0.4665751,
+          "TotalCpu": 0.484375,
+          "Allocated": 8371680,
+          "Steps": 546
+        },
+        "R5-boot/0.005": {
+          "PlantWall": 0.011378,
+          "GeometryWall": 1.8407209999999998,
+          "TotalCpu": 1.875,
+          "Allocated": 34303056,
+          "Steps": 2160
+        },
+        "R5-boot/0.01": {
+          "PlantWall": 0.0053271,
+          "GeometryWall": 0.918832,
+          "TotalCpu": 0.9375,
+          "Allocated": 17180016,
+          "Steps": 1080
+        },
+        "R5-boot/0.02": {
+          "PlantWall": 0.0029359,
+          "GeometryWall": 0.4661534,
+          "TotalCpu": 0.46875,
+          "Allocated": 8703648,
+          "Steps": 546
+        }
+      }
+    },
+    "mechanics/positive-steer-pair": {
+      "Accepted": 0.5,
+      "Repetitions": 6,
+      "CPU-C": 0.53125,
+      "Bytes-C": 387554592,
+      "R": {
+        "R0/0.005": {
+          "PlantWall": 0.0017352,
+          "GeometryWall": 0.1036893,
+          "TotalCpu": 0.109375,
+          "Allocated": 8463312,
+          "Steps": 600
+        },
+        "R0/0.01": {
+          "PlantWall": 0.0008638000000000001,
+          "GeometryWall": 0.0515568,
+          "TotalCpu": 0.046875,
+          "Allocated": 4259856,
+          "Steps": 300
+        },
+        "R0/0.02": {
+          "PlantWall": 0.00044970000000000003,
+          "GeometryWall": 0.026839500000000002,
+          "TotalCpu": 0.03125,
+          "Allocated": 2233200,
+          "Steps": 156
+        },
+        "R1/0.005": {
+          "PlantWall": 0.0020151,
+          "GeometryWall": 0.1047984,
+          "TotalCpu": 0.125,
+          "Allocated": 9106512,
+          "Steps": 600
+        },
+        "R1/0.01": {
+          "PlantWall": 0.0009878,
+          "GeometryWall": 0.0517044,
+          "TotalCpu": 0.046875,
+          "Allocated": 4581456,
+          "Steps": 300
+        },
+        "R1/0.02": {
+          "PlantWall": 0.0005076,
+          "GeometryWall": 0.0269599,
+          "TotalCpu": 0.03125,
+          "Allocated": 2400432,
+          "Steps": 156
+        },
+        "R2/0.005": {
+          "PlantWall": 0.0023174,
+          "GeometryWall": 0.1033263,
+          "TotalCpu": 0.109375,
+          "Allocated": 9106512,
+          "Steps": 600
+        },
+        "R2/0.01": {
+          "PlantWall": 0.0011641,
+          "GeometryWall": 0.0516654,
+          "TotalCpu": 0.0625,
+          "Allocated": 4581456,
+          "Steps": 300
+        },
+        "R2/0.02": {
+          "PlantWall": 0.0006046,
+          "GeometryWall": 0.0269613,
+          "TotalCpu": 0.03125,
+          "Allocated": 2400432,
+          "Steps": 156
+        },
+        "R3/0.005": {
+          "PlantWall": 0.0018996,
+          "GeometryWall": 0.1032459,
+          "TotalCpu": 0.109375,
+          "Allocated": 9106512,
+          "Steps": 600
+        },
+        "R3/0.01": {
+          "PlantWall": 0.0009547000000000001,
+          "GeometryWall": 0.0515352,
+          "TotalCpu": 0.03125,
+          "Allocated": 4581456,
+          "Steps": 300
+        },
+        "R3/0.02": {
+          "PlantWall": 0.0006387,
+          "GeometryWall": 0.0306562,
+          "TotalCpu": 0.046875,
+          "Allocated": 2400432,
+          "Steps": 156
+        },
+        "R4/0.005": {
+          "PlantWall": 0.002383,
+          "GeometryWall": 0.10344510000000001,
+          "TotalCpu": 0.109375,
+          "Allocated": 9471312,
+          "Steps": 600
+        },
+        "R4/0.01": {
+          "PlantWall": 0.0012039,
+          "GeometryWall": 0.0520384,
+          "TotalCpu": 0.046875,
+          "Allocated": 4763856,
+          "Steps": 300
+        },
+        "R4/0.02": {
+          "PlantWall": 0.0006295,
+          "GeometryWall": 0.0270352,
+          "TotalCpu": 0.03125,
+          "Allocated": 2495280,
+          "Steps": 156
+        },
+        "R5/0.005": {
+          "PlantWall": 0.0022438,
+          "GeometryWall": 0.1034767,
+          "TotalCpu": 0.109375,
+          "Allocated": 9106512,
+          "Steps": 600
+        },
+        "R5/0.01": {
+          "PlantWall": 0.0013112,
+          "GeometryWall": 0.0517684,
+          "TotalCpu": 0.046875,
+          "Allocated": 4581456,
+          "Steps": 300
+        },
+        "R5/0.02": {
+          "PlantWall": 0.0005908,
+          "GeometryWall": 0.0267925,
+          "TotalCpu": 0.03125,
+          "Allocated": 2400432,
+          "Steps": 156
+        },
+        "R5-boot/0.005": {
+          "PlantWall": 0.0030167,
+          "GeometryWall": 0.1051293,
+          "TotalCpu": 0.109375,
+          "Allocated": 9471312,
+          "Steps": 600
+        },
+        "R5-boot/0.01": {
+          "PlantWall": 0.0013838,
+          "GeometryWall": 0.051597699999999996,
+          "TotalCpu": 0.0625,
+          "Allocated": 4763856,
+          "Steps": 300
+        },
+        "R5-boot/0.02": {
+          "PlantWall": 0.0007178,
+          "GeometryWall": 0.026947,
+          "TotalCpu": 0.03125,
+          "Allocated": 2495280,
+          "Steps": 156
+        }
+      }
+    },
+    "mechanics/established-powered-slide": {
+      "Accepted": 0.4,
+      "Repetitions": 6,
+      "CPU-C": 0.40625,
+      "Bytes-C": 179801472,
+      "R": {
+        "R0/0.005": {
+          "PlantWall": 0.0014151,
+          "GeometryWall": 0.2342656,
+          "TotalCpu": 0.25,
+          "Allocated": 6958992,
+          "Steps": 480
+        },
+        "R0/0.01": {
+          "PlantWall": 0.0007212,
+          "GeometryWall": 0.1183164,
+          "TotalCpu": 0.125,
+          "Allocated": 3507696,
+          "Steps": 240
+        },
+        "R0/0.02": {
+          "PlantWall": 0.0004251,
+          "GeometryWall": 0.0645062,
+          "TotalCpu": 0.0625,
+          "Allocated": 1857120,
+          "Steps": 126
+        },
+        "R1/0.005": {
+          "PlantWall": 0.0016202,
+          "GeometryWall": 0.23457,
+          "TotalCpu": 0.25,
+          "Allocated": 7473552,
+          "Steps": 480
+        },
+        "R1/0.01": {
+          "PlantWall": 0.0008277,
+          "GeometryWall": 0.1176008,
+          "TotalCpu": 0.125,
+          "Allocated": 3764976,
+          "Steps": 240
+        },
+        "R1/0.02": {
+          "PlantWall": 0.00047420000000000003,
+          "GeometryWall": 0.0644835,
+          "TotalCpu": 0.0625,
+          "Allocated": 1992192,
+          "Steps": 126
+        },
+        "R2/0.005": {
+          "PlantWall": 0.0019153,
+          "GeometryWall": 0.2336776,
+          "TotalCpu": 0.234375,
+          "Allocated": 7473552,
+          "Steps": 480
+        },
+        "R2/0.01": {
+          "PlantWall": 0.0009736,
+          "GeometryWall": 0.11756749999999999,
+          "TotalCpu": 0.125,
+          "Allocated": 3764976,
+          "Steps": 240
+        },
+        "R2/0.02": {
+          "PlantWall": 0.0005461999999999999,
+          "GeometryWall": 0.0632193,
+          "TotalCpu": 0.078125,
+          "Allocated": 1992192,
+          "Steps": 126
+        },
+        "R3/0.005": {
+          "PlantWall": 0.0015542,
+          "GeometryWall": 0.2336897,
+          "TotalCpu": 0.21875,
+          "Allocated": 7473552,
+          "Steps": 480
+        },
+        "R3/0.01": {
+          "PlantWall": 0.0007863,
+          "GeometryWall": 0.11773789999999999,
+          "TotalCpu": 0.125,
+          "Allocated": 3764976,
+          "Steps": 240
+        },
+        "R3/0.02": {
+          "PlantWall": 0.00042710000000000003,
+          "GeometryWall": 0.0625617,
+          "TotalCpu": 0.0625,
+          "Allocated": 1992192,
+          "Steps": 126
+        },
+        "R4/0.005": {
+          "PlantWall": 0.0020797000000000003,
+          "GeometryWall": 0.2342904,
+          "TotalCpu": 0.25,
+          "Allocated": 7765392,
+          "Steps": 480
+        },
+        "R4/0.01": {
+          "PlantWall": 0.0010822,
+          "GeometryWall": 0.1181506,
+          "TotalCpu": 0.125,
+          "Allocated": 3910896,
+          "Steps": 240
+        },
+        "R4/0.02": {
+          "PlantWall": 0.0005596,
+          "GeometryWall": 0.0626314,
+          "TotalCpu": 0.0625,
+          "Allocated": 2068800,
+          "Steps": 126
+        },
+        "R5/0.005": {
+          "PlantWall": 0.0019617000000000002,
+          "GeometryWall": 0.2366828,
+          "TotalCpu": 0.25,
+          "Allocated": 7473552,
+          "Steps": 480
+        },
+        "R5/0.01": {
+          "PlantWall": 0.0009623,
+          "GeometryWall": 0.1179173,
+          "TotalCpu": 0.125,
+          "Allocated": 3764976,
+          "Steps": 240
+        },
+        "R5/0.02": {
+          "PlantWall": 0.0005057,
+          "GeometryWall": 0.0626817,
+          "TotalCpu": 0.0625,
+          "Allocated": 1992192,
+          "Steps": 126
+        },
+        "R5-boot/0.005": {
+          "PlantWall": 0.0024000000000000002,
+          "GeometryWall": 0.2361445,
+          "TotalCpu": 0.25,
+          "Allocated": 7765392,
+          "Steps": 480
+        },
+        "R5-boot/0.01": {
+          "PlantWall": 0.0013415,
+          "GeometryWall": 0.1174748,
+          "TotalCpu": 0.125,
+          "Allocated": 3910896,
+          "Steps": 240
+        },
+        "R5-boot/0.02": {
+          "PlantWall": 0.0006053,
+          "GeometryWall": 0.0625249,
+          "TotalCpu": 0.0625,
+          "Allocated": 2068800,
+          "Steps": 126
+        }
+      }
+    },
+    "cost/coast-equilibrium": {
+      "Accepted": 0.6,
+      "Repetitions": 24,
+      "CPU-C": 4.71875,
+      "Bytes-C": 1926684776,
+      "R": {
+        "R0/0.005": {
+          "PlantWall": 0.0104003,
+          "GeometryWall": 2.1284045,
+          "TotalCpu": 2.140625,
+          "Allocated": 39870528,
+          "Steps": 2880
+        },
+        "R0/0.01": {
+          "PlantWall": 0.0062887,
+          "GeometryWall": 1.2994551,
+          "TotalCpu": 1.328125,
+          "Allocated": 20048064,
+          "Steps": 1440
+        },
+        "R0/0.02": {
+          "PlantWall": 0.0032978,
+          "GeometryWall": 0.6805815,
+          "TotalCpu": 0.71875,
+          "Allocated": 10437120,
+          "Steps": 744
+        },
+        "R2/0.005": {
+          "PlantWall": 0.015303,
+          "GeometryWall": 2.469717,
+          "TotalCpu": 2.5,
+          "Allocated": 42957888,
+          "Steps": 2880
+        },
+        "R2/0.01": {
+          "PlantWall": 0.0063604,
+          "GeometryWall": 1.0732599,
+          "TotalCpu": 1.109375,
+          "Allocated": 21591744,
+          "Steps": 1440
+        },
+        "R2/0.02": {
+          "PlantWall": 0.0038883,
+          "GeometryWall": 0.5793777999999999,
+          "TotalCpu": 0.609375,
+          "Allocated": 11234688,
+          "Steps": 744
+        },
+        "R2-boot/0.005": {
+          "PlantWall": 0.0133227,
+          "GeometryWall": 2.0657802,
+          "TotalCpu": 2.09375,
+          "Allocated": 44708928,
+          "Steps": 2880
+        },
+        "R2-boot/0.01": {
+          "PlantWall": 0.0067748,
+          "GeometryWall": 1.0319753999999999,
+          "TotalCpu": 1.0625,
+          "Allocated": 22467264,
+          "Steps": 1440
+        },
+        "R2-boot/0.02": {
+          "PlantWall": 0.0035942,
+          "GeometryWall": 0.5366865,
+          "TotalCpu": 0.5625,
+          "Allocated": 11687040,
+          "Steps": 744
+        }
+      }
+    },
+    "cost/straight-equilibrium": {
+      "Accepted": 0.6,
+      "Repetitions": 6,
+      "CPU-C": 1.03125,
+      "Bytes-C": 377449488,
+      "R": {
+        "R0/0.005": {
+          "PlantWall": 0.0020787,
+          "GeometryWall": 0.5206917,
+          "TotalCpu": 0.53125,
+          "Allocated": 9967632,
+          "Steps": 720
+        },
+        "R0/0.01": {
+          "PlantWall": 0.0010307,
+          "GeometryWall": 0.2577063,
+          "TotalCpu": 0.265625,
+          "Allocated": 5012016,
+          "Steps": 360
+        },
+        "R0/0.02": {
+          "PlantWall": 0.0005316,
+          "GeometryWall": 0.1332531,
+          "TotalCpu": 0.140625,
+          "Allocated": 2609280,
+          "Steps": 186
+        },
+        "R2/0.005": {
+          "PlantWall": 0.0027914,
+          "GeometryWall": 0.514756,
+          "TotalCpu": 0.515625,
+          "Allocated": 10739472,
+          "Steps": 720
+        },
+        "R2/0.01": {
+          "PlantWall": 0.0014126,
+          "GeometryWall": 0.25744670000000003,
+          "TotalCpu": 0.265625,
+          "Allocated": 5397936,
+          "Steps": 360
+        },
+        "R2/0.02": {
+          "PlantWall": 0.0007264,
+          "GeometryWall": 0.1344033,
+          "TotalCpu": 0.140625,
+          "Allocated": 2808672,
+          "Steps": 186
+        },
+        "R2-boot/0.005": {
+          "PlantWall": 0.0035741,
+          "GeometryWall": 0.5201134000000001,
+          "TotalCpu": 0.53125,
+          "Allocated": 11177232,
+          "Steps": 720
+        },
+        "R2-boot/0.01": {
+          "PlantWall": 0.0018722,
+          "GeometryWall": 0.2601653,
+          "TotalCpu": 0.25,
+          "Allocated": 5616816,
+          "Steps": 360
+        },
+        "R2-boot/0.02": {
+          "PlantWall": 0.0008855,
+          "GeometryWall": 0.1346183,
+          "TotalCpu": 0.140625,
+          "Allocated": 2921760,
+          "Steps": 186
+        }
+      }
+    },
+    "cost/standing-full-launch": {
+      "Accepted": 1.8,
+      "Repetitions": 6,
+      "CPU-C": 4.296875,
+      "Bytes-C": 1440283808,
+      "R": {
+        "R0/0.005": {
+          "PlantWall": 0.0063317,
+          "GeometryWall": 1.6573495,
+          "TotalCpu": 1.6875,
+          "Allocated": 30674256,
+          "Steps": 2160
+        },
+        "R0/0.01": {
+          "PlantWall": 0.0033132,
+          "GeometryWall": 0.8298317,
+          "TotalCpu": 0.84375,
+          "Allocated": 15365616,
+          "Steps": 1080
+        },
+        "R0/0.02": {
+          "PlantWall": 0.0018129,
+          "GeometryWall": 0.4200145,
+          "TotalCpu": 0.421875,
+          "Allocated": 7786368,
+          "Steps": 546
+        },
+        "R2/0.005": {
+          "PlantWall": 0.008332,
+          "GeometryWall": 1.6585485,
+          "TotalCpu": 1.6875,
+          "Allocated": 32989776,
+          "Steps": 2160
+        },
+        "R2/0.01": {
+          "PlantWall": 0.0044871,
+          "GeometryWall": 0.8301012,
+          "TotalCpu": 0.84375,
+          "Allocated": 16523376,
+          "Steps": 1080
+        },
+        "R2/0.02": {
+          "PlantWall": 0.0021212,
+          "GeometryWall": 0.4200372,
+          "TotalCpu": 0.4375,
+          "Allocated": 8371680,
+          "Steps": 546
+        },
+        "R2-boot/0.005": {
+          "PlantWall": 0.0105385,
+          "GeometryWall": 1.6579462,
+          "TotalCpu": 1.6875,
+          "Allocated": 34303056,
+          "Steps": 2160
+        },
+        "R2-boot/0.01": {
+          "PlantWall": 0.0051697,
+          "GeometryWall": 0.8319575,
+          "TotalCpu": 0.84375,
+          "Allocated": 17180016,
+          "Steps": 1080
+        },
+        "R2-boot/0.02": {
+          "PlantWall": 0.0026128,
+          "GeometryWall": 0.4206066,
+          "TotalCpu": 0.421875,
+          "Allocated": 8703648,
+          "Steps": 546
+        }
+      }
+    },
+    "cost/positive-steer-pair": {
+      "Accepted": 0.5,
+      "Repetitions": 6,
+      "CPU-C": 0.484375,
+      "Bytes-C": 387554736,
+      "R": {
+        "R0/0.005": {
+          "PlantWall": 0.0016593,
+          "GeometryWall": 0.1017151,
+          "TotalCpu": 0.109375,
+          "Allocated": 8463312,
+          "Steps": 600
+        },
+        "R0/0.01": {
+          "PlantWall": 0.0008321,
+          "GeometryWall": 0.0507876,
+          "TotalCpu": 0.046875,
+          "Allocated": 4259856,
+          "Steps": 300
+        },
+        "R0/0.02": {
+          "PlantWall": 0.0004336,
+          "GeometryWall": 0.0264319,
+          "TotalCpu": 0.015625,
+          "Allocated": 2233200,
+          "Steps": 156
+        },
+        "R2/0.005": {
+          "PlantWall": 0.002254,
+          "GeometryWall": 0.1014067,
+          "TotalCpu": 0.09375,
+          "Allocated": 9106512,
+          "Steps": 600
+        },
+        "R2/0.01": {
+          "PlantWall": 0.0011369,
+          "GeometryWall": 0.0507873,
+          "TotalCpu": 0.0625,
+          "Allocated": 4581456,
+          "Steps": 300
+        },
+        "R2/0.02": {
+          "PlantWall": 0.000588,
+          "GeometryWall": 0.0263599,
+          "TotalCpu": 0.03125,
+          "Allocated": 2400432,
+          "Steps": 156
+        },
+        "R2-boot/0.005": {
+          "PlantWall": 0.003009,
+          "GeometryWall": 0.101393,
+          "TotalCpu": 0.109375,
+          "Allocated": 9471312,
+          "Steps": 600
+        },
+        "R2-boot/0.01": {
+          "PlantWall": 0.001364,
+          "GeometryWall": 0.0506134,
+          "TotalCpu": 0.046875,
+          "Allocated": 4763856,
+          "Steps": 300
+        },
+        "R2-boot/0.02": {
+          "PlantWall": 0.0007146,
+          "GeometryWall": 0.026365800000000002,
+          "TotalCpu": 0.03125,
+          "Allocated": 2495280,
+          "Steps": 156
+        }
+      }
+    },
+    "cost/established-powered-slide": {
+      "Accepted": 0.4,
+      "Repetitions": 6,
+      "CPU-C": 0.390625,
+      "Bytes-C": 179801472,
+      "R": {
+        "R0/0.005": {
+          "PlantWall": 0.0013231,
+          "GeometryWall": 0.2142975,
+          "TotalCpu": 0.21875,
+          "Allocated": 6958992,
+          "Steps": 480
+        },
+        "R0/0.01": {
+          "PlantWall": 0.0006688,
+          "GeometryWall": 0.1078826,
+          "TotalCpu": 0.125,
+          "Allocated": 3507696,
+          "Steps": 240
+        },
+        "R0/0.02": {
+          "PlantWall": 0.0003572,
+          "GeometryWall": 0.0574116,
+          "TotalCpu": 0.0625,
+          "Allocated": 1857120,
+          "Steps": 126
+        },
+        "R2/0.005": {
+          "PlantWall": 0.0018304,
+          "GeometryWall": 0.2144649,
+          "TotalCpu": 0.21875,
+          "Allocated": 7473552,
+          "Steps": 480
+        },
+        "R2/0.01": {
+          "PlantWall": 0.0009234,
+          "GeometryWall": 0.10774700000000001,
+          "TotalCpu": 0.109375,
+          "Allocated": 3764976,
+          "Steps": 240
+        },
+        "R2/0.02": {
+          "PlantWall": 0.0005038,
+          "GeometryWall": 0.0576464,
+          "TotalCpu": 0.0625,
+          "Allocated": 1992192,
+          "Steps": 126
+        },
+        "R2-boot/0.005": {
+          "PlantWall": 0.0024349000000000003,
+          "GeometryWall": 0.21486460000000002,
+          "TotalCpu": 0.21875,
+          "Allocated": 7765392,
+          "Steps": 480
+        },
+        "R2-boot/0.01": {
+          "PlantWall": 0.0011288,
+          "GeometryWall": 0.1079216,
+          "TotalCpu": 0.125,
+          "Allocated": 3910896,
+          "Steps": 240
+        },
+        "R2-boot/0.02": {
+          "PlantWall": 0.0006044,
+          "GeometryWall": 0.0574543,
+          "TotalCpu": 0.0625,
+          "Allocated": 2068800,
+          "Steps": 126
+        }
+      }
+    }
+  },
+  "Regression": {
+    "Passed": 74,
+    "Failed": 10
+  }
+}
