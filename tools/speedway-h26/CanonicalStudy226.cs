@@ -111,6 +111,7 @@ internal static partial class Study191
         private SharedWorldSpeedway.RiderView? previousMark;
         private int prescribedCursor;
         private readonly Stamp46[]? prescribed;
+        private readonly bool allowStandingLaunch;
         internal readonly List<Stamp46> Timetable = [];
         internal readonly List<Step215> Rows = [];
         internal readonly List<double> Stations = [];
@@ -129,7 +130,7 @@ internal static partial class Study191
             State.Distance >= (plan.FinishMeters ?? double.PositiveInfinity);
 
         internal Propagator46(Lab38 lab, Geometry215 geometry, ClockPlan46 plan, Checkpoint38 seed,
-            Stamp46[]? prescribed = null)
+            Stamp46[]? prescribed = null, bool allowStandingLaunch = false)
         {
             if (plan.StepTicks <= 0 || plan.StepTicks > Clock46.Tick(Math.Max(.005, geometry.GameOptions?.NominalStepSeconds ?? .005))
                 || Clock46.Tick(seed.State.Time) < plan.Origin ||
@@ -139,6 +140,7 @@ internal static partial class Study191
             this.geometry = geometry;
             this.plan = plan;
             this.prescribed = prescribed;
+            this.allowStandingLaunch = allowStandingLaunch;
             clock = new(plan.Origin, plan.StepTicks);
             plant = lab.Engine(geometry);
             State = seed;
@@ -198,6 +200,7 @@ internal static partial class Study191
                 double sweep = Math.Min(edge, nextEdge) - boundaryTravel * .5;
                 double hard = Math.Min(floor, nextGround) - groundTravel * .5;
                 string? violation = hard <= 0 ? "swept hard-part ground" : CornerCourse216.Violation(tail, sweep);
+                if (allowStandingLaunch && violation == "lost forward progress") violation = null;
                 if (costs is not null)
                 {
                     costs.Sweeps++;

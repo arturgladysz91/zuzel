@@ -9,6 +9,10 @@ namespace SharedWorldSpeedway;
 public sealed class RacingLineGeometry
 {
     public const double NumericalAllowanceMeters = .0001;
+
+    /// <summary>Lower clearance bound for a swept capsule when both endpoint distances and a bound on travel are known.</summary>
+    public static double SweptClearanceLowerBound(double initialClearance, double finalClearance, double travelBoundMeters) =>
+        Math.Min(initialClearance, finalClearance) - travelBoundMeters * .5;
     private sealed record Edge(MeterPoint A, MeterPoint B, MeterPoint Center, double Radius, double Sweep);
     private readonly List<Edge> inner = new(), outer = new();
     private readonly TrackFrame frame;

@@ -4,6 +4,8 @@ using CoreSim.PhysicalSpace;
 
 namespace SharedWorldSpeedway;
 
+public readonly record struct PhysicalTrackPosition(double WidthMeters, double InnerMeters, double OuterMeters, double Fraction);
+
 public readonly record struct RoadPoint(int Segment, double Progress, double ReferenceMeters,
     double OffsetMeters, double Heading, double RadiusMeters, double CornerProgress)
 {
@@ -15,6 +17,7 @@ public readonly record struct RoadPoint(int Segment, double Progress, double Ref
 /// <summary>Read-only inverse of the existing metric chain. Never moves a body.</summary>
 public sealed class TrackFrame
 {
+    public const double MeasurementLineFromInnerMeters = TrackGeometry.InnerReferenceOffsetFromTrackEdgeMeters;
     public Track Track { get; }
     public TrackMetricEmbedding Embedding { get; }
     public ExperimentalTrackShape? Shape { get; }
@@ -26,6 +29,14 @@ public sealed class TrackFrame
     public double SegmentLengthMeters(int index) => starts[index+1]-starts[index];
     public double PhysicalWidthMeters(RoadPoint road) => Shape?.Width(road.ReferenceMeters)
         ?? LaneModel.PhysicalTrackWidthMeters(Track.Segments[road.Segment].Type,Track.Geometry);
+
+    /// <summary>Signed centre distances from the physical edges. The fraction is unclamped.</summary>
+    public PhysicalTrackPosition PhysicalPosition(RoadPoint road)
+    {
+        double width = PhysicalWidthMeters(road);
+        double inner = road.OffsetMeters + MeasurementLineFromInnerMeters;
+        return new(width, inner, width - inner, inner / width);
+    }
     private readonly double[] starts;
     public double LapMeters { get; }
     public float MinimumUsableWidthMeters => Math.Min(LaneModel.UsableRacingWidthMeters(SegmentType.Straight, Track.Geometry),
