@@ -3,6 +3,7 @@ using Xunit;
 
 namespace CoreSim.Tests;
 
+[Trait("Shard", "trajectory")]
 public sealed class LearnedRider234Tests
 {
     [Fact]
