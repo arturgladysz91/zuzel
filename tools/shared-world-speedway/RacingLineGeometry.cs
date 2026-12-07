@@ -94,6 +94,14 @@ public sealed class RacingLineGeometry
         }
     }
 
+    /// <summary>Evaluate both margins using one shared signed capsule query on shaped tracks.</summary>
+    public (double Boundary, double Outer) ProjectedClearancePair(ReadOnlySpan<MechanicalCapsule> capsules)
+    {
+        if (curve is null) return (ProjectedClearance(capsules, reuseExact: true), ProjectedOuterClearance(capsules));
+        var (inside, outside) = curve.ReusedClearance(capsules);
+        return (Math.Min(inside, outside), outside);
+    }
+
     /// <summary>Outer-edge component of the canonical projected capsule clearance.</summary>
     public double ProjectedOuterClearance(ReadOnlySpan<MechanicalCapsule> capsules)
     {

@@ -106,6 +106,10 @@ internal static partial class Study191
         }, true);
     }
 
+    private sealed record MotionDetail238(double FrontCapacity, double RearCapacity, Vec215 BootForce, Vec215 BootArm,
+        double BootDissipation, double SoilNewtons, double EnginePower, double Pumping, double Clutch, double Bearing,
+        double Resistance, Vec215 RiderForce, double RiderPower);
+
     private readonly record struct Motion236(double Time, double Station, double X, double Y, double Kph, double Drive,
         PhysicalTrackPosition Measurement, double Outer, double SweptOuter, double Outward, double Along,
         double Heading, double Direction, double Roll, double RollRate, double Steering, double SteeringRate,
@@ -116,6 +120,8 @@ internal static partial class Study191
         public double RearSlipAngle { get; init; }
         public double FrontSlipAngle { get; init; }
         public double BootNormal { get; init; }
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        public MotionDetail238? Detail238 { get; init; }
     }
     private sealed record Summary236(double ReachedStation, double AcceptedSeconds, double PathMeters, double? Time,
         double? PeakKph, double? EntryKph, double? MinimumBendKph, double? ExitKph, double? Plus22Kph,

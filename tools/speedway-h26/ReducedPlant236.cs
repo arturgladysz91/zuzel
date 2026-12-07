@@ -13,9 +13,17 @@ internal sealed class ReducedPlant236
         double RollDamping = 13, double RiderSpring = 3200, double RiderDamper = 620,
         double ClutchMaxNm = 75, double SteeringRate = 2.5, double UnbracedForeAft = .28, double UnbracedLateral = .16);
     internal sealed record Variant237(string Id, bool Coupled = false, bool Heave = false, bool Boot = false,
-        bool RearGyro = true, bool CrankGyro = true, bool CrossInertia = true);
+        bool RearGyro = true, bool CrankGyro = true, bool CrossInertia = true,
+        LoadResponse238 Load = LoadResponse238.Legacy, double FrontLoadSeconds = .035, double RearLoadSeconds = .035,
+        BootFriction238 FootFriction = BootFriction238.Full, bool SharedGeometry = false, bool Diagnostics238 = false);
+    internal enum LoadResponse238 { Legacy, SeparateAxles, DynamicPitch, DynamicPitchAndHeave }
+    internal enum BootFriction238 { Full, NormalOnly, AlongOnly, AcrossOnly }
     internal readonly record struct Extra237(double PitchRate, double Height, double VerticalSpeed, double HeightBias,
-        double FootExtension, double FootRate);
+        double FootExtension, double FootRate)
+    {
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public double? RearSupport { get; init; }
+    }
     internal readonly record struct State(double Time, Vec214 XY, Vec214 Velocity, double Yaw, double YawRate,
         double Roll, double RollRate, double Steer, double Wheel, double Engine, Vec215 Rider, Vec215 RiderRate,
         double FrontLoad, double Pitch, double Ax, double FrontAirSeconds, Command215 Active, int Next)
@@ -27,6 +35,8 @@ internal sealed class ReducedPlant236
         double FrontGap, double RearGap, Vec215 FrontSide, Vec215 RearSide, Vec215 Vertical, Vec215 FootMoment,
         Vec215 AngularVelocity, double FrontGyro, double RollAcceleration, double YawAcceleration,
         double BootGap, double BootNormal, double BootDissipation, RollDynamics237.RotationalTerms? Coupling);
+    internal sealed record ForceDetails238(double FrontCapacity, double RearCapacity, Vec215 BootForce, Vec215 BootArm,
+        double BootDissipation, double SoilNewtons);
     internal readonly record struct Force(double FxFront, double FyFront, double FxRear, double FyRear, double FrontN,
         double RearN, double RearSlip, double FrontSlipAngle, double RearSlipAngle, double EngineRpm, double ClutchTorque,
         double TyreWatts, double SoilWatts, double DragWatts, double EngineLossWatts, double ClutchWatts,
@@ -36,6 +46,8 @@ internal sealed class ReducedPlant236
         internal double Loss => TyreWatts + SoilWatts + DragWatts + EngineLossWatts + ClutchWatts + BearingWatts;
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public Audit237? Rotation { get; init; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public ForceDetails238? Details238 { get; init; }
     }
     internal readonly record struct Step(State Before, State After, Force Forces, double Seconds);
     private readonly Geometry215 geometry;
@@ -56,6 +68,9 @@ internal sealed class ReducedPlant236
         this.release = release;
         this.p = p;
         this.variant = variant;
+        if (variant is { Load: LoadResponse238.SeparateAxles } &&
+            !(variant.FrontLoadSeconds > 0 && variant.RearLoadSeconds > 0))
+            throw new ArgumentOutOfRangeException(nameof(variant));
         mass = geometry.Base.Mass;
         weight = mass * Gravity;
         a = geometry.Base.FrameFront.X;
@@ -86,7 +101,8 @@ internal sealed class ReducedPlant236
         var rates = RollDynamics237.FromWorld(reduced.Yaw, reduced.Pitch, m.WorldRate);
         return reduced with { RollRate = rates.Roll, YawRate = rates.Yaw,
             Extra = new(rates.Pitch, s.Center.Z, s.Momentum.Z / mass, s.Center.Z - SupportHeight(reduced),
-                variant.Boot ? s.Leg.Extension : 0, variant.Boot ? m.LegRate : 0) };
+                variant.Boot ? s.Leg.Extension : 0, variant.Boot ? m.LegRate : 0)
+            { RearSupport = variant.Load == LoadResponse238.SeparateAxles ? weight - reduced.FrontLoad : null } };
     }
 
     internal State215 Footprint(State state)
@@ -125,6 +141,11 @@ internal sealed class ReducedPlant236
         {
             capsules[i] = parts[i].Project();
             if (parts[i].GroundHard) ground = Math.Min(ground, parts[i].Bottom);
+        }
+        if (variant?.SharedGeometry == true)
+        {
+            var margins = audit.ProjectedClearancePair(capsules);
+            return (margins.Boundary, margins.Outer, ground);
         }
         return (audit.ProjectedClearance(capsules, reuseExact: true), audit.ProjectedOuterClearance(capsules), ground);
     }
@@ -168,7 +189,14 @@ internal sealed class ReducedPlant236
 
     private readonly record struct Derivative(Vec214 Accel, Vec215 RiderAccel, double RollAccel, double YawAccel,
         double Steer, double Front, double Pitch, double Engine, double Wheel, double Ax, double FrontAir, Force Output,
-        double VerticalAccel = 0, double FootAccel = 0);
+        double VerticalAccel = 0, double FootAccel = 0, double? PitchRate = null, double? RearSupport = null);
+
+    private bool DynamicPitch => variant?.Load is LoadResponse238.DynamicPitch or LoadResponse238.DynamicPitchAndHeave;
+    private bool DynamicHeight => variant?.Heave == true || variant?.Load == LoadResponse238.DynamicPitchAndHeave;
+
+    // Instantaneous force substitution only. No state integration uses a reference load.
+    internal Force Probe238(State state, (double Front, double Rear)? referenceLoads = null) =>
+        Evaluate(state, state, .00010, referenceLoads).Output;
 
     private State Integrate(State s, State sample, Derivative f, double dt)
     {
@@ -183,14 +211,14 @@ internal sealed class ReducedPlant236
         };
         if (s.Extra is not { } ext) return next;
         double vertical = ext.VerticalSpeed + dt * f.VerticalAccel;
-        double z = variant?.Heave == true ? ext.Height + (ext.VerticalSpeed + vertical) * .5 * dt : SupportHeight(next) + ext.HeightBias;
+        double z = DynamicHeight ? ext.Height + (ext.VerticalSpeed + vertical) * .5 * dt : SupportHeight(next) + ext.HeightBias;
         double footRate = ext.FootRate + dt * f.FootAccel;
-        return next with { Extra = new((next.Pitch - s.Pitch) / dt, z,
-            variant?.Heave == true ? vertical : (z - ext.Height) / dt, ext.HeightBias,
-            ext.FootExtension + (ext.FootRate + footRate) * .5 * dt, footRate) };
+        return next with { Extra = new(f.PitchRate ?? (next.Pitch - s.Pitch) / dt, z,
+            DynamicHeight ? vertical : (z - ext.Height) / dt, ext.HeightBias,
+            ext.FootExtension + (ext.FootRate + footRate) * .5 * dt, footRate) { RearSupport = f.RearSupport } };
     }
 
-    private Derivative Evaluate(State start, State s, double dt)
+    private Derivative Evaluate(State start, State s, double dt, (double Front, double Rear)? referenceLoads = null)
     {
         var (sin, cos) = Math.SinCos(s.Yaw);
         var forward = new Vec214(cos, sin);
@@ -215,7 +243,19 @@ internal sealed class ReducedPlant236
         double height = Math.Clamp(.542 + riderFraction * (s.Rider.Z - seated.Z), .39, .69);
         double fTarget = Math.Clamp(StaticFront(s.Rider) - height * (mass * s.Ax + drag * u / Math.Sqrt(speed * speed + .25)) / length, 0, weight);
         double fz = Math.Clamp(s.FrontLoad, 0, weight), rz = weight - fz;
-        if (variant?.Heave == true)
+        bool separateAxles = s.Extra?.RearSupport is not null;
+        if (s.Extra?.RearSupport is { } rearSupport)
+        {
+            fz = frontPatch.Gap < 0 ? fz : 0;
+            rz = rearPatch.Gap < 0 ? Math.Clamp(rearSupport, 0, weight) : 0;
+            double sum = fz + rz;
+            if (sum > 0)
+            {
+                fz *= weight / sum;
+                rz = weight - fz;
+            }
+        }
+        if (DynamicPitch || DynamicHeight)
         {
             fz = Normal237(frontPatch);
             rz = Normal237(rearPatch);
@@ -234,18 +274,43 @@ internal sealed class ReducedPlant236
             bootGap = point.Gap;
             bootNormal = bootForce.Z;
             bootLoss = contact.Dissipation * cap;
+            if (variant?.FootFriction is { } friction && friction != BootFriction238.Full)
+            {
+                var horizontal = bootForce - Vec215.Up * bootNormal;
+                var axis = friction == BootFriction238.AlongOnly ? heading : new Vec215(-sin, cos, 0);
+                var retained = friction == BootFriction238.NormalOnly ? default : axis * horizontal.Dot(axis);
+                bootLoss = Math.Max(0, bootLoss + (horizontal - retained).Dot(point.Velocity));
+                bootForce = Vec215.Up * bootNormal + retained;
+            }
             bootArm = point.Arm;
             footJac = link.Derivative.Norm;
             footSpeed = boot.FootRate * footJac;
             footActuator = 460 * (start.Active.LeftFoot - boot.FootExtension) - 88 * footSpeed;
         }
-        if (variant is { Boot: true, Heave: false } && bootNormal > 0)
+        if (DynamicPitch && !DynamicHeight && fz + rz > 0)
+        {
+            // Make the geometric compression ratio carry the vertical load of the
+            // algebraic carrier, after accounting for the genuine external boot reaction.
+            fz *= Math.Max(0, weight - bootNormal) / (fz + rz);
+            rz = Math.Max(0, weight - bootNormal - fz);
+        }
+        if (variant is { Boot: true, Heave: false } && !DynamicPitch && bootNormal > 0)
         {
             double remaining = Math.Max(0, weight - bootNormal);
             double frontShare = (bootArm - rearPatch.Arm).Dot(heading) / length;
-            fz = Math.Clamp(fz - bootNormal * frontShare, 0, remaining);
-            rz = remaining - fz;
+            if (separateAxles && (frontPatch.Gap >= 0 || rearPatch.Gap >= 0))
+            {
+                fz = frontPatch.Gap < 0 ? remaining : 0;
+                rz = rearPatch.Gap < 0 ? remaining : 0;
+            }
+            else
+            {
+                fz = Math.Clamp(fz - bootNormal * frontShare, 0, remaining);
+                rz = remaining - fz;
+            }
         }
+        if (referenceLoads is { } measured)
+            (fz, rz) = measured;
         double frontScale = HandlingContact.Scale(frontSpeed, .115, p.Friction * Gravity);
         double rearScale = HandlingContact.Scale(rearSpeed, .104, p.Friction * Gravity);
         double fCap = Capacity(fz, weight * b / length), rCap = Capacity(rz, weight * a / length);
@@ -281,12 +346,29 @@ internal sealed class ReducedPlant236
         double pitchTarget = (weight - 2 * fTarget) / (VerticalStiffness * length) - (weight - 2 * StaticFront(s.Rider)) /
             (VerticalStiffness * length);
         double nextPitch = Relax(start.Pitch, pitchTarget, dt, p.PitchTimeSeconds);
+        double? pitchRate = null;
+        double pitchAcceleration = 0;
+        if (DynamicPitch && start.Extra is { } pitchStart && s.Extra is { } pitchSample)
+        {
+            var pitchAxis = heading.Cross(Vec215.Up);
+            double frontLever = frontPatch.Arm.Cross(Vec215.Up).Dot(pitchAxis);
+            double rearLever = rearPatch.Arm.Cross(Vec215.Up).Dot(pitchAxis);
+            double contactLeverSquared = (fz > 0 ? frontLever * frontLever : 0) + (rz > 0 ? rearLever * rearLever : 0);
+            // Midpoint compliance linearization. This adds no target torque or artificial support.
+            double implicitInertia = geometry.Central.Y + geometry.Base.ReducedMass *
+                (s.Rider.X * s.Rider.X + s.Rider.Z * s.Rider.Z) +
+                contactLeverSquared * (750 * dt + .25 * VerticalStiffness * dt * dt);
+            pitchAcceleration = moment.Dot(pitchAxis) / implicitInertia;
+            pitchRate = pitchStart.PitchRate + dt * pitchAcceleration;
+            nextPitch = start.Pitch + dt * pitchSample.PitchRate;
+        }
         double rollAccel = rollTorque / (Geometry215.RollInertia + geometry.Base.ReducedMass * s.Rider.Z * s.Rider.Z);
         double yawAccel = yawMoment / geometry.Base.YawCentral;
         RollDynamics237.RotationalTerms? terms = null;
         if (variant?.Coupled == true && s.Extra is { } reduced)
         {
-            double pitchAccel = ((pitchTarget - s.Pitch) / p.PitchTimeSeconds - reduced.PitchRate) / p.PitchTimeSeconds;
+            double pitchAccel = DynamicPitch ? pitchAcceleration :
+                ((pitchTarget - s.Pitch) / p.PitchTimeSeconds - reduced.PitchRate) / p.PitchTimeSeconds;
             terms = RollDynamics237.Coupled(geometry, shell, kinematics, s.YawRate, s.RollRate, reduced.PitchRate,
                 pitchAccel, s.Wheel, s.Engine, (mapping.EndRim - start.Wheel) / dt,
                 (mapping.EndEngine - start.Engine) / dt, riderAccel, moment, p.RollDamping,
@@ -310,8 +392,10 @@ internal sealed class ReducedPlant236
                     frontPatch.Gap, rearPatch.Gap, frontPatch.Arm.Cross(frontPatch.Side * fyF),
                     rearPatch.Arm.Cross(rearPatch.Side * fyR), frontPatch.Arm.Cross(Vec215.Up * fz) + rearPatch.Arm.Cross(Vec215.Up * rz),
                     footMoment, wWorld, 0, rollAccel, yawAccel, bootGap, bootNormal, bootLoss, terms) };
+        if (variant is { Diagnostics238: true })
+            o = o with { Details238 = new(fCap, rCap, bootForce, bootArm, bootLoss, -soil) };
         double vertical = 0, legAcceleration = 0;
-        if (variant?.Heave == true)
+        if (DynamicHeight)
         {
             int contacts = (frontPatch.Gap < 0 ? 1 : 0) + (rearPatch.Gap < 0 ? 1 : 0);
             double denominator = 1 + contacts * (750 * dt + .25 * VerticalStiffness * dt * dt) / mass;
@@ -327,11 +411,15 @@ internal sealed class ReducedPlant236
             double inertia = Math.Max(.05, link.Inertia) + .25 * dt * dt * implicitStiffness + 44 * dt * footJac * footJac;
             legAcceleration = (footActuator * footJac * scale + joint - stop) / inertia;
         }
-        return new(accel, riderAccel, rollAccel, yawAccel, steer,
-            variant?.Heave == true ? fz : Relax(start.FrontLoad, fTarget, dt, p.LoadTimeSeconds),
+        double front = DynamicPitch || DynamicHeight ? fz : Relax(start.FrontLoad, fTarget, dt,
+            variant is { Load: LoadResponse238.SeparateAxles } axles ? axles.FrontLoadSeconds : p.LoadTimeSeconds);
+        double? rear = start.Extra?.RearSupport is { } priorRear
+            ? Relax(priorRear, weight - fTarget, dt, variant!.RearLoadSeconds) : null;
+        bool frontAir = DynamicPitch || separateAxles ? fz == 0 : fTarget <= 0 && fz < .035 * weight;
+        return new(accel, riderAccel, rollAccel, yawAccel, steer, front,
             nextPitch, mapping.EndEngine, mapping.EndRim,
-            Relax(start.Ax, ax, dt, .023), fTarget <= 0 && fz < .035 * weight ? start.FrontAirSeconds + dt : 0, o,
-            vertical, legAcceleration);
+            Relax(start.Ax, ax, dt, .023), frontAir ? start.FrontAirSeconds + dt : 0, o,
+            vertical, legAcceleration, pitchRate, rear);
     }
 
     private static double Normal237(Patch215 contact) => contact.Gap >= 0 ? 0 :

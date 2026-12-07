@@ -11,7 +11,11 @@ internal static partial class Study191
         double PlantWall, double GeometryWall, double Wall,
         long Allocated, int Steps, int Sweeps, int Reviews, double P50Ms, double P95Ms, double MaximumMs);
     private sealed record EnergyR236(double Engine = 0, double Rider = 0, double Tyres = 0, double Soil = 0, double Drag = 0,
-        double EngineLoss = 0, double Clutch = 0, double Bearing = 0, double KineticChange = 0);
+        double EngineLoss = 0, double Clutch = 0, double Bearing = 0, double KineticChange = 0)
+    {
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+        public double Boot238 { get; init; }
+    }
     private sealed record ReducedRun236(ReducedPlant236.State Initial, ReducedPlant236.State End, double Station, string Stop,
         double MinimumBoundary, double MinimumGround, Motion236[] Motion, Activation215[] Commands,
         Cost236 Cost, string Digest, ReducedPlant236.Force? FinalForces, EnergyR236 Energy);
@@ -221,12 +225,16 @@ internal static partial class Study191
                 f.Curvature, f.FrontN, f.RearN, f.RearSlip, f.FxFront, f.FyFront, f.FxRear, f.FyRear, f.EngineRpm,
                 next.Wheel, f.TyreWatts, f.Loss, step.Seconds)
             { YawRate = next.YawRate, RearSlipAngle = f.RearSlipAngle, FrontSlipAngle = f.FrontSlipAngle,
-                BootNormal = f.Rotation?.BootNormal ?? 0 });
+                BootNormal = f.Rotation?.BootNormal ?? 0,
+                Detail238 = f.Details238 is { } details ? new(details.FrontCapacity, details.RearCapacity, details.BootForce,
+                    details.BootArm, details.BootDissipation, details.SoilNewtons, f.EnginePower, f.EngineLossWatts,
+                    f.ClutchWatts, f.BearingWatts, f.DragWatts, f.RiderForce, f.RiderPower) : null });
             double dtAccepted = step.Seconds;
             energy = new(energy.Engine + f.EnginePower * dtAccepted, energy.Rider + f.RiderPower * dtAccepted,
                 energy.Tyres + f.TyreWatts * dtAccepted, energy.Soil + f.SoilWatts * dtAccepted,
                 energy.Drag + f.DragWatts * dtAccepted, energy.EngineLoss + f.EngineLossWatts * dtAccepted,
-                energy.Clutch + f.ClutchWatts * dtAccepted, energy.Bearing + f.BearingWatts * dtAccepted);
+                energy.Clutch + f.ClutchWatts * dtAccepted, energy.Bearing + f.BearingWatts * dtAccepted)
+            { Boot238 = energy.Boot238 + (f.Rotation?.BootDissipation ?? 0) * dtAccepted };
             digest.Add(next);
             last = clear;
             envelope = (Math.Min(envelope.Boundary, boundary), Math.Min(envelope.Outer, outer), Math.Min(envelope.Ground, ground));
