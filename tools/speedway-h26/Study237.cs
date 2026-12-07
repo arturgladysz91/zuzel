@@ -18,11 +18,12 @@ internal static partial class Study191
         switch (arguments.FirstOrDefault())
         {
             case "exit": Exit237(lab, output); break;
+            case "reaction-front": ReactionFront237(lab, output); break;
             case "mechanics": Mechanics237(lab, output); break;
             case "rotation" when arguments.Length == 2: Rotation237(lab, output, arguments[1]); break;
             case "cost" when arguments.Length == 2: RotationCost237(lab, output, arguments[1]); break;
             case "settled" when arguments.Length == 2: Settled237(lab, output, arguments[1]); break;
-            default: throw new ArgumentException("Expected exit, mechanics, rotation, cost or settled. Rotation and cost need the mechanics directory. Settled needs the A-0 tape.");
+            default: throw new ArgumentException("Expected exit, reaction-front, mechanics, rotation, cost or settled. Rotation and cost need the mechanics directory. Settled needs the A-0 tape.");
         }
     }
 

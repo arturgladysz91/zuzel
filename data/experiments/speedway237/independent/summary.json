@@ -1,0 +1,211 @@
+{
+  "MechanicalParity": {
+    "ExactC": 25,
+    "ReducedVariants": 525,
+    "RotationalAblations": 35,
+    "BootMeshes": 9
+  },
+  "EqualWorkload": {
+    "Host": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "Runtime": ".NET 8.0.26",
+    "Workloads": [
+      {
+        "Case": "coast-equilibrium",
+        "AcceptedSeconds": 0.6,
+        "Repetitions": 24,
+        "Measurements": {
+          "C": {
+            "TotalCpu": 4.953125,
+            "Allocated": 1926673104,
+            "Wall": 5.0006707
+          },
+          "R0": {
+            "TotalCpu": 1.15625,
+            "Allocated": 20048064,
+            "PlantWall": 0.0045592,
+            "GeometryWall": 1.115689
+          },
+          "R2": {
+            "TotalCpu": 1.1875,
+            "Allocated": 21591744,
+            "PlantWall": 0.0069437,
+            "GeometryWall": 1.1447644
+          },
+          "R2-boot": {
+            "TotalCpu": 1.140625,
+            "Allocated": 22467264,
+            "PlantWall": 0.0071886,
+            "GeometryWall": 1.1111337
+          }
+        }
+      },
+      {
+        "Case": "straight-equilibrium",
+        "AcceptedSeconds": 0.6,
+        "Repetitions": 6,
+        "Measurements": {
+          "C": {
+            "TotalCpu": 1.09375,
+            "Allocated": 377451064,
+            "Wall": 1.093702
+          },
+          "R0": {
+            "TotalCpu": 0.28125,
+            "Allocated": 5012016,
+            "PlantWall": 0.0011194,
+            "GeometryWall": 0.2776147
+          },
+          "R2": {
+            "TotalCpu": 0.296875,
+            "Allocated": 5397936,
+            "PlantWall": 0.0015211,
+            "GeometryWall": 0.27769
+          },
+          "R2-boot": {
+            "TotalCpu": 0.28125,
+            "Allocated": 5616816,
+            "PlantWall": 0.0020109,
+            "GeometryWall": 0.2774921
+          }
+        }
+      },
+      {
+        "Case": "standing-full-launch",
+        "AcceptedSeconds": 1.8,
+        "Repetitions": 6,
+        "Measurements": {
+          "C": {
+            "TotalCpu": 4.5625,
+            "Allocated": 1440288040,
+            "Wall": 4.5692072
+          },
+          "R0": {
+            "TotalCpu": 0.90625,
+            "Allocated": 15365616,
+            "PlantWall": 0.0032957,
+            "GeometryWall": 0.8827467
+          },
+          "R2": {
+            "TotalCpu": 0.90625,
+            "Allocated": 16523376,
+            "PlantWall": 0.004336,
+            "GeometryWall": 0.8794611
+          },
+          "R2-boot": {
+            "TotalCpu": 0.890625,
+            "Allocated": 17180016,
+            "PlantWall": 0.0052168,
+            "GeometryWall": 0.8796735
+          }
+        }
+      },
+      {
+        "Case": "positive-steer-pair",
+        "AcceptedSeconds": 0.5,
+        "Repetitions": 6,
+        "Measurements": {
+          "C": {
+            "TotalCpu": 0.53125,
+            "Allocated": 387554856,
+            "Wall": 0.5473762
+          },
+          "R0": {
+            "TotalCpu": 0.0625,
+            "Allocated": 4259856,
+            "PlantWall": 0.0008556,
+            "GeometryWall": 0.0610597
+          },
+          "R2": {
+            "TotalCpu": 0.0625,
+            "Allocated": 4581456,
+            "PlantWall": 0.0011803,
+            "GeometryWall": 0.0610014
+          },
+          "R2-boot": {
+            "TotalCpu": 0.0625,
+            "Allocated": 4763856,
+            "PlantWall": 0.0014102,
+            "GeometryWall": 0.0611806
+          }
+        }
+      },
+      {
+        "Case": "established-powered-slide",
+        "AcceptedSeconds": 0.4,
+        "Repetitions": 6,
+        "Measurements": {
+          "C": {
+            "TotalCpu": 0.40625,
+            "Allocated": 179801472,
+            "Wall": 0.4094849
+          },
+          "R0": {
+            "TotalCpu": 0.109375,
+            "Allocated": 3507696,
+            "PlantWall": 0.0007034,
+            "GeometryWall": 0.1184899
+          },
+          "R2": {
+            "TotalCpu": 0.125,
+            "Allocated": 3764976,
+            "PlantWall": 0.0009688,
+            "GeometryWall": 0.1182955
+          },
+          "R2-boot": {
+            "TotalCpu": 0.125,
+            "Allocated": 3910896,
+            "PlantWall": 0.0012034,
+            "GeometryWall": 0.1183724
+          }
+        }
+      }
+    ]
+  },
+  "ReactionFront": [
+    {
+      "Case": "B-root-2-08",
+      "Reviews": 25,
+      "Blocked": 1,
+      "MatchedArchivedSteps": 526,
+      "FirstBlockedStation": 598.2817798884006
+    },
+    {
+      "Case": "C-30",
+      "Reviews": 31,
+      "Blocked": 1,
+      "MatchedArchivedSteps": 996,
+      "FirstBlockedStation": 609.9097491533847
+    },
+    {
+      "Case": "D-54",
+      "Reviews": 73,
+      "Blocked": 1,
+      "MatchedArchivedSteps": 2161,
+      "FirstBlockedStation": 667.7838264778271
+    },
+    {
+      "Case": "A-0",
+      "Reviews": 173,
+      "Blocked": 0,
+      "MatchedArchivedSteps": 4387,
+      "FirstBlockedStation": null
+    },
+    {
+      "Case": "settled-27",
+      "Reviews": 169,
+      "Blocked": 0,
+      "MatchedArchivedSteps": 4516,
+      "FirstBlockedStation": null
+    }
+  ],
+  "Regression": {
+    "Model": {
+      "Passed": 74,
+      "Failed": 10
+    },
+    "NativeControl": {
+      "Passed": 20
+    },
+    "NativeReducedQualification": false
+  }
+}
