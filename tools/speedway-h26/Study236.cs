@@ -106,6 +106,7 @@ internal static partial class Study191
         }, true);
     }
 
+    private sealed record Posture239(double Pitch, double PitchRate, double Height, double HeaveRate, Vec215 Rider, Vec215 RiderRate, double Ground, double SweepGround);
     private sealed record MotionDetail238(double FrontCapacity, double RearCapacity, Vec215 BootForce, Vec215 BootArm,
         double BootDissipation, double SoilNewtons, double EnginePower, double Pumping, double Clutch, double Bearing,
         double Resistance, Vec215 RiderForce, double RiderPower);
@@ -116,6 +117,8 @@ internal static partial class Study191
         double Curvature, double FrontNormal, double RearNormal, double RearSlip, double FrontFx, double FrontFy,
         double RearFx, double RearFy, double Rpm, double RearOmega, double TyreWatts, double LossWatts, double Step)
     {
+        public Posture239? Attitude239 { get; init; }
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
         public double YawRate { get; init; }
         public double RearSlipAngle { get; init; }
         public double FrontSlipAngle { get; init; }

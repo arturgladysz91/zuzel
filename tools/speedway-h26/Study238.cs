@@ -116,7 +116,7 @@ internal static partial class Study191
     private static void CheckReduced238(Lab38 lab, ReducedPlant236 plant, ReducedRun236 run, double station,
         double mesh, double until, double? finish, double? review = null)
     {
-        var replay = RunReduced236(lab, plant, run.Initial, station, run.Commands, mesh, until, finish, review);
+        var replay = RunReduced236(lab, plant, run.Initial, station, run.Commands, mesh, until, finish, review, posture239: run.Motion.Any(x => x.Attitude239 is not null));
         if (replay.Digest != run.Digest || replay.End != run.End || replay.MinimumBoundary != run.MinimumBoundary ||
             replay.MinimumGround != run.MinimumGround || !replay.Motion.SequenceEqual(run.Motion))
             throw new InvalidDataException("Study 238 reduced command-only replay drift.");

@@ -140,7 +140,7 @@ internal static partial class Study191
 
     private static ReducedRun236 RunReduced236(Lab38 lab, ReducedPlant236 plant,
         ReducedPlant236.State initial, double station, Activation215[] tape, double mesh, double limit, double? finish,
-        double? anchor = null, ReducedController236? control = null)
+        double? anchor = null, ReducedController236? control = null, Action<RejectedStep239>? rejected = null, bool posture239 = false)
     {
         long wall = Stopwatch.GetTimestamp(), allocations = GC.GetAllocatedBytesForCurrentThread(), enteredCpu = ThreadTicks43();
         var list = new List<Motion236>();
@@ -207,13 +207,15 @@ internal static partial class Study191
             var clear = plant.Clearance(lab.Track, H36Footprint, next);
             double boundary = RacingLineGeometry.SweptClearanceLowerBound(last.Boundary, clear.Boundary, travel.Boundary);
             double outer = RacingLineGeometry.SweptClearanceLowerBound(last.Outer, clear.Outer, travel.Boundary);
-            double ground = RacingLineGeometry.SweptClearanceLowerBound(last.Ground, clear.Ground, travel.Ground);
+            double ground = plant.UsesGroundSweep239 ? plant.SweptGround239(step, last.Ground, clear.Ground) :
+                RacingLineGeometry.SweptClearanceLowerBound(last.Ground, clear.Ground, travel.Ground);
             sweeps++;
             geometryCpu += ThreadTicks43() - start;
             geometryWall += Stopwatch.GetTimestamp() - subWall;
             if (ground <= 0 || boundary < .50)
             {
                 stop = ground <= 0 ? "R swept hard-part ground" : "R swept boundary clearance";
+                rejected?.Invoke(new(step, station, last, clear, ground, boundary, travel.Ground));
                 break;
             }
             station += Frame.UnwrapDelta(prev.ReferenceMeters, newRoad.ReferenceMeters);
@@ -226,6 +228,8 @@ internal static partial class Study191
                 next.Wheel, f.TyreWatts, f.Loss, step.Seconds)
             { YawRate = next.YawRate, RearSlipAngle = f.RearSlipAngle, FrontSlipAngle = f.FrontSlipAngle,
                 BootNormal = f.Rotation?.BootNormal ?? 0,
+                Attitude239 = posture239 ? new(next.Pitch, next.Extra?.PitchRate ?? 0, afterFrame.Center.Z,
+                    next.Extra?.VerticalSpeed ?? 0, next.Rider, next.RiderRate, clear.Ground, ground) : null,
                 Detail238 = f.Details238 is { } details ? new(details.FrontCapacity, details.RearCapacity, details.BootForce,
                     details.BootArm, details.BootDissipation, details.SoilNewtons, f.EnginePower, f.EngineLossWatts,
                     f.ClutchWatts, f.BearingWatts, f.DragWatts, f.RiderForce, f.RiderPower) : null });
