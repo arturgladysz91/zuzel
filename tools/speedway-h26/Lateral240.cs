@@ -1,0 +1,229 @@
+using SharedWorldSpeedway;
+using StateR = SpeedwayHandling.ReducedPlant236.State;
+using ForceR = SpeedwayHandling.ReducedPlant236.Force;
+
+namespace SpeedwayHandling;
+
+internal static partial class Study191
+{
+    private enum LateralMode240 { Fixed, Contact, Viability }
+    private sealed record Policy240(Tune239 Tune, LateralMode240 Mode, double InwardLimit,
+        bool Atlas, double PreviewCost, double MoveWide, double BrakeRate, double Slide, int Proposals = 7, double LaunchCeiling = 0);
+    private sealed record AtlasCell240(double Speed, double Ay, double Roll, double RiderY, double Beta,
+        double FrontFraction, double Ground);
+    private sealed record Decision240(double Time, double Station, double RawAy, double DesiredAy, double ActualAy,
+        double LeanGoal, double Roll, double RollRate, Vec215 Angular, double Yaw, double VelocityHeading,
+        double RiderY, double FootNormal, double FrontN, double RearN, double FrontUtilization, double RearUtilization,
+        double Ground, double Outer, double Outward, double DemandLimit, double PredictedAy, double PredictedOutward,
+        double TargetKph, double LineFraction, int QueueLength, Activation215[] Pending, Command215 Active, Command215 Request);
+
+    private static double AtlasLean240(AtlasCell240[] atlas, double speed, double ay, StateR s, ForceR? f)
+    {
+        if (ay <= 0) return -Math.Atan2(ay, Gravity216);
+        double totalLoad = f is { } force ? force.FrontN + force.RearN : 0;
+        double front = totalLoad > 1 ? f!.Value.FrontN / totalLoad : .44;
+        double beta = Difference38(Math.Atan2(s.Velocity.Y, s.Velocity.X), s.Yaw);
+        var closest = atlas.OrderBy(c => Math.Abs(c.Ay - ay) + .21 * Math.Abs(c.Speed - speed)).Take(4);
+        double weighted = 0, sum = 0;
+        foreach (var c in closest)
+        {
+            double w = 1 / (.35 + Math.Abs(c.Ay - ay) + .21 * Math.Abs(c.Speed - speed));
+            double residual = c.Roll + Math.Atan2(c.Ay, Gravity216) + 1.15 * (s.Rider.Y - c.RiderY) +
+                .13 * (beta - c.Beta) - .08 * (front - c.FrontFraction);
+            weighted += w * residual;
+            sum += w;
+        }
+        // Positive roll moment from external boot contact supports a little more inward lean.
+        var footMoment = f?.Rotation?.FootMoment ?? default;
+        var forward = new Vec215(Math.Cos(s.Yaw), Math.Sin(s.Yaw), 0);
+        double supportTrim = -footMoment.Dot(forward) / Math.Max(480, totalLoad * .51);
+        return -Math.Atan2(ay, Gravity216) + Math.Clamp(weighted / Math.Max(1e-8, sum) + supportTrim, -.09, .09);
+    }
+
+    private static Command215 Drive240(ReducedPlant236 model, double mass, Policy240 p, AtlasCell240[] atlas,
+        StateR s, double station, RoadPoint road, ForceR? prior, Activation215[] tape, List<Decision240>? log)
+    {
+        var t = p.Tune;
+        if (p.Mode == LateralMode240.Fixed && !p.Atlas && p.PreviewCost == 0 && p.MoveWide == 0 && p.BrakeRate == 0 && p.Slide == 0)
+        {
+            double raw = 0, want = 0, referenceLean = 0;
+            var cmd = Command239(model, t, s, station, road, prior, tape, p.InwardLimit,
+                (a, b, c) => (raw, want, referenceLean) = (a, b, c));
+            if (p.LaunchCeiling > 0) cmd = cmd with { Bike = cmd.Bike with { Drive = (float)Math.Min(cmd.Bike.Drive, LaunchLimit()) } };
+            Log(raw, want, referenceLean, p.InwardLimit, 0, 0, 0, t.Line, cmd);
+            return cmd;
+        }
+
+        double speed = s.Velocity.Norm;
+        var pos = Frame.PhysicalPosition(road);
+        double vHeading = speed > .6 ? Math.Atan2(s.Velocity.Y, s.Velocity.X) : s.Yaw;
+        double headingError = Difference38(road.Heading, vHeading);
+        double look = Math.Max(8, t.LeadMeters + .30 * (speed - 16));
+        double HeadingK(double reference, double span) =>
+            Difference38(Frame.RoadAt(reference + span, road.OffsetMeters).Heading,
+                Frame.RoadAt(reference - span, road.OffsetMeters).Heading) / (2 * span);
+        double curv = HeadingK(road.ReferenceMeters + .25 * look, .48 * look);
+        double roadCurv = Math.Max(0, HeadingK(road.ReferenceMeters, 5));
+        double upcoming = 0;
+        double cornerMeters = 105;
+        for (int d = 0; d <= 102; d += 3)
+        {
+            double k = Math.Max(0, HeadingK(road.ReferenceMeters + d, 4));
+            if (d <= 1.75 * look) upcoming = Math.Max(upcoming, k);
+            if (k >= .014 && cornerMeters == 105) cornerMeters = d;
+        }
+        double curveBlend = Smooth37((upcoming - .0015) / .017);
+        double straightFrac = Math.Clamp(t.Line + p.MoveWide, .33, .85);
+        double targetFraction = straightFrac + (t.Line - straightFrac) * Smooth37((upcoming - .007) / .024);
+        double lateral = pos.InnerMeters - pos.WidthMeters * targetFraction;
+        double outward = s.Velocity.Dot(new Vec214(Math.Sin(road.Heading), -Math.Cos(road.Heading)));
+        double steerCurve = curv + 1.80 * headingError / look + 2.2 * lateral / (look * look);
+        double rawAy = speed * speed * steerCurve;
+        var delayed = Forecast240(model, s, tape, ReactionSeconds216, out var delayedForce);
+        if (!double.IsFinite(delayed.Roll))
+            return Command238(s.Active.Bike.SteeringRadians, 0, new(.10, 0, -.02), 0);
+
+        double forceLimit = p.InwardLimit;
+        if (p.Mode != LateralMode240.Fixed && delayedForce.Details238 is { } capacities)
+        {
+            double remainingRear = Math.Sqrt(Math.Max(0, capacities.RearCapacity * capacities.RearCapacity -
+                delayedForce.FxRear * delayedForce.FxRear));
+            forceLimit = Math.Min(forceLimit, (capacities.FrontCapacity + remainingRear + capacities.BootForce.Plane.Norm) / mass);
+            if (p.Mode == LateralMode240.Viability && rawAy > 0)
+            {
+                var negativeRoll = Math.Min(delayed.Roll, 0);
+                double baseline = model.Ground239(H36Footprint, delayed);
+                double more = model.Ground239(H36Footprint, delayed with { Roll = negativeRoll - .08 });
+                double slope = Math.Max(.14, (baseline - more) / .08);
+                double predicted = Math.Max(0, -(delayed.RollRate + .12) * .10);
+                double room = Math.Clamp(-negativeRoll + (baseline - .024) / slope - predicted, .38, .94);
+                double groundLimit = Gravity216 * Math.Tan(room) * .98;
+                // Keep authority to arrest measured outward transport when the tyre reserve is available.
+                forceLimit = Math.Min(forceLimit, Math.Max(5.3, groundLimit));
+            }
+        }
+        double desiredAy = Math.Clamp(rawAy, -4.4, Math.Max(2, forceLimit));
+        double speedTarget = (t.StraightKph + (t.CornerKph - t.StraightKph) * curveBlend) / 3.6;
+        if (p.BrakeRate > 0)
+        {
+            double corner = t.CornerKph / 3.6, straight = t.StraightKph / 3.6;
+            speedTarget = Math.Min(straight, Math.Sqrt(corner * corner + 2 * p.BrakeRate * Math.Max(cornerMeters - 7, 0)));
+            if (roadCurv > .013) speedTarget = Math.Min(speedTarget, corner);
+        }
+        var target = new Vec215(.035 + .045 * Smooth37((speed - speedTarget) / 4),
+            t.Posture * Math.Tanh(desiredAy / 4), -.018);
+        double lean = p.Atlas ? AtlasLean240(atlas, speed, desiredAy, delayed, delayedForce) * t.LeanScale :
+            -t.LeanScale * Math.Atan2(desiredAy, Gravity216) + .75 * target.Y;
+        var result = Search();
+        Log(rawAy, desiredAy, lean, forceLimit, result.Ay, result.Outward, speedTarget * 3.6, targetFraction, result.Command);
+        return result.Command;
+
+        (Command215 Command, double Ay, double Outward) Search()
+        {
+            double rollGoal = Math.Clamp(t.RollGain * (lean - delayed.Roll) - t.Damping * delayed.RollRate, -22, 22);
+            double accelerationGoal = Math.Clamp(1.7 * (speedTarget - delayed.Velocity.Norm), -3.4, 4.1);
+            double maximumDrive = LaunchLimit();
+            double gas = speed < 4 ? Math.Min(.70, .44 + .07 * speed) : Math.Clamp(
+                .38 + .20 * accelerationGoal - .05 * (prior?.Tangent ?? 0), 0, 1);
+            gas = Math.Min(gas, maximumDrive);
+            if (speed < 2)
+                return (Command238(Math.Clamp(.7 * headingError + 1.1 * delayed.Roll + .27 * delayed.RollRate, -.14, .14),
+                    gas, target, 0), 0, outward);
+            double goalSlide = p.Slide * Smooth37((roadCurv - .014) / .016) * Smooth37((speed - 13) / 5);
+            double foot = t.Foot * Smooth37((Math.Abs(lean) - .22) / .22);
+            double maxChange = Math.Min(.28, t.SteeringHorizon * Steering217.SteeringRateRadiansPerSecond);
+            double lo = Math.Max(-Steering217.MaximumSteeringRadians, delayed.Steer - maxChange);
+            double hi = Math.Min(Steering217.MaximumSteeringRadians, delayed.Steer + maxChange);
+            double bestCost = double.PositiveInfinity;
+            var best = Command238(delayed.Steer, gas, target, foot);
+            double bestAy = 0, bestOut = outward;
+            double clearance = model.Ground239(H36Footprint, delayed);
+            double delayedSpeed = delayed.Velocity.Norm;
+            double delayHeading = Math.Atan2(delayed.Velocity.Y, delayed.Velocity.X);
+            var drives = new[] { gas, Math.Max(0, gas - .25), Math.Min(1, gas + .25), goalSlide > .001 ? 1 : gas }.Select(x => Math.Min(x, maximumDrive)).Distinct();
+            foreach (double drive in drives)
+            {
+                double lower = lo, upper = hi;
+                for (int i = 0; i < p.Proposals; i++)
+                {
+                    double steer = i == 0 ? delayed.Steer : i == 1 ? lo : i == 2 ? hi : .5 * (lower + upper);
+                    var command = Command238(steer, drive, target, foot);
+                    var end = Forecast240(model, delayed with { Active = command }, [], t.SteeringHorizon, out var f);
+                    if (!double.IsFinite(end.Roll)) continue;
+                    double seconds = t.SteeringHorizon;
+                    double induced = (end.RollRate - delayed.RollRate) / seconds;
+                    double g = model.Ground239(H36Footprint, end);
+                    double nextGround = Math.Min(g, g + (g - clearance) * Cadence38 / seconds);
+                    double hazard = Math.Max(0, .034 - nextGround) / .034;
+                    double achieved = (end.Velocity.Norm - delayedSpeed) / seconds;
+                    double dir = Math.Atan2(end.Velocity.Y, end.Velocity.X);
+                    double averageAy = Difference38(dir, delayHeading) / seconds * delayedSpeed;
+                    double futureK = Math.Max(0, roadCurv);
+                    double roadHeading = road.Heading + futureK * speed * (seconds + ReactionSeconds216);
+                    double endOut = end.Velocity.Dot(new Vec214(Math.Sin(roadHeading), -Math.Cos(roadHeading)));
+                    double predictedRoom = pos.OuterMeters - 1.05 - (seconds + ReactionSeconds216) * Math.Max(outward, 0) -
+                        Math.Pow(Math.Max(0, endOut), 2) / Math.Max(6, desiredAy * 1.47);
+                    double match = (induced - rollGoal) / 9;
+                    double speedError = (achieved - accelerationGoal) / 3.2;
+                    double slip = Math.Max(0, Math.Abs(f.RearSlip) - .16 - .25 * goalSlide) / .26;
+                    double change = (steer - delayed.Steer) / .22;
+                    double lateralCost = Math.Pow((averageAy - desiredAy) / 6, 2) +
+                        .35 * Math.Pow((endOut - .20 * -lateral) / 2.2, 2) +
+                        2 * Math.Pow(Math.Max(0, .55 - predictedRoom), 2) +
+                        .08 * Math.Pow(end.RollRate, 2) - .06 * achieved;
+                    double powered = goalSlide * (1.3 * Math.Pow((Math.Abs(f.RearSlip) - .15) / .18, 2) - .40 * drive);
+                    double value = match * match + .38 * speedError * speedError + .08 * slip * slip +
+                        .07 * change * change + 8 * hazard * hazard + p.PreviewCost * lateralCost + powered;
+                    if (double.IsFinite(value) && value < bestCost)
+                        (bestCost, best, bestAy, bestOut) = (value, command, averageAy, endOut);
+                    if (i >= 3)
+                    {
+                        if (induced > rollGoal) upper = steer; else lower = steer;
+                    }
+                }
+            }
+            return (best, bestAy, bestOut);
+        }
+
+        double LaunchLimit() => p.LaunchCeiling <= 0 ? 1 : p.LaunchCeiling + (1 - p.LaunchCeiling) *
+            Smooth37((s.Velocity.Norm - 5) / 4);
+
+        void Log(double raw, double requested, double leanRef, double limit, double predicted, double nextOut, double speedRef,
+            double fraction, Command215 command)
+        {
+            if (log is null) return;
+            var physical = Frame.PhysicalPosition(road);
+            var f = prior.GetValueOrDefault();
+            var cap = f.Details238;
+            static double Use(double x, double y, double k) => k > 0 ? Math.Sqrt(x * x + y * y) / k : 0;
+            var v = s.Velocity;
+            var pending = tape.Skip(s.Next).ToArray();
+            log.Add(new(s.Time, station, raw, requested, f.Curvature * v.Dot(v), leanRef, s.Roll, s.RollRate, model.Angular239(s),
+                s.Yaw, Math.Atan2(v.Y, v.X), s.Rider.Y, f.Rotation?.BootNormal ?? 0,
+                f.FrontN, f.RearN, Use(f.FxFront, f.FyFront, cap?.FrontCapacity ?? 0), Use(f.FxRear, f.FyRear, cap?.RearCapacity ?? 0),
+                model.Ground239(H36Footprint, s), physical.OuterMeters,
+                v.Dot(new Vec214(Math.Sin(road.Heading), -Math.Cos(road.Heading))), limit, predicted, nextOut,
+                speedRef, fraction, tape.Length, pending, s.Active, command));
+        }
+    }
+
+    internal static StateR Forecast240(ReducedPlant236 model, StateR s, Activation215[] tape, double duration, out ForceR last)
+    {
+        last = default;
+        double end = s.Time + duration;
+        while (s.Time < end - 1e-10)
+        {
+            ReducedPlant236.Step step;
+            try { step = model.Advance(s, tape, Math.Min(.018, end - s.Time)); }
+            catch (InvalidOperationException e) when (e.Message == "thin-ring geometry envelope")
+            {
+                return s with { Roll = double.NaN };
+            }
+            s = step.After;
+            last = step.Forces;
+            if (!double.IsFinite(s.Roll + s.Velocity.Norm) || Math.Abs(s.Roll) > 1.15 || Math.Abs(s.Pitch) > .65)
+                return s with { Roll = double.NaN };
+        }
+        return s;
+    }
+}

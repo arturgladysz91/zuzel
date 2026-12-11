@@ -7,9 +7,14 @@ internal static partial class Study191
 {
     private sealed record Feedback236(double InwardReserve, double Preview, double LineFraction, double LeanGain,
         double RateGain, double MaximumDrive, double LateralResponse, double AccelLead);
+    private sealed record Latency240(double P50, double P95, double P99, double Maximum, int Misses, int Decisions);
     private sealed record Cost236(double PlantCpu, double GeometryCpu, double ControllerCpu, double TotalCpu,
         double PlantWall, double GeometryWall, double Wall,
-        long Allocated, int Steps, int Sweeps, int Reviews, double P50Ms, double P95Ms, double MaximumMs);
+        long Allocated, int Steps, int Sweeps, int Reviews, double P50Ms, double P95Ms, double MaximumMs)
+    {
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        public Latency240? Live240 { get; init; }
+    }
     private sealed record EnergyR236(double Engine = 0, double Rider = 0, double Tyres = 0, double Soil = 0, double Drag = 0,
         double EngineLoss = 0, double Clutch = 0, double Bearing = 0, double KineticChange = 0)
     {
@@ -138,15 +143,20 @@ internal static partial class Study191
     private delegate Command215 ReducedController236(ReducedPlant236.State state, double station, RoadPoint road,
         ReducedPlant236.Force? previouslyApplied);
 
+    private delegate Command215 FifoController240(ReducedPlant236.State state, double station, RoadPoint road,
+        ReducedPlant236.Force? previouslyApplied, Activation215[] tape);
+    private delegate bool FrontSupport240(ReducedPlant236.Step attempted, Activation215[] issued);
+
     private static ReducedRun236 RunReduced236(Lab38 lab, ReducedPlant236 plant,
         ReducedPlant236.State initial, double station, Activation215[] tape, double mesh, double limit, double? finish,
-        double? anchor = null, ReducedController236? control = null, Action<RejectedStep239>? rejected = null, bool posture239 = false)
+        double? anchor = null, ReducedController236? control = null, Action<RejectedStep239>? rejected = null, bool posture239 = false, FifoController240? live240 = null,
+        FrontSupport240? support240 = null, Action<ReducedPlant236.Step>? observed240 = null)
     {
         long wall = Stopwatch.GetTimestamp(), allocations = GC.GetAllocatedBytesForCurrentThread(), enteredCpu = ThreadTicks43();
         var list = new List<Motion236>();
         var digest = new List<ReducedPlant236.State>();
         var overhead = new List<double>();
-        var issued = control is not null ? tape.ToList() : null;
+        var issued = control is not null || live240 is not null ? tape.ToList() : null;
         var s = initial;
         var prev = Frame.Project(new((float)s.XY.X, (float)s.XY.Y));
         var last = plant.Clearance(lab.Track, H36Footprint, s);
@@ -164,10 +174,10 @@ internal static partial class Study191
         {
             if (review is { } tick && s.Time >= tick - 1e-10)
             {
-                if (control is not null)
+                if (issued is not null)
                 {
                     long t = ThreadTicks43(), w = Stopwatch.GetTimestamp();
-                    var command = control(s, station, prev, applied);
+                    var command = live240 is null ? control!(s, station, prev, applied) : live240(s, station, prev, applied, tape);
                     issued!.Add(new(tick, tick + ReactionSeconds216, command));
                     tape = issued.ToArray();
                     overhead.Add(Stopwatch.GetElapsedTime(w).TotalMilliseconds);
@@ -184,6 +194,7 @@ internal static partial class Study191
             start = ThreadTicks43();
             subWall = Stopwatch.GetTimestamp();
             var next = step.After;
+            observed240?.Invoke(step);
             if (!double.IsFinite(next.Velocity.Norm + next.Rider.Norm + next.Roll) || Math.Abs(next.Roll) > Geometry215.MaxRoll ||
                 Math.Abs(next.Pitch) > Geometry215.MaxPitch || Math.Abs(next.Rider.X) > .36 ||
                 Math.Abs(next.Rider.Y) > .34 || Math.Abs(next.Rider.Z - .21) > .30)
@@ -196,7 +207,7 @@ internal static partial class Study191
                 stop = "R left-foot travel or compression envelope";
                 break;
             }
-            if (next.FrontAirSeconds > .18)
+            if (next.FrontAirSeconds > .18 && !(support240?.Invoke(step, tape) ?? false))
             {
                 stop = "R sustained front support loss";
                 break;
@@ -254,7 +265,8 @@ internal static partial class Study191
         var cost = new Cost236(Seconds236(plantCpu), Seconds236(geometryCpu), Seconds236(controllerCpu),
             Seconds236(ThreadTicks43() - enteredCpu), plantWall / (double)Stopwatch.Frequency,
             geometryWall / (double)Stopwatch.Frequency, spent, GC.GetAllocatedBytesForCurrentThread() - allocations,
-            list.Count, sweeps, overhead.Count, Pct(.5), Pct(.95), Pct(1));
+            list.Count, sweeps, overhead.Count, Pct(.5), Pct(.95), Pct(1))
+        { Live240 = live240 is null ? null : new(Pct(.5), Pct(.95), Pct(.99), Pct(1), overhead.Count(x => x > 50), overhead.Count) };
         return new(initial, s, station, stop, envelope.Boundary, envelope.Ground, list.ToArray(),
             tape.TakeWhile(x => x.Requested <= s.Time + 1e-10).ToArray(), cost, Hash46(digest), applied,
             energy with { KineticChange = plant.Kinetic(s) - plant.Kinetic(initial) });

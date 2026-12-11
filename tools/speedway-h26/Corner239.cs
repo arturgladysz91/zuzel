@@ -242,7 +242,8 @@ internal static partial class Study191
     }
 
     private static Command215 Command239(ReducedPlant236 plant, Tune239 t, StateR s, double station,
-        RoadPoint road, ForceR? previous, Activation215[] pending)
+        RoadPoint road, ForceR? previous, Activation215[] pending, double inwardLimit = 6.5,
+        Action<double, double, double>? observed = null)
     {
         double speed = s.Velocity.Norm;
         var physical = Frame.PhysicalPosition(road);
@@ -259,7 +260,9 @@ internal static partial class Study191
         if (t.FixAfterStation is { } start && station < start) t = t with { FixedDrive = null };
         double speedTarget = (t.StraightKph + (t.CornerKph - t.StraightKph) * corner) / 3.6;
         double steerCurve = curvature + 1.8 * headingError / look + 2.2 * lateral / (look * look);
-        double desiredAy = Math.Clamp(speed * speed * steerCurve, -4.4, 6.5);
+        double desiredAy = Math.Clamp(speed * speed * steerCurve, -4.4, inwardLimit);
+        observed?.Invoke(speed * speed * steerCurve, desiredAy, -t.LeanScale * Math.Atan2(desiredAy, Gravity216) +
+            .75 * t.Posture * Math.Tanh(desiredAy / 4));
         return BalanceAction239(plant, t, s, previous, pending, headingError, desiredAy, speedTarget);
     }
 

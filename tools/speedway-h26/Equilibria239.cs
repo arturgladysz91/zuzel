@@ -16,11 +16,11 @@ internal static partial class Study191
     private sealed record ArcSample239(double Seconds, double Kph, double Curvature, double Roll, double Pitch,
         double RollRate, double RadialError, double Steer, double Drive, double BootNormal, double Ground);
 
-    private static void Equilibria239(Lab38 lab, string output)
+    private static void Equilibria239(Lab38 lab, string output, string? only = null)
     {
         var g = Carrier234(lab);
         var basis = Case238(lab, "held-curve");
-        foreach (var variant in Plants239)
+        foreach (var variant in Plants239.Where(v => only is null || v.Id == only))
         {
             var model = Plant238(lab, g, variant);
             var results = new List<Trim239>();
