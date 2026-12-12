@@ -41,7 +41,7 @@ internal static partial class Study191
     }
 
     private static Command215 Drive240(ReducedPlant236 model, double mass, Policy240 p, AtlasCell240[] atlas,
-        StateR s, double station, RoadPoint road, ForceR? prior, Activation215[] tape, List<Decision240>? log)
+        StateR s, double station, RoadPoint road, ForceR? prior, Activation215[] tape, List<Decision240>? log, Technique241? technique = null)
     {
         var t = p.Tune;
         if (p.Mode == LateralMode240.Fixed && !p.Atlas && p.PreviewCost == 0 && p.MoveWide == 0 && p.BrakeRate == 0 && p.Slide == 0)
@@ -112,9 +112,13 @@ internal static partial class Study191
         }
         var target = new Vec215(.035 + .045 * Smooth37((speed - speedTarget) / 4),
             t.Posture * Math.Tanh(desiredAy / 4), -.018);
+        if (technique != null)
+            target = technique.Posture(target, delayed);
         double lean = p.Atlas ? AtlasLean240(atlas, speed, desiredAy, delayed, delayedForce) * t.LeanScale :
             -t.LeanScale * Math.Atan2(desiredAy, Gravity216) + .75 * target.Y;
+        long search = System.Diagnostics.Stopwatch.GetTimestamp();
         var result = Search();
+        model.Timing?.Add("search", search);
         Log(rawAy, desiredAy, lean, forceLimit, result.Ay, result.Outward, speedTarget * 3.6, targetFraction, result.Command);
         return result.Command;
 
@@ -126,7 +130,14 @@ internal static partial class Study191
             double gas = speed < 4 ? Math.Min(.70, .44 + .07 * speed) : Math.Clamp(
                 .38 + .20 * accelerationGoal - .05 * (prior?.Tangent ?? 0), 0, 1);
             gas = Math.Min(gas, maximumDrive);
-            if (speed < 2)
+            if (technique is { } low && speed < low.Until)
+            {
+                double lateralRoll = delayed.Roll + .24 * delayed.RollRate;
+                double steer = low.Gain * lateralRoll;
+                double throttle = low.Ramp ? Math.Min(.82, .44 + .07 * speed) : gas;
+                return (Command238(steer, throttle, target, 0), 0, outward);
+            }
+            if (speed < 2 && technique is null)
                 return (Command238(Math.Clamp(.7 * headingError + 1.1 * delayed.Roll + .27 * delayed.RollRate, -.14, .14),
                     gas, target, 0), 0, outward);
             double goalSlide = p.Slide * Smooth37((roadCurv - .014) / .016) * Smooth37((speed - 13) / 5);
@@ -147,7 +158,9 @@ internal static partial class Study191
                 for (int i = 0; i < p.Proposals; i++)
                 {
                     double steer = i == 0 ? delayed.Steer : i == 1 ? lo : i == 2 ? hi : .5 * (lower + upper);
+                    long prep = System.Diagnostics.Stopwatch.GetTimestamp();
                     var command = Command238(steer, drive, target, foot);
+                    model.Timing?.Add("candidate", prep);
                     var end = Forecast240(model, delayed with { Active = command }, [], t.SteeringHorizon, out var f);
                     if (!double.IsFinite(end.Roll)) continue;
                     double seconds = t.SteeringHorizon;
@@ -209,6 +222,7 @@ internal static partial class Study191
 
     internal static StateR Forecast240(ReducedPlant236 model, StateR s, Activation215[] tape, double duration, out ForceR last)
     {
+        long forecast = System.Diagnostics.Stopwatch.GetTimestamp();
         last = default;
         double end = s.Time + duration;
         while (s.Time < end - 1e-10)
@@ -219,11 +233,13 @@ internal static partial class Study191
             {
                 return s with { Roll = double.NaN };
             }
+            if (model.Timing is { } profile) profile.ForecastSteps++;
             s = step.After;
             last = step.Forces;
             if (!double.IsFinite(s.Roll + s.Velocity.Norm) || Math.Abs(s.Roll) > 1.15 || Math.Abs(s.Pitch) > .65)
                 return s with { Roll = double.NaN };
         }
+        model.Timing?.Add(tape.Length == 0 && duration != ReactionSeconds216 ? "proposalForecast" : "delayForecast", forecast);
         return s;
     }
 }

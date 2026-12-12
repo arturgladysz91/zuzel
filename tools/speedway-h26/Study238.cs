@@ -37,7 +37,7 @@ internal static partial class Study191
     private static ReducedPlant236.Variant237 Variant238(string id) => Loads238.Single(v => v.Id == id);
 
     private static ReducedPlant236 Plant238(Lab38 lab, Geometry215 g, ReducedPlant236.Variant237? v, double soil = 0) =>
-        new(g, NominalSupport216.SeatedReference(g, Gravity216), lab.Fixture.Release, Parameters238(lab, g, soil), v);
+        new(g, NominalSupport216.SeatedReference(g, Gravity216), lab.Fixture.Release, GameParameters241(Parameters238(lab, g, soil), v?.Game), v);
 
     private static ReducedPlant236.Parameters Parameters238(Lab38 lab, Geometry215 g, double soil = 0) =>
         new(Grip236(g.Base.Mass), lab.Fixture.Ratio, SoilShare: soil, SteeringRate: Steering217.SteeringRateRadiansPerSecond);

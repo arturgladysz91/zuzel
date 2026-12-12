@@ -1,0 +1,313 @@
+{
+  "transfer": {
+    "frozen": [
+      {
+        "n": 16,
+        "stable": 1,
+        "full": 0,
+        "time": null,
+        "stops": {
+          "R swept hard-part ground": 11,
+          "R swept boundary clearance": 5
+        },
+        "misses": 0
+      },
+      {
+        "n": 8,
+        "stable": 4,
+        "full": 2,
+        "time": [
+          69.14097273191668,
+          69.18251566444565,
+          69.22405859697461
+        ],
+        "stops": {
+          "completed requested horizon": 2,
+          "R swept boundary clearance": 4,
+          "R swept hard-part ground": 2
+        },
+        "misses": 0
+      }
+    ],
+    "control": [
+      {
+        "n": 16,
+        "stable": 16,
+        "full": 9,
+        "time": [
+          69.0040647082697,
+          69.16212300549185,
+          69.33168796042918
+        ],
+        "stops": {
+          "R swept hard-part ground": 2,
+          "R swept boundary clearance": 5,
+          "completed requested horizon": 9
+        },
+        "misses": 0
+      },
+      {
+        "n": 8,
+        "stable": 6,
+        "full": 5,
+        "time": [
+          68.48362809208983,
+          68.67295147407212,
+          68.84475403209628
+        ],
+        "stops": {
+          "completed requested horizon": 5,
+          "R swept hard-part ground": 3
+        },
+        "misses": 0
+      }
+    ],
+    "effective": [
+      {
+        "n": 16,
+        "stable": 16,
+        "full": 9,
+        "time": [
+          69.0040647082697,
+          69.16212300549185,
+          69.33168796042918
+        ],
+        "stops": {
+          "R swept hard-part ground": 2,
+          "R swept boundary clearance": 5,
+          "completed requested horizon": 9
+        },
+        "misses": 0
+      },
+      {
+        "n": 8,
+        "stable": 6,
+        "full": 5,
+        "time": [
+          68.48362809208983,
+          68.67295147407212,
+          68.84475403209628
+        ],
+        "stops": {
+          "completed requested horizon": 5,
+          "R swept hard-part ground": 3
+        },
+        "misses": 0
+      }
+    ]
+  },
+  "costs": [
+    {
+      "key": "M0-race-0-5",
+      "completed": true,
+      "steps": 14341,
+      "stepUs": 5.640534132905656,
+      "forecastsPerDecision": 25.76317991631799,
+      "candidates": 29592,
+      "candidateUs": 24.762888618547855,
+      "balanceUs": 449.14193548387107
+    },
+    {
+      "key": "M0-race-0-10",
+      "completed": true,
+      "steps": 7171,
+      "stepUs": 5.857105006275275,
+      "forecastsPerDecision": 25.77071129707113,
+      "candidates": 29601,
+      "candidateUs": 24.55336644032523,
+      "balanceUs": 430.61935483870974
+    },
+    {
+      "key": "M0-race-0-20",
+      "completed": true,
+      "steps": 4779,
+      "stepUs": 8.974701820464531,
+      "forecastsPerDecision": 25.740585774058577,
+      "candidates": 29565,
+      "candidateUs": 24.676056147473115,
+      "balanceUs": 430.1193548387097
+    },
+    {
+      "key": "M0-race-1-10",
+      "completed": true,
+      "steps": 7126,
+      "stepUs": 5.625049115913556,
+      "forecastsPerDecision": 25.492424242424242,
+      "candidates": 29097,
+      "candidateUs": 24.555036601713837,
+      "balanceUs": 39.34782608695654
+    },
+    {
+      "key": "M1-race-1-5",
+      "completed": true,
+      "steps": 14246,
+      "stepUs": 6.328688754738172,
+      "forecastsPerDecision": 25.492424242424242,
+      "candidates": 29097,
+      "candidateUs": 27.577684984706497,
+      "balanceUs": 35.44782608695653
+    },
+    {
+      "key": "M1-race-1-10",
+      "completed": true,
+      "steps": 7126,
+      "stepUs": 6.419309570586584,
+      "forecastsPerDecision": 25.492424242424242,
+      "candidates": 29097,
+      "candidateUs": 27.610368766540336,
+      "balanceUs": 31.178260869565214
+    },
+    {
+      "key": "M1-race-1-20",
+      "completed": true,
+      "steps": 4747,
+      "stepUs": 6.255993258900358,
+      "forecastsPerDecision": 25.48272957034541,
+      "candidates": 29061,
+      "candidateUs": 27.368431919067124,
+      "balanceUs": 663.5695652173915
+    },
+    {
+      "key": "M2-race-1-10",
+      "completed": true,
+      "steps": 7127,
+      "stepUs": 5.8023011084607825,
+      "forecastsPerDecision": 25.5,
+      "candidates": 29106,
+      "candidateUs": 25.12443826015233,
+      "balanceUs": 34.34782608695651
+    },
+    {
+      "key": "M3-race-1-10",
+      "completed": true,
+      "steps": 7127,
+      "stepUs": 6.499396660586502,
+      "forecastsPerDecision": 25.5,
+      "candidates": 29106,
+      "candidateUs": 28.554741290457113,
+      "balanceUs": 31.286956521739125
+    },
+    {
+      "key": "M1-race-4-10",
+      "completed": true,
+      "steps": 7126,
+      "stepUs": 6.234479371316307,
+      "forecastsPerDecision": 25.454545454545453,
+      "candidates": 29052,
+      "candidateUs": 27.978022167148627,
+      "balanceUs": 30.539130434782606
+    },
+    {
+      "key": "M1-lean-1-10",
+      "completed": true,
+      "steps": 7126,
+      "stepUs": 6.309177659275891,
+      "forecastsPerDecision": 20.07323232323232,
+      "candidates": 22659,
+      "candidateUs": 27.520848228075582,
+      "balanceUs": 32.61739130434782
+    },
+    {
+      "key": "M1-75",
+      "completed": true,
+      "steps": 1369,
+      "stepUs": 6.661796932067202,
+      "forecastsPerDecision": 23.951965065502183,
+      "candidates": 5256,
+      "candidateUs": 38.38837519025868,
+      "balanceUs": 30.008695652173916
+    },
+    {
+      "key": "M1-slide",
+      "completed": true,
+      "steps": 1429,
+      "stepUs": 6.588243526941918,
+      "forecastsPerDecision": 27.92468619246862,
+      "candidates": 6435,
+      "candidateUs": 56.28366744366768,
+      "balanceUs": 31.4304347826087
+    },
+    {
+      "key": "opt-5",
+      "completed": true,
+      "steps": 14246,
+      "stepUs": 5.731615892180262,
+      "forecastsPerDecision": 25.492424242424242,
+      "candidates": 29097,
+      "candidateUs": 24.92664535862885,
+      "balanceUs": 31.47826086956522
+    },
+    {
+      "key": "opt-10",
+      "completed": true,
+      "steps": 7126,
+      "stepUs": 5.665660959865282,
+      "forecastsPerDecision": 25.492424242424242,
+      "candidates": 29097,
+      "candidateUs": 24.564556483487042,
+      "balanceUs": 28.239130434782602
+    },
+    {
+      "key": "opt-20",
+      "completed": true,
+      "steps": 4747,
+      "stepUs": 5.727322519485991,
+      "forecastsPerDecision": 25.48272957034541,
+      "candidates": 29061,
+      "candidateUs": 24.496159801797372,
+      "balanceUs": 29.278260869565216
+    },
+    {
+      "key": "seven",
+      "completed": true,
+      "steps": 7126,
+      "stepUs": 5.615759191692394,
+      "forecastsPerDecision": 20.07323232323232,
+      "candidates": 22659,
+      "candidateUs": 24.405684275566163,
+      "balanceUs": 31.10434782608696
+    },
+    {
+      "key": "second70-M0",
+      "completed": true,
+      "steps": 1393,
+      "stepUs": 5.671284996410625,
+      "forecastsPerDecision": 19.025751072961373,
+      "candidates": 4200,
+      "candidateUs": 38.14576190476225,
+      "balanceUs": 77.87391304347825
+    },
+    {
+      "key": "second70-M1",
+      "completed": true,
+      "steps": 1393,
+      "stepUs": 5.741062455132807,
+      "forecastsPerDecision": 19.025751072961373,
+      "candidates": 4200,
+      "candidateUs": 34.31876190476214,
+      "balanceUs": 28.78260869565217
+    },
+    {
+      "key": "second70-M2",
+      "completed": false,
+      "steps": 825,
+      "stepUs": 5.522909090909091,
+      "forecastsPerDecision": 16.8768115942029,
+      "candidates": 2212,
+      "candidateUs": 34.29995435874027,
+      "balanceUs": 30.05652173913043
+    },
+    {
+      "key": "second70-M3",
+      "completed": false,
+      "steps": 825,
+      "stepUs": 5.695878787878788,
+      "forecastsPerDecision": 16.8768115942029,
+      "candidates": 2212,
+      "candidateUs": 34.52428115015991,
+      "balanceUs": 28.960869565217386
+    }
+  ],
+  "replayed": 101,
+  "inherited": 92
+}

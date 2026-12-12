@@ -153,10 +153,11 @@ internal static partial class Study191
     }
 
     private static Race240 Run240(Lab38 lab, Root240 root, Policy240 p, AtlasCell240[] atlas, int bends,
-        double mesh, bool log, bool measured = false, double? qualifyKph = null)
+        double mesh, bool log, bool measured = false, double? qualifyKph = null, Technique241? technique = null, Timing241? timing = null)
     {
         var g = Carrier234(lab, root.MassShift);
         var model = Plant238(lab, g, root.Variant);
+        model.Timing = timing;
         var first = PhysicalBend239(root.Source);
         var windows = Enumerable.Range(0, bends).Select(i =>
         {
@@ -171,7 +172,7 @@ internal static partial class Study191
         var entered = process?.TotalProcessorTime.TotalSeconds ?? 0;
         var run = RunReduced236(lab, model, root.Initial, root.Station, root.Prefix, mesh, until, destination, root.Anchor,
             rejected: r => failure = Failure239(model, r), posture239: true,
-            live240: (s, station, road, f, tape) => Drive240(model, g.Base.Mass, p, atlas, s, station, road, f, tape, decisions));
+            live240: (s, station, road, f, tape) => Drive240(model, g.Base.Mass, p, atlas, s, station, road, f, tape, decisions, technique));
         double processCpu = process is null ? 0 : process.TotalProcessorTime.TotalSeconds - entered;
         var s1 = Summarize236(run.Motion, run.Initial.Time, root.Station, run.Initial.XY, run.MinimumBoundary,
             run.MinimumGround, run.Stop, first, 5).Score;

@@ -178,6 +178,8 @@ internal static partial class Study191
                 {
                     long t = ThreadTicks43(), w = Stopwatch.GetTimestamp();
                     var command = live240 is null ? control!(s, station, prev, applied) : live240(s, station, prev, applied, tape);
+                    plant.Timing?.Add("decision", w);
+                    if (s.Velocity.Norm < 4) plant.Timing?.Add("balance", w);
                     issued!.Add(new(tick, tick + ReactionSeconds216, command));
                     tape = issued.ToArray();
                     overhead.Add(Stopwatch.GetElapsedTime(w).TotalMilliseconds);
@@ -215,11 +217,15 @@ internal static partial class Study191
             var newRoad = Frame.Project(new((float)next.XY.X, (float)next.XY.Y));
             var afterFrame = plant.Footprint(next);
             var travel = ReducedPlant236.Travel(step, beforeFrame, afterFrame);
+            long staticStart = Stopwatch.GetTimestamp();
             var clear = plant.Clearance(lab.Track, H36Footprint, next);
+            plant.Timing?.Add("static", staticStart);
+            long sweepStart = Stopwatch.GetTimestamp();
             double boundary = RacingLineGeometry.SweptClearanceLowerBound(last.Boundary, clear.Boundary, travel.Boundary);
             double outer = RacingLineGeometry.SweptClearanceLowerBound(last.Outer, clear.Outer, travel.Boundary);
             double ground = plant.UsesGroundSweep239 ? plant.SweptGround239(step, last.Ground, clear.Ground) :
                 RacingLineGeometry.SweptClearanceLowerBound(last.Ground, clear.Ground, travel.Ground);
+            plant.Timing?.Add("sweep", sweepStart);
             sweeps++;
             geometryCpu += ThreadTicks43() - start;
             geometryWall += Stopwatch.GetTimestamp() - subWall;
@@ -232,6 +238,7 @@ internal static partial class Study191
             station += Frame.UnwrapDelta(prev.ReferenceMeters, newRoad.ReferenceMeters);
             var outward = new Vec214(Math.Sin(newRoad.Heading), -Math.Cos(newRoad.Heading));
             var speed = next.Velocity.Norm;
+            long telemetry = Stopwatch.GetTimestamp();
             list.Add(new(next.Time, station, next.XY.X, next.XY.Y, speed * 3.6, step.Before.Active.Bike.Drive,
                 Frame.PhysicalPosition(newRoad), clear.Outer, outer, next.Velocity.Dot(outward), f.Tangent, next.Yaw,
                 Math.Atan2(next.Velocity.Y, next.Velocity.X), next.Roll, next.RollRate, next.Steer, f.SteerRate,
@@ -250,6 +257,7 @@ internal static partial class Study191
                 energy.Drag + f.DragWatts * dtAccepted, energy.EngineLoss + f.EngineLossWatts * dtAccepted,
                 energy.Clutch + f.ClutchWatts * dtAccepted, energy.Bearing + f.BearingWatts * dtAccepted)
             { Boot238 = energy.Boot238 + (f.Rotation?.BootDissipation ?? 0) * dtAccepted };
+            plant.Timing?.Add("telemetry", telemetry);
             digest.Add(next);
             last = clear;
             envelope = (Math.Min(envelope.Boundary, boundary), Math.Min(envelope.Outer, outer), Math.Min(envelope.Ground, ground));

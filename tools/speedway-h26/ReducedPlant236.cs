@@ -16,7 +16,22 @@ internal sealed class ReducedPlant236
         bool RearGyro = true, bool CrankGyro = true, bool CrossInertia = true,
         LoadResponse238 Load = LoadResponse238.Legacy, double FrontLoadSeconds = .035, double RearLoadSeconds = .035,
         BootFriction238 FootFriction = BootFriction238.Full, bool SharedGeometry = false, bool Diagnostics238 = false,
-        bool CoupledPitch239 = false, bool FreeRider239 = false, bool Pads239 = false, bool GroundSweep239 = false);
+        bool CoupledPitch239 = false, bool FreeRider239 = false, bool Pads239 = false, bool GroundSweep239 = false)
+    {
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public Reduction241? Game { get; init; }
+    }
+    internal enum Shoe241 { Existing, Disabled, Effective, Longitudinal }
+    internal sealed record Reduction241(Shoe241 Shoe, bool FixedHeight, double Grip = 1, bool Soft = false);
+    private bool Effective241 => variant?.Game?.Shoe is Shoe241.Effective or Shoe241.Longitudinal;
+    internal static double Stroke241(double extension, double request, double load, double jac, double dt)
+    {
+        // Overdamped massless stroke. Cap speed in metres/s and limit travel before integration.
+        const double maxSpeed = 1.0, stiffness = 460, resistance = 88;
+        double rate = Math.Clamp((stiffness * (request - extension) + load) / resistance,
+            -maxSpeed, maxSpeed) / jac;
+        return Math.Clamp(rate, Math.Min(0, -extension / dt), Math.Max(0, (1 - extension) / dt));
+    }
     internal enum LoadResponse238 { Legacy, SeparateAxles, DynamicPitch, DynamicPitchAndHeave }
     internal enum BootFriction238 { Full, NormalOnly, AlongOnly, AcrossOnly }
     internal readonly record struct Extra237(double PitchRate, double Height, double VerticalSpeed, double HeightBias,
@@ -55,6 +70,7 @@ internal sealed class ReducedPlant236
         public ForceDetails238? Details238 { get; init; }
     }
     internal readonly record struct Step(State Before, State After, Force Forces, double Seconds);
+    internal Timing241? Timing { get; set; }
     private readonly Geometry215 geometry;
     private readonly Vec215 seated;
     private readonly double release;
@@ -236,7 +252,7 @@ internal sealed class ReducedPlant236
 
     private readonly record struct Derivative(Vec214 Accel, Vec215 RiderAccel, double RollAccel, double YawAccel,
         double Steer, double Front, double Pitch, double Engine, double Wheel, double Ax, double FrontAir, Force Output,
-        double VerticalAccel = 0, double FootAccel = 0, double? PitchRate = null, double? RearSupport = null);
+        double VerticalAccel = 0, double FootAccel = 0, double? PitchRate = null, double? RearSupport = null, double? Stroke = null);
 
     private bool DynamicPitch => variant?.Load is LoadResponse238.DynamicPitch or LoadResponse238.DynamicPitchAndHeave;
     private bool DynamicHeight => variant?.Heave == true || variant?.Load == LoadResponse238.DynamicPitchAndHeave;
@@ -259,10 +275,10 @@ internal sealed class ReducedPlant236
         if (s.Extra is not { } ext) return next;
         double vertical = ext.VerticalSpeed + dt * f.VerticalAccel;
         double z = DynamicHeight ? ext.Height + (ext.VerticalSpeed + vertical) * .5 * dt : SupportHeight(next) + ext.HeightBias;
-        double footRate = ext.FootRate + dt * f.FootAccel;
+        double footRate = f.Stroke ?? (ext.FootRate + dt * f.FootAccel);
         return next with { Extra = new(f.PitchRate ?? (next.Pitch - s.Pitch) / dt, z,
             DynamicHeight ? vertical : (z - ext.Height) / dt, ext.HeightBias,
-            ext.FootExtension + (ext.FootRate + footRate) * .5 * dt, footRate) { RearSupport = f.RearSupport } };
+            ext.FootExtension + (f.Stroke ?? ((ext.FootRate + footRate) * .5)) * dt, footRate) { RearSupport = f.RearSupport } };
     }
 
     private Derivative Evaluate(State start, State s, double dt, (double Front, double Rear)? referenceLoads = null)
@@ -310,13 +326,35 @@ internal sealed class ReducedPlant236
         double bootGap = 0, bootNormal = 0, bootLoss = 0, footActuator = 0, footSpeed = 0, footJac = 0;
         var bootForce = default(Vec215);
         var bootArm = default(Vec215);
+        double? stroke = null;
         if (geometry.Leg is { } leg && s.Extra is { } boot)
         {
             var link = leg.At(geometry, boot.FootExtension);
-            var point = leg.Foot(geometry, shell, kinematics, link);
+            var point = leg.Foot(geometry, shell, Effective241 ? kinematics with { LegRate = 0 } : kinematics, link);
+            if (Effective241)
+            {
+                // Initial virtual-work estimate at zero stroke speed. Use the actual moving
+                // shoe for the external wrench, including the velocity of the new stroke.
+                double normal = Math.Clamp(-leg.GroundStiffness * point.Gap, 0, Actuator215.Limited.MaxForce);
+                footJac = link.ShoeColumn.Norm;
+                double reaction = normal * shell.Pose.Apply(link.ShoeColumn).Z / footJac;
+                stroke = Stroke241(start.Extra!.Value.FootExtension, start.Active.LeftFoot, reaction, footJac, dt);
+                footActuator = 460 * (start.Active.LeftFoot - boot.FootExtension);
+                footSpeed = stroke.Value * footJac;
+                var trunk = (seated + start.Active.Target - s.Rider) * p.RiderSpring - s.RiderRate * p.RiderDamper;
+                if (variant!.Game!.FixedHeight) trunk = trunk with { Z = -s.RiderRate.Z * p.RiderDamper };
+                double available = Math.Max(0, Actuator215.Limited.MaxPower - Math.Abs(trunk.Dot(s.RiderRate)));
+                double budget = Math.Min(1, Math.Min(Actuator215.Limited.MaxForce / Math.Max(1e-12, trunk.Norm + Math.Abs(footActuator)),
+                    available / Math.Max(1e-12, Math.Abs(footActuator * footSpeed))));
+                stroke *= budget;
+                footSpeed *= budget;
+                // FootContact215.At adds precisely this last column. Reuse its arm and gap.
+                point = point with { Velocity = point.Velocity + point.LegColumns[0] * stroke.Value };
+            }
             var contact = CompliantContact216.Evaluate(point.Gap, point.Normal, point.Velocity,
                 leg.GroundStiffness, leg.GroundDamping, leg.GroundFriction);
             double cap = Math.Min(1, Actuator215.Limited.MaxForce / Math.Max(1e-12, contact.Force.Z));
+            if (variant?.Game?.Shoe == Shoe241.Disabled) cap = 0;
             bootForce = contact.Force * cap;
             bootGap = point.Gap;
             bootNormal = bootForce.Z;
@@ -330,9 +368,12 @@ internal sealed class ReducedPlant236
                 bootForce = Vec215.Up * bootNormal + retained;
             }
             bootArm = point.Arm;
-            footJac = link.Derivative.Norm;
-            footSpeed = boot.FootRate * footJac;
-            footActuator = 460 * (start.Active.LeftFoot - boot.FootExtension) - 88 * footSpeed;
+            if (!Effective241)
+            {
+                footJac = link.Derivative.Norm;
+                footSpeed = boot.FootRate * footJac;
+                footActuator = 460 * (start.Active.LeftFoot - boot.FootExtension) - 88 * footSpeed;
+            }
         }
         if (DynamicPitch && !DynamicHeight && fz + rz > 0)
         {
@@ -379,6 +420,8 @@ internal sealed class ReducedPlant236
         var pads = support239 is not null && geometry.Leg is { } supportLeg
             ? supportLeg.Pads(support239, geometry, shell, kinematics, delta / dt) : null;
         var rider = (seated + start.Active.Target - torso) * p.RiderSpring - torsoRate * p.RiderDamper;
+        if (variant?.Game?.FixedHeight == true)
+            rider = rider with { Z = -torsoRate.Z * p.RiderDamper };
         double riderPower = rider.Dot(torsoRate);
         double scale = Math.Min(1, Math.Min(Actuator215.Limited.MaxForce / Math.Max(1e-12, rider.Norm + Math.Abs(footActuator)),
             Actuator215.Limited.MaxPower / Math.Max(1e-12, Math.Abs(riderPower) + Math.Abs(footActuator * footSpeed))));
@@ -470,7 +513,7 @@ internal sealed class ReducedPlant236
             double denominator = 1 + contacts * (750 * dt + .25 * VerticalStiffness * dt * dt) / mass;
             vertical = (fz + rz + bootNormal - weight) / (mass * denominator);
         }
-        if (geometry.Leg is { } modelLeg && s.Extra is { } foot)
+        if (!Effective241 && geometry.Leg is { } modelLeg && s.Extra is { } foot)
         {
             var link = modelLeg.At(geometry, foot.FootExtension);
             double joint = shell.Pose.Apply(link.ShoeColumn).Dot(bootForce);
@@ -490,7 +533,7 @@ internal sealed class ReducedPlant236
         return new(accel, riderAccel, rollAccel, yawAccel, steer, front,
             nextPitch, mapping.EndEngine, mapping.EndRim,
             Relax(start.Ax, ax, dt, .023), frontAir ? start.FrontAirSeconds + dt : 0, o,
-            vertical, legAcceleration, pitchRate, rear);
+            vertical, legAcceleration, pitchRate, rear, stroke);
     }
 
     private static double Normal237(Patch215 contact) => contact.Gap >= 0 ? 0 :

@@ -1,0 +1,26 @@
+# H60-A · Evidence
+
+[Report](../../../docs/experiments/speedway241/REPORT.md) · [Inventory](../../../docs/experiments/speedway241/AUDIT.md) · [Plots](comparison.svg) · [Byte manifest](SHA256SUMS)
+
+Use a complete checkout on Windows x64, .NET 8 runtime and a compatible SDK. Build the Release configuration of tools/speedway-h26/H26.csproj. From the repository root run the following PowerShell with a fresh output directory. Each command creates new files. Paths to prior fixtures are resolved relative to the checkout.
+
+```powershell
+$env:SPEEDWAY_BOX2D_NO_WORLDS='1'
+$d='../h60-reproduction'
+foreach ($mode in 'freeze','mechanics','direction','low','support','tapes','screen','linked','race','transfer','profile','four','verify') {
+    dotnet tools/speedway-h26/bin/Release/net8.0/H26.dll minimal-241 . $d $mode
+    if ($LASTEXITCODE) { throw $mode }
+}
+```
+
+For independent command-only validation of the published files set the output argument to data/experiments/speedway241 and run only verify. A single archive can also be replayed via authority-240 with a separate output directory and arguments replay and the archive path. Run python tools/speedway-h26/results241.py data/experiments/speedway241 to check the published manifest, guard equivalence, paired roots, force bounds and summaries. The optional --write flag is for new packages only. Runtime counters are observations and do not enter replay identity.
+
+- sealed.json holds 16 standing and 8 physically reached rolling roots. prep-16 through prep-23 include the exact acceleration commands. Training uses the distinct archived #240 cases. No substitution.
+- mechanics.json.gz stores all 180 fixed-input comparisons, Exact C digests and response errors. Reuse the correspondingly named tapes under ../speedway237/mechanics. The dry87 label means a friction sensitivity multiplier of 0.87. direction.json.gz includes the 36 paired perturbations. Its observed steps, like the mechanics probe maxima, may include the first refused step. Only accepted steps contribute to distance and energy.
+- low.json.gz contains 1,584 diagnostic 12 m trials. The 2, 4 and 6 m/s windows are first crossing samples, with default empty records when unreached. support.json.gz holds 156 standing trials. Gap 1 is the folded control. The other values are requested initial distances in metres. The initial command is prepared before time zero.
+- tapes.json compares three frozen #240 histories. screen.json.gz holds equal one-bend budgets. Controller index 0 is unchanged, 1 uses the revised launch, 2 adds constant X and neutral Z, 3 also holds technique three reviews, 4 holds the ordinary posture three reviews. Emergency roll rate overrides the hold. The low-speed grid uses its own explicit gain, threshold and ramp fields.
+- linked.json contains 80 km/h diagnostics and paired two-bend runs. races.json contains the serial full-race benchmarks and two specialized bend witnesses. transfer.json.gz preserves every final outcome. Times are local to the root, in seconds. Acceleration maps first accepted speed crossings to elapsed seconds and integrated XY chord distance in metres. First-window peak follows Summary236. Straight peaks use physical station intervals, excluding the entry point. Whole peak includes the final recovery. Full refers to the requested horizon, which can be a short trial. Check count, all four lap times and all eight markers for a full race.
+- Each track-*.json.gz contains initial state, mass, grip, command tape, policy-independent terminal checks and a state digest. Detailed motion is retained for selected 10 ms cases. All others can be regenerated with RunReduced236 and posture239 enabled. Registry keys join to the corresponding rows. replays.txt lists 101 external command-only reads. Each shorter sweep also invokes CheckReduced238 internally.
+- optimized.json measures the identical M1 mechanics after reusing the contact point. It also retains the second 70 km/h template. The first implementation in races.json constructed the same foot contact three times, once at the sampled rate, once at zero and once at the new rate. The shipped code uses the zero-rate point plus the velocity column. Measurement values in races.json precede this optimization. independent.json is a cold process, warm/independent.json follows a two-bend warm-up with the final code. Four independent states do not establish native S.
+- Timing241 uses nested wall intervals. Balance is part of decision, search includes candidate building and proposal forecasts. GC counters and ProcessCpu are process-wide and meaningful only in serial benchmarks. Parallel searches provide outcomes, not comparative CPU. Energy.Tyres includes Boot238 once. Loss from the contact damper is included in that subset. KineticChange is the historical partial kinetic diagnostic.
+- regression holds the 94-case guarded and unrestricted selections plus the unchanged 28-case native control, discovery and replay digests. Reconstruct the filter from distinct TestMethod className entries in model.trx or className and name pairs for native-control.trx. Use dotnet test tests/CoreSim.Tests -c Release --no-build with FullyQualifiedName filters joined by |. Only the MODEL selection sets SPEEDWAY_BOX2D_NO_WORLDS=1. Run python tools/ci/check-shards.py with a fresh output directory for discovery.
