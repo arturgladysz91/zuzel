@@ -39,6 +39,7 @@ internal static partial class Study191
 
     private sealed class Technique241(double until, double gain, bool ramp, int stride, bool flat)
     {
+        internal Recovery242? Recovery { get; init; }
         public double Until => until;
         public double Gain => gain;
         public bool Ramp => ramp;

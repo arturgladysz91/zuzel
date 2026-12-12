@@ -44,6 +44,7 @@ internal static partial class Study191
         StateR s, double station, RoadPoint road, ForceR? prior, Activation215[] tape, List<Decision240>? log, Technique241? technique = null)
     {
         var t = p.Tune;
+        var recovery = technique?.Recovery;
         if (p.Mode == LateralMode240.Fixed && !p.Atlas && p.PreviewCost == 0 && p.MoveWide == 0 && p.BrakeRate == 0 && p.Slide == 0)
         {
             double raw = 0, want = 0, referenceLean = 0;
@@ -81,7 +82,10 @@ internal static partial class Study191
         double rawAy = speed * speed * steerCurve;
         var delayed = Forecast240(model, s, tape, ReactionSeconds216, out var delayedForce);
         if (!double.IsFinite(delayed.Roll))
+        {
+            if (recovery != null) recovery.Fallbacks++;
             return Command238(s.Active.Bike.SteeringRadians, 0, new(.10, 0, -.02), 0);
+        }
 
         double forceLimit = p.InwardLimit;
         if (p.Mode != LateralMode240.Fixed && delayedForce.Details238 is { } capacities)
@@ -102,6 +106,35 @@ internal static partial class Study191
                 forceLimit = Math.Min(forceLimit, Math.Max(5.3, groundLimit));
             }
         }
+        var plan = recovery?.Plan;
+        double pressure = 0, blend = 1, groundRisk = 0;
+        bool urgent = false;
+        bool guarded = true;
+        if (plan != null)
+        {
+            if (prior is { Details238: { } observed } last && last.FrontN + last.RearN > .8 * mass * Gravity216)
+            {
+                double ratio = (observed.FrontCapacity + observed.RearCapacity) / (last.FrontN + last.RearN);
+                recovery!.GripEstimate += (recovery.GripEstimate == 0 ? 1 : .12) * (ratio - recovery.GripEstimate);
+            }
+            guarded = !plan.Selective || recovery!.GripEstimate < plan.GuardBelow;
+            // Predict transport in the direction of the actual side velocity.
+            double side = Math.Abs(outward);
+            double reserve = Math.Max(2, forceLimit - speed * speed * roadCurv);
+            double straight = (1 - Smooth37(roadCurv / .012)) * (1 - Smooth37((speed - 10) / 6));
+            pressure = Pressure242(outward,pos.InnerMeters,pos.OuterMeters,reserve);
+            double urgency = Math.Max(guarded || speed < 15 ? pressure : 0,straight);
+            rawAy += plan.Transport * urgency * outward * Smooth37((speed - 2) / 2);
+            double floor = model.Ground239(H36Footprint, delayed);
+            double closing = Math.Max(0, Math.Sign(delayed.Roll) * delayed.RollRate);
+            double predicted = floor - .40 * closing * .20;
+            groundRisk = Smooth37((plan.Floor - predicted) / .04) * Smooth37((Math.Abs(delayed.Roll) - .45) / .25);
+            if (!guarded) groundRisk = Smooth37((.020 - predicted) / .020);
+            urgent = groundRisk > .1 || pressure > .2 || Math.Abs(delayed.RollRate) > .65 || side > 1.8;
+            if (urgent) recovery!.Alerts++;
+            if (plan.Blend > 0)
+                blend = Blend242(speed,outward,plan.Blend);
+        }
         double desiredAy = Math.Clamp(rawAy, -4.4, Math.Max(2, forceLimit));
         double speedTarget = (t.StraightKph + (t.CornerKph - t.StraightKph) * curveBlend) / 3.6;
         if (p.BrakeRate > 0)
@@ -110,12 +143,24 @@ internal static partial class Study191
             speedTarget = Math.Min(straight, Math.Sqrt(corner * corner + 2 * p.BrakeRate * Math.Max(cornerMeters - 7, 0)));
             if (roadCurv > .013) speedTarget = Math.Min(speedTarget, corner);
         }
+        double bendRisk = 0;
+        if (plan != null && speed > 12)
+        {
+            double load = delayedForce.FrontN + delayedForce.RearN;
+            double grip = delayedForce.Details238 is { } caps && load > 0
+                ? (caps.FrontCapacity + caps.RearCapacity) / load : 0;
+            bendRisk = Smooth37((Math.Abs(delayed.Roll) - .45) / .25);
+            if (guarded && plan.Adapt > 0 && grip > 0)
+                speedTarget -= plan.Adapt * Smooth37((1.57 - grip) / .10) * curveBlend;
+        }
         var target = new Vec215(.035 + .045 * Smooth37((speed - speedTarget) / 4),
             t.Posture * Math.Tanh(desiredAy / 4), -.018);
         if (technique != null)
             target = technique.Posture(target, delayed);
         double lean = p.Atlas ? AtlasLean240(atlas, speed, desiredAy, delayed, delayedForce) * t.LeanScale :
             -t.LeanScale * Math.Atan2(desiredAy, Gravity216) + .75 * target.Y;
+        if (plan != null)
+            lean -= Math.Sign(delayed.Roll) * plan.Unwind * groundRisk;
         long search = System.Diagnostics.Stopwatch.GetTimestamp();
         var result = Search();
         model.Timing?.Add("search", search);
@@ -127,14 +172,19 @@ internal static partial class Study191
             double rollGoal = Math.Clamp(t.RollGain * (lean - delayed.Roll) - t.Damping * delayed.RollRate, -22, 22);
             double accelerationGoal = Math.Clamp(1.7 * (speedTarget - delayed.Velocity.Norm), -3.4, 4.1);
             double maximumDrive = LaunchLimit();
+            if (plan != null)
+                accelerationGoal -= plan.Trim * Math.Max(pressure,groundRisk);
             double gas = speed < 4 ? Math.Min(.70, .44 + .07 * speed) : Math.Clamp(
                 .38 + .20 * accelerationGoal - .05 * (prior?.Tangent ?? 0), 0, 1);
             gas = Math.Min(gas, maximumDrive);
-            if (technique is { } low && speed < low.Until)
+            if (technique is { } low && (plan is { Blend: > 0 } ? blend <= 0 : speed < low.Until))
             {
-                double lateralRoll = delayed.Roll + .24 * delayed.RollRate;
+                double emergency = plan == null ? 0 : Smooth37((Math.Abs(delayed.Roll) - .08) / .12);
+                double lateralRoll = delayed.Roll + (.24 + emergency * ((plan?.Lead ?? .24) - .24)) * delayed.RollRate;
                 double steer = low.Gain * lateralRoll;
                 double throttle = low.Ramp ? Math.Min(.82, .44 + .07 * speed) : gas;
+                if (plan is { Rescue: > 0 } && delayed.Roll * delayed.RollRate > 0)
+                    throttle = Math.Min(1,throttle + emergency * plan.Rescue);
                 return (Command238(steer, throttle, target, 0), 0, outward);
             }
             if (speed < 2 && technique is null)
@@ -142,6 +192,8 @@ internal static partial class Study191
                     gas, target, 0), 0, outward);
             double goalSlide = p.Slide * Smooth37((roadCurv - .014) / .016) * Smooth37((speed - 13) / 5);
             double foot = t.Foot * Smooth37((Math.Abs(lean) - .22) / .22);
+            double horizon = plan is {Preview: > 0} && guarded && urgent && bendRisk > .5 ? plan.Preview : t.SteeringHorizon;
+            if (horizon != t.SteeringHorizon) recovery!.LongReviews++;
             double maxChange = Math.Min(.28, t.SteeringHorizon * Steering217.SteeringRateRadiansPerSecond);
             double lo = Math.Max(-Steering217.MaximumSteeringRadians, delayed.Steer - maxChange);
             double hi = Math.Min(Steering217.MaximumSteeringRadians, delayed.Steer + maxChange);
@@ -152,18 +204,22 @@ internal static partial class Study191
             double delayedSpeed = delayed.Velocity.Norm;
             double delayHeading = Math.Atan2(delayed.Velocity.Y, delayed.Velocity.X);
             var drives = new[] { gas, Math.Max(0, gas - .25), Math.Min(1, gas + .25), goalSlide > .001 ? 1 : gas }.Select(x => Math.Min(x, maximumDrive)).Distinct();
+            int proposals = plan is { Proposals: 0 } ? (!plan.Selective ? (urgent ? 9 : 6) :
+                (urgent || Math.Abs(delayed.Roll) > .40 || (speed > 12 && upcoming > .01) ? 9 : 7)) : p.Proposals;
+            if (plan is { ConditionalNine: true } && !guarded && speed > 12 && recovery!.GripEstimate < 1.55)
+                proposals = 9;
             foreach (double drive in drives)
             {
                 double lower = lo, upper = hi;
-                for (int i = 0; i < p.Proposals; i++)
+                for (int i = 0; i < proposals; i++)
                 {
                     double steer = i == 0 ? delayed.Steer : i == 1 ? lo : i == 2 ? hi : .5 * (lower + upper);
                     long prep = System.Diagnostics.Stopwatch.GetTimestamp();
                     var command = Command238(steer, drive, target, foot);
                     model.Timing?.Add("candidate", prep);
-                    var end = Forecast240(model, delayed with { Active = command }, [], t.SteeringHorizon, out var f);
+                    var end = Forecast240(model, delayed with { Active = command }, [], horizon, out var f);
                     if (!double.IsFinite(end.Roll)) continue;
-                    double seconds = t.SteeringHorizon;
+                    double seconds = horizon;
                     double induced = (end.RollRate - delayed.RollRate) / seconds;
                     double g = model.Ground239(H36Footprint, end);
                     double nextGround = Math.Min(g, g + (g - clearance) * Cadence38 / seconds);
@@ -187,12 +243,30 @@ internal static partial class Study191
                     double powered = goalSlide * (1.3 * Math.Pow((Math.Abs(f.RearSlip) - .15) / .18, 2) - .40 * drive);
                     double value = match * match + .38 * speedError * speedError + .08 * slip * slip +
                         .07 * change * change + 8 * hazard * hazard + p.PreviewCost * lateralCost + powered;
+                    if (plan != null && guarded)
+                        value += plan.SteeringCost * bendRisk * (steer * steer + .25 * change * change * .0484);
+                    if (recovery?.Costs != null && double.IsFinite(value))
+                        recovery.Costs.Add(new(s.Time, steer, drive, value, averageAy, endOut, nextGround));
                     if (double.IsFinite(value) && value < bestCost)
                         (bestCost, best, bestAy, bestOut) = (value, command, averageAy, endOut);
                     if (i >= 3)
                     {
                         if (induced > rollGoal) upper = steer; else lower = steer;
                     }
+                }
+            }
+            if (plan != null)
+            {
+                if (!double.IsFinite(bestCost))
+                {
+                    recovery!.Fallbacks++;
+                    return (Command238(-6 * (delayed.Roll + .24 * delayed.RollRate), 0, target, foot), 0, outward);
+                }
+                if (blend < 1)
+                {
+                    var balance = Command238(-6 * (delayed.Roll + .24 * delayed.RollRate), Math.Min(.70, .44 + .07 * speed),target,0);
+                    best = Command238(balance.Bike.SteeringRadians * (1-blend) + best.Bike.SteeringRadians * blend,
+                        balance.Bike.Drive * (1-blend) + best.Bike.Drive * blend,target,foot);
                 }
             }
             return (best, bestAy, bestOut);

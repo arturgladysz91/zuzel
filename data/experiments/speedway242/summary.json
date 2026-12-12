@@ -1,0 +1,109 @@
+[
+  {
+    "set": "known",
+    "start": "standing",
+    "model": "M6",
+    "n": 16,
+    "full": 9,
+    "stable": 16,
+    "misses": 0,
+    "stops": {
+      "R swept hard-part ground": 2,
+      "R swept boundary clearance": 5,
+      "completed requested horizon": 9
+    }
+  },
+  {
+    "set": "known",
+    "start": "standing",
+    "model": "H61-A",
+    "n": 16,
+    "full": 14,
+    "stable": 16,
+    "misses": 0,
+    "stops": {
+      "completed requested horizon": 14,
+      "R swept hard-part ground": 2
+    }
+  },
+  {
+    "set": "known",
+    "start": "rolling",
+    "model": "M6",
+    "n": 8,
+    "full": 5,
+    "stable": 6,
+    "misses": 0,
+    "stops": {
+      "completed requested horizon": 5,
+      "R swept hard-part ground": 3
+    }
+  },
+  {
+    "set": "known",
+    "start": "rolling",
+    "model": "H61-A",
+    "n": 8,
+    "full": 6,
+    "stable": 6,
+    "misses": 0,
+    "stops": {
+      "completed requested horizon": 6,
+      "R swept hard-part ground": 2
+    }
+  },
+  {
+    "set": "blind",
+    "start": "standing",
+    "model": "M6",
+    "n": 8,
+    "full": 5,
+    "stable": 8,
+    "misses": 0,
+    "stops": {
+      "completed requested horizon": 5,
+      "R swept boundary clearance": 2,
+      "R sustained front support loss": 1
+    }
+  },
+  {
+    "set": "blind",
+    "start": "standing",
+    "model": "H61-A",
+    "n": 8,
+    "full": 7,
+    "stable": 8,
+    "misses": 0,
+    "stops": {
+      "completed requested horizon": 7,
+      "R swept hard-part ground": 1
+    }
+  },
+  {
+    "set": "blind",
+    "start": "rolling",
+    "model": "M6",
+    "n": 4,
+    "full": 1,
+    "stable": 2,
+    "misses": 0,
+    "stops": {
+      "completed requested horizon": 1,
+      "R sustained front support loss": 1,
+      "R swept hard-part ground": 2
+    }
+  },
+  {
+    "set": "blind",
+    "start": "rolling",
+    "model": "H61-A",
+    "n": 4,
+    "full": 2,
+    "stable": 2,
+    "misses": 0,
+    "stops": {
+      "completed requested horizon": 2,
+      "R swept hard-part ground": 2
+    }
+  }
+]
