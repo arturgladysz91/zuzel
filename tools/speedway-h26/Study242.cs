@@ -22,6 +22,8 @@ internal static partial class Study191
     private sealed record Plan242(int Id, int Proposals, double Transport, double Floor, double Unwind, double Blend, double Trim = 0, double SteeringCost = 0, double Preview = 0, double Adapt = 0, bool Selective = false, double Lead = .24, double Rescue = 0, double GuardBelow = 1.53, bool ConditionalNine = false);
     private sealed class Recovery242
     {
+        internal Plan243? Dynamic { get; init; }
+        internal int Recoveries, BlindSpots, BlendChecks, BlendRejected;
         internal Plan242? Plan { get; init; }
         internal int Fallbacks, Alerts, LongReviews;
         internal double GripEstimate;

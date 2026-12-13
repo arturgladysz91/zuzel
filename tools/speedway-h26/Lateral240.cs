@@ -107,6 +107,7 @@ internal static partial class Study191
             }
         }
         var plan = recovery?.Plan;
+        var dynamicPlan = recovery?.Dynamic;
         double pressure = 0, blend = 1, groundRisk = 0;
         bool urgent = false;
         bool guarded = true;
@@ -124,6 +125,8 @@ internal static partial class Study191
             double straight = (1 - Smooth37(roadCurv / .012)) * (1 - Smooth37((speed - 10) / 6));
             pressure = Pressure242(outward,pos.InnerMeters,pos.OuterMeters,reserve);
             double urgency = Math.Max(guarded || speed < 15 ? pressure : 0,straight);
+            // A deployed shoe couples the line correction to a second ground contact.
+            if (dynamicPlan != null && t.Foot > 0) urgency *= dynamicPlan.FootScale;
             rawAy += plan.Transport * urgency * outward * Smooth37((speed - 2) / 2);
             double floor = model.Ground239(H36Footprint, delayed);
             double closing = Math.Max(0, Math.Sign(delayed.Roll) * delayed.RollRate);
@@ -155,6 +158,18 @@ internal static partial class Study191
         }
         var target = new Vec215(.035 + .045 * Smooth37((speed - speedTarget) / 4),
             t.Posture * Math.Tanh(desiredAy / 4), -.018);
+        double driveRoom = Smooth37((speedTarget-speed-1)/3) * Smooth37((speed-8)/5) *
+            (1-Smooth37(Math.Abs(delayed.Roll)/.48)) * (1-Smooth37(Math.Abs(outward)/2));
+        if (dynamicPlan is {Traction:true})
+            driveRoom = t.Foot>0 || roadCurv>.005 ? 0 :
+                Smooth37((speedTarget-speed-.8)/2) * Smooth37((speed-8)/4) *
+                (1-Smooth37(Math.Abs(delayed.Roll)/.48)) * Smooth37((delayedForce.FrontN/mass-1)/1.2) *
+                (1-Smooth37((Math.Abs(delayedForce.RearSlip)-.28)/.18));
+        if (dynamicPlan is {Forward:>0})
+        {
+            double prepare = Math.Max(driveRoom, Smooth37((.32-delayedForce.FrontN/(mass*Gravity216))/.20));
+            target = target with { X=target.X + dynamicPlan.Forward * prepare * Smooth37((speed-4)/4) };
+        }
         if (technique != null)
             target = technique.Posture(target, delayed);
         double lean = p.Atlas ? AtlasLean240(atlas, speed, desiredAy, delayed, delayedForce) * t.LeanScale :
@@ -174,9 +189,23 @@ internal static partial class Study191
             double maximumDrive = LaunchLimit();
             if (plan != null)
                 accelerationGoal -= plan.Trim * Math.Max(pressure,groundRisk);
+            if (dynamicPlan != null)
+                accelerationGoal += dynamicPlan.Power * driveRoom;
             double gas = speed < 4 ? Math.Min(.70, .44 + .07 * speed) : Math.Clamp(
                 .38 + .20 * accelerationGoal - .05 * (prior?.Tangent ?? 0), 0, 1);
             gas = Math.Min(gas, maximumDrive);
+            if (dynamicPlan is {ReleaseLead:>0} && speed<5.5 && Math.Abs(delayed.Roll)>.1 &&
+                delayed.Roll*delayed.Steer<0 && Math.Abs(delayed.Steer)>.2)
+            {
+                double sign=Math.Sign(delayed.Roll);
+                var unwind=Command238(sign*.55,Math.Min(.70,.44+.07*speed),target,0);
+                var released=Forecast240(model,delayed with {Active=unwind},[],.26,out _);
+                if (double.IsFinite(released.Roll) && sign*(released.Roll+dynamicPlan.ReleaseLead*released.RollRate)<0)
+                {
+                    recovery!.Recoveries++;
+                    return (unwind,0,outward);
+                }
+            }
             if (technique is { } low && (plan is { Blend: > 0 } ? blend <= 0 : speed < low.Until))
             {
                 double emergency = plan == null ? 0 : Smooth37((Math.Abs(delayed.Roll) - .08) / .12);
@@ -185,6 +214,17 @@ internal static partial class Study191
                 double throttle = low.Ramp ? Math.Min(.82, .44 + .07 * speed) : gas;
                 if (plan is { Rescue: > 0 } && delayed.Roll * delayed.RollRate > 0)
                     throttle = Math.Min(1,throttle + emergency * plan.Rescue);
+                if (dynamicPlan is {Rescue:>0} && Math.Abs(delayed.Steer)>.20 && delayed.Steer*delayed.Roll<0)
+                {
+                    double sign=Math.Sign(delayed.Roll);
+                    var unwind = Command238(sign*.55,throttle,target,0);
+                    var coast = Forecast240(model,delayed with {Active=unwind},[],.26,out _);
+                    if (double.IsFinite(coast.Roll) && sign*(coast.Roll+dynamicPlan.Rescue*coast.RollRate)<0)
+                    {
+                        recovery!.Recoveries++;
+                        return (unwind,0,outward);
+                    }
+                }
                 return (Command238(steer, throttle, target, 0), 0, outward);
             }
             if (speed < 2 && technique is null)
@@ -208,6 +248,7 @@ internal static partial class Study191
                 (urgent || Math.Abs(delayed.Roll) > .40 || (speed > 12 && upcoming > .01) ? 9 : 7)) : p.Proposals;
             if (plan is { ConditionalNine: true } && !guarded && speed > 12 && recovery!.GripEstimate < 1.55)
                 proposals = 9;
+            if (dynamicPlan != null && foot > .01) proposals=9;
             foreach (double drive in drives)
             {
                 double lower = lo, upper = hi;
@@ -217,7 +258,8 @@ internal static partial class Study191
                     long prep = System.Diagnostics.Stopwatch.GetTimestamp();
                     var command = Command238(steer, drive, target, foot);
                     model.Timing?.Add("candidate", prep);
-                    var end = Forecast240(model, delayed with { Active = command }, [], horizon, out var f);
+                    var end = ForecastPath243(model, delayed with { Active = command }, [], horizon, out var f,
+                        dynamicPlan != null, out var path);
                     if (!double.IsFinite(end.Roll)) continue;
                     double seconds = horizon;
                     double induced = (end.RollRate - delayed.RollRate) / seconds;
@@ -245,6 +287,12 @@ internal static partial class Study191
                         .07 * change * change + 8 * hazard * hazard + p.PreviewCost * lateralCost + powered;
                     if (plan != null && guarded)
                         value += plan.SteeringCost * bendRisk * (steer * steer + .25 * change * change * .0484);
+                    if (dynamicPlan != null)
+                    {
+                        if (path.MaxAir > end.FrontAirSeconds + .01 || path.MaxRate > Math.Abs(end.RollRate)+.5)
+                            recovery!.BlindSpots++;
+                        value += Risk243(dynamicPlan,path,end,g);
+                    }
                     if (recovery?.Costs != null && double.IsFinite(value))
                         recovery.Costs.Add(new(s.Time, steer, drive, value, averageAy, endOut, nextGround));
                     if (double.IsFinite(value) && value < bestCost)
@@ -267,6 +315,16 @@ internal static partial class Study191
                     var balance = Command238(-6 * (delayed.Roll + .24 * delayed.RollRate), Math.Min(.70, .44 + .07 * speed),target,0);
                     best = Command238(balance.Bike.SteeringRadians * (1-blend) + best.Bike.SteeringRadians * blend,
                         balance.Bike.Drive * (1-blend) + best.Bike.Drive * blend,target,foot);
+                    if (dynamicPlan != null)
+                    {
+                        recovery!.BlendChecks++;
+                        var response=ForecastPath243(model,delayed with {Active=best},[],horizon,out _,true,out var path);
+                        if (!double.IsFinite(response.Roll) || path.MaxAir>.16 || path.Ground<.015 || Math.Abs(response.RollRate)>1.1)
+                        {
+                            recovery.BlendRejected++;
+                            best=Command238(-6*(delayed.Roll+.24*delayed.RollRate),Math.Min(.5,gas),target,foot);
+                        }
+                    }
                 }
             }
             return (best, bestAy, bestOut);
@@ -295,7 +353,12 @@ internal static partial class Study191
     }
 
     internal static StateR Forecast240(ReducedPlant236 model, StateR s, Activation215[] tape, double duration, out ForceR last)
+        => ForecastPath243(model,s,tape,duration,out last,false,out _);
+
+    private static StateR ForecastPath243(ReducedPlant236 model, StateR s, Activation215[] tape, double duration, out ForceR last,
+        bool monitor, out Path243 path)
     {
+        path=new Path243 { Ground=1 };
         long forecast = System.Diagnostics.Stopwatch.GetTimestamp();
         last = default;
         double end = s.Time + duration;
@@ -310,6 +373,14 @@ internal static partial class Study191
             if (model.Timing is { } profile) profile.ForecastSteps++;
             s = step.After;
             last = step.Forces;
+            if (monitor)
+            {
+                path.MaxAir=Math.Max(path.MaxAir,s.FrontAirSeconds);
+                path.MaxGap=Math.Max(path.MaxGap,last.Rotation!.FrontGap);
+                path.MaxRate=Math.Max(path.MaxRate,Math.Abs(s.RollRate));
+                if (Math.Abs(s.Roll)>.80 && Math.Abs(s.RollRate)>.45)
+                    path.Ground=Math.Min(path.Ground,model.Ground239(H36Footprint,s));
+            }
             if (!double.IsFinite(s.Roll + s.Velocity.Norm) || Math.Abs(s.Roll) > 1.15 || Math.Abs(s.Pitch) > .65)
                 return s with { Roll = double.NaN };
         }
