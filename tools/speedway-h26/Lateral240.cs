@@ -56,11 +56,11 @@ internal static partial class Study191
         }
 
         double speed = s.Velocity.Norm;
-        var pos = Frame.PhysicalPosition(road);
+        var pos = model.Strip?.Position(road) ?? Frame.PhysicalPosition(road);
         double vHeading = speed > .6 ? Math.Atan2(s.Velocity.Y, s.Velocity.X) : s.Yaw;
         double headingError = Difference38(road.Heading, vHeading);
         double look = Math.Max(8, t.LeadMeters + .30 * (speed - 16));
-        double HeadingK(double reference, double span) =>
+        double HeadingK(double reference, double span) => model.Strip != null ? 0 :
             Difference38(Frame.RoadAt(reference + span, road.OffsetMeters).Heading,
                 Frame.RoadAt(reference - span, road.OffsetMeters).Heading) / (2 * span);
         double curv = HeadingK(road.ReferenceMeters + .25 * look, .48 * look);
@@ -140,7 +140,7 @@ internal static partial class Study191
         }
         double desiredAy = Math.Clamp(rawAy, -4.4, Math.Max(2, forceLimit));
         double speedTarget = (t.StraightKph + (t.CornerKph - t.StraightKph) * curveBlend) / 3.6;
-        if (p.BrakeRate > 0)
+        if (p.BrakeRate > 0 && model.Strip is null)
         {
             double corner = t.CornerKph / 3.6, straight = t.StraightKph / 3.6;
             speedTarget = Math.Min(straight, Math.Sqrt(corner * corner + 2 * p.BrakeRate * Math.Max(cornerMeters - 7, 0)));
@@ -170,6 +170,11 @@ internal static partial class Study191
             double prepare = Math.Max(driveRoom, Smooth37((.32-delayedForce.FrontN/(mass*Gravity216))/.20));
             target = target with { X=target.X + dynamicPlan.Forward * prepare * Smooth37((speed-4)/4) };
         }
+        // Preserve the deployed-foot technique, which deliberately trades drive for slide.
+        var drivePlan = t.Foot > 0 ? null : recovery?.DrivePlan;
+        bool launch = drivePlan is { Launch: > 0 } && (speed < 4 || blend < 1);
+        if (drivePlan is { Launch: 2 })
+            target = target with { X=target.X + drivePlan.ForwardMeters * (1-Smooth37((speed-4)/4)) };
         if (technique != null)
             target = technique.Posture(target, delayed);
         double lean = p.Atlas ? AtlasLean240(atlas, speed, desiredAy, delayed, delayedForce) * t.LeanScale :
@@ -191,8 +196,25 @@ internal static partial class Study191
                 accelerationGoal -= plan.Trim * Math.Max(pressure,groundRisk);
             if (dynamicPlan != null)
                 accelerationGoal += dynamicPlan.Power * driveRoom;
-            double gas = speed < 4 ? Math.Min(.70, .44 + .07 * speed) : Math.Clamp(
+            // The gate is still on the previous arc. Use forecast force reserve
+            // there when the bike is gathering speed well below bend pace.
+            bool arc = drivePlan is { StartArc:true } && speed < t.CornerKph/3.6 &&
+                Math.Abs(desiredAy) < forceLimit * .5;
+            bool push = drivePlan is { Power: > 0 } && (roadCurv < .005 || arc) && !urgent &&
+                delayedForce.FrontN > 0 && delayedForce.RearN > 0 && Math.Abs(delayed.Roll) < .48 &&
+                speedTarget - delayed.Velocity.Norm > (ReactionSeconds216 + t.SteeringHorizon) *
+                    Math.Max(0,delayedForce.Tangent + (cornerMeters < 105 ? p.BrakeRate : 0));
+            if (push && drivePlan!.Power == 1)
+            {
+                double cap = delayedForce.Details238!.RearCapacity;
+                double longitudinal = Math.Sqrt(Math.Max(0,cap*cap-delayedForce.FyRear*delayedForce.FyRear));
+                accelerationGoal = Math.Min(1.7*(speedTarget-delayed.Velocity.Norm), longitudinal/mass);
+            }
+            double launchGas = launch ? Launch244(delayed,delayedForce,mass) : Math.Min(.70,.44+.07*speed);
+            double gas = speed < 4 ? launchGas : Math.Clamp(
                 .38 + .20 * accelerationGoal - .05 * (prior?.Tangent ?? 0), 0, 1);
+            bool viable = push && drivePlan!.Power == 2;
+            if (viable && speed >= 4) gas = 1;
             gas = Math.Min(gas, maximumDrive);
             if (dynamicPlan is {ReleaseLead:>0} && speed<5.5 && Math.Abs(delayed.Roll)>.1 &&
                 delayed.Roll*delayed.Steer<0 && Math.Abs(delayed.Steer)>.2)
@@ -285,6 +307,17 @@ internal static partial class Study191
                     double powered = goalSlide * (1.3 * Math.Pow((Math.Abs(f.RearSlip) - .15) / .18, 2) - .40 * drive);
                     double value = match * match + .38 * speedError * speedError + .08 * slip * slip +
                         .07 * change * change + 8 * hazard * hazard + p.PreviewCost * lateralCost + powered;
+                    if (drivePlan is { OmitSpin:true })
+                        value -= .08 * slip * slip;
+                    if (viable)
+                    {
+                        // Replace speed matching and ratio cost by useful measured
+                        // speed gain. Extra wheel speed alone brings no reward.
+                        value = match*match + .07*change*change + 8*hazard*hazard +
+                            p.PreviewCost*lateralCost - achieved/3.2 +
+                            Risk244(path.MinFront/(mass*Gravity216),path.RearAtMin,path.MaxAir,
+                                path.MaxGap,end.Extra!.Value.PitchRate,path.MaxRate);
+                    }
                     if (plan != null && guarded)
                         value += plan.SteeringCost * bendRisk * (steer * steer + .25 * change * change * .0484);
                     if (dynamicPlan != null)
@@ -312,7 +345,7 @@ internal static partial class Study191
                 }
                 if (blend < 1)
                 {
-                    var balance = Command238(-6 * (delayed.Roll + .24 * delayed.RollRate), Math.Min(.70, .44 + .07 * speed),target,0);
+                    var balance = Command238(-6 * (delayed.Roll + .24 * delayed.RollRate), launchGas,target,0);
                     best = Command238(balance.Bike.SteeringRadians * (1-blend) + best.Bike.SteeringRadians * blend,
                         balance.Bike.Drive * (1-blend) + best.Bike.Drive * blend,target,foot);
                     if (dynamicPlan != null)
@@ -337,7 +370,7 @@ internal static partial class Study191
             double fraction, Command215 command)
         {
             if (log is null) return;
-            var physical = Frame.PhysicalPosition(road);
+            var physical = model.Strip?.Position(road) ?? Frame.PhysicalPosition(road);
             var f = prior.GetValueOrDefault();
             var cap = f.Details238;
             static double Use(double x, double y, double k) => k > 0 ? Math.Sqrt(x * x + y * y) / k : 0;
@@ -358,7 +391,7 @@ internal static partial class Study191
     private static StateR ForecastPath243(ReducedPlant236 model, StateR s, Activation215[] tape, double duration, out ForceR last,
         bool monitor, out Path243 path)
     {
-        path=new Path243 { Ground=1 };
+        path=new Path243 { Ground=1, MinFront=double.PositiveInfinity };
         long forecast = System.Diagnostics.Stopwatch.GetTimestamp();
         last = default;
         double end = s.Time + duration;
@@ -375,6 +408,8 @@ internal static partial class Study191
             last = step.Forces;
             if (monitor)
             {
+                if (last.FrontN < path.MinFront || last.FrontN == path.MinFront && last.RearN < path.RearAtMin)
+                    (path.MinFront,path.RearAtMin) = (last.FrontN,last.RearN);
                 path.MaxAir=Math.Max(path.MaxAir,s.FrontAirSeconds);
                 path.MaxGap=Math.Max(path.MaxGap,last.Rotation!.FrontGap);
                 path.MaxRate=Math.Max(path.MaxRate,Math.Abs(s.RollRate));

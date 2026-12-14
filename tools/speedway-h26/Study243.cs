@@ -11,7 +11,7 @@ internal static partial class Study191
     private sealed record Plan243(int Id, double Risk, double Forward, double Power = 0, double Roll = 0, double FootScale = 1, double Rescue = 0, double ReleaseLead = 0, bool Traction = false);
     private struct Path243
     {
-        public double Ground, MaxAir, MaxRate, MaxGap;
+        public double Ground, MaxAir, MaxRate, MaxGap, MinFront, RearAtMin;
     }
     internal static double AirRisk243(double air, double gap, double pitchRate) =>
         Math.Max(0, air - .035) / .115 + Math.Max(0, gap - .004) / .025 + Math.Max(0, pitchRate) * Math.Min(.5, air * 5);

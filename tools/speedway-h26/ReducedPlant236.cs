@@ -70,6 +70,7 @@ internal sealed class ReducedPlant236
         public ForceDetails238? Details238 { get; init; }
     }
     internal readonly record struct Step(State Before, State After, Force Forces, double Seconds);
+    internal Strip244? Strip { get; set; }
     internal Timing241? Timing { get; set; }
     private readonly Geometry215 geometry;
     private readonly Vec215 seated;
@@ -204,6 +205,11 @@ internal sealed class ReducedPlant236
         {
             capsules[i] = parts[i].Project();
             if (parts[i].GroundHard) ground = Math.Min(ground, parts[i].Bottom);
+        }
+        if (Strip is { } strip)
+        {
+            var (inner, outer) = strip.Clearance(capsules);
+            return (Math.Min(inner, outer), outer, ground);
         }
         if (variant?.SharedGeometry == true)
         {

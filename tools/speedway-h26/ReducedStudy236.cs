@@ -158,7 +158,7 @@ internal static partial class Study191
         var overhead = new List<double>();
         var issued = control is not null || live240 is not null ? tape.ToList() : null;
         var s = initial;
-        var prev = Frame.Project(new((float)s.XY.X, (float)s.XY.Y));
+        var prev = plant.Strip?.Project(s.XY) ?? Frame.Project(new((float)s.XY.X, (float)s.XY.Y));
         var last = plant.Clearance(lab.Track, H36Footprint, s);
         var envelope = last;
         string stop = "clock horizon";
@@ -214,7 +214,7 @@ internal static partial class Study191
                 stop = "R sustained front support loss";
                 break;
             }
-            var newRoad = Frame.Project(new((float)next.XY.X, (float)next.XY.Y));
+            var newRoad = plant.Strip?.Project(next.XY) ?? Frame.Project(new((float)next.XY.X, (float)next.XY.Y));
             var afterFrame = plant.Footprint(next);
             var travel = ReducedPlant236.Travel(step, beforeFrame, afterFrame);
             long staticStart = Stopwatch.GetTimestamp();
@@ -235,12 +235,12 @@ internal static partial class Study191
                 rejected?.Invoke(new(step, station, last, clear, ground, boundary, travel.Ground));
                 break;
             }
-            station += Frame.UnwrapDelta(prev.ReferenceMeters, newRoad.ReferenceMeters);
+            station += plant.Strip is null ? Frame.UnwrapDelta(prev.ReferenceMeters, newRoad.ReferenceMeters) : newRoad.ReferenceMeters - prev.ReferenceMeters;
             var outward = new Vec214(Math.Sin(newRoad.Heading), -Math.Cos(newRoad.Heading));
             var speed = next.Velocity.Norm;
             long telemetry = Stopwatch.GetTimestamp();
             list.Add(new(next.Time, station, next.XY.X, next.XY.Y, speed * 3.6, step.Before.Active.Bike.Drive,
-                Frame.PhysicalPosition(newRoad), clear.Outer, outer, next.Velocity.Dot(outward), f.Tangent, next.Yaw,
+                plant.Strip?.Position(newRoad) ?? Frame.PhysicalPosition(newRoad), clear.Outer, outer, next.Velocity.Dot(outward), f.Tangent, next.Yaw,
                 Math.Atan2(next.Velocity.Y, next.Velocity.X), next.Roll, next.RollRate, next.Steer, f.SteerRate,
                 f.Curvature, f.FrontN, f.RearN, f.RearSlip, f.FxFront, f.FyFront, f.FxRear, f.FyRear, f.EngineRpm,
                 next.Wheel, f.TyreWatts, f.Loss, step.Seconds)
