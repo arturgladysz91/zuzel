@@ -102,6 +102,13 @@ public sealed class RacingLineGeometry
         return (Math.Min(inside, outside), outside);
     }
 
+    /// <summary>Separate signed margins for offline telemetry on a continuous shaped course.</summary>
+    public (double Inner, double Outer) ShapedMargins(ReadOnlySpan<MechanicalCapsule> capsules)
+    {
+        if (curve is null) throw new InvalidOperationException("Requires continuous track edges.");
+        return curve.ReusedClearance(capsules);
+    }
+
     /// <summary>Outer-edge component of the canonical projected capsule clearance.</summary>
     public double ProjectedOuterClearance(ReadOnlySpan<MechanicalCapsule> capsules)
     {

@@ -71,7 +71,20 @@ internal static partial class Study191
                 var r = obj.GetProperty("Receipt").Deserialize<Receipt239>(Json)!;
                 var plant = Plant238(lab, Carrier234(lab, h.MassShift), r.Variant);
                 plant.Strip = obj.GetProperty("Strip").Deserialize<Strip244>(Json);
-                var check = RunReduced236(lab, plant, r.Initial, r.Station, r.Commands, r.Mesh, r.Until, r.Finish, r.Anchor);
+                var tail = new Queue<object>();
+                var check = RunReduced236(lab, plant, r.Initial, r.Station, r.Commands, r.Mesh, r.Until, r.Finish, r.Anchor,
+                    observed240: step =>
+                    {
+                        if (!r.Stop.StartsWith("R ")) return;
+                        var s=step.After;
+                        var f=step.Forces;
+                        if(tail.Count==50) tail.Dequeue();
+                        tail.Enqueue(new {s.Time, s.Roll, s.RollRate, s.Pitch, s.Extra!.Value.PitchRate,
+                            f.FrontN,f.RearN,s.FrontAirSeconds,f.Rotation!.FrontGap,f.Rotation.RearGap,
+                            step.Before.Active.Bike.Drive, f.RearSlip});
+                    });
+                if (args.Length==2 && tail.Count>0)
+                    Save(Path.Combine(args[1],"tail-"+Path.GetFileName(file)),tail,true);
                 if (check.Digest != r.Digest || check.Stop != r.Stop || check.MinimumBoundary != r.Boundary ||
                     check.MinimumGround != r.Ground || check.End != obj.GetProperty("End").Deserialize<StateR>(Json) ||
                     check.Station != r.EndStation) throw new InvalidDataException(file);
@@ -281,6 +294,37 @@ internal static partial class Study191
             foreach (var h in ReadPlain214<Root240[]>(PathFor("sealed.json")))
                 foreach(string id in new[]{"A",args[1]})
                     Track(h.Id+"-"+id,h,id,policy,2,false,false);
+            return;
+        }
+
+        if(args[0]=="edges")
+        {
+            foreach (string key in new[]{"screen-B2e-90","screen-B2e-100","screen-B2e-110","screen-B2e-120",
+                "race-A","race-B2e","fast"})
+            {
+                var obj=Read199<JsonElement>(PathFor($"run-{key}.json.gz"));
+                var h=obj.GetProperty("Root").Deserialize<Root240>(Json)!;
+                var r=obj.GetProperty("Receipt").Deserialize<Receipt239>(Json)!;
+                var model=Plant238(lab,Carrier234(lab,h.MassShift),r.Variant);
+                var prev=model.Margins244(lab.Track,H36Footprint,r.Initial);
+                var profile=new List<object>();
+                double minimum=Math.Min(prev.Inner,prev.Outer);
+                var run=RunReduced236(lab,model,r.Initial,r.Station,r.Commands,.01,r.Until,r.Finish,r.Anchor,
+                    observed240:x=>
+                    {
+                        var next=model.Margins244(lab.Track,H36Footprint,x.After);
+                        double travel=ReducedPlant236.Travel(x,model.Footprint(x.Before),model.Footprint(x.After)).Boundary;
+                        double inner=RacingLineGeometry.SweptClearanceLowerBound(prev.Inner,next.Inner,travel);
+                        double outer=RacingLineGeometry.SweptClearanceLowerBound(prev.Outer,next.Outer,travel);
+                        minimum=Math.Min(minimum,Math.Min(inner,outer));
+                        profile.Add(new { x.After.Time,inner,outer,x.Forces.EngineRpm,x.Forces.RearSlip,x.Forces.FrontN,
+                            x.Forces.RearN,x.After.FrontAirSeconds,x.Forces.Rotation!.FrontGap,x.Before.Active.Bike.Drive,
+                            x.Forces.Tangent,x.Forces.FxRear,x.Forces.TyreWatts });
+                        prev=next;
+                    });
+                if (r.Digest!=run.Digest || minimum!=r.Boundary) throw new InvalidDataException(key);
+                Save(PathFor("edges-"+key+".json.gz"),profile,true);
+            }
             return;
         }
         throw new ArgumentException(args[0]);

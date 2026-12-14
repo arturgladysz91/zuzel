@@ -195,6 +195,14 @@ internal sealed class ReducedPlant236
         ? RollDynamics237.ToWorld(s.Yaw, s.Pitch, new(s.RollRate, e.PitchRate, s.YawRate))
         : new Vec215(Math.Cos(s.Yaw), Math.Sin(s.Yaw), 0) * s.RollRate + Vec215.Up * s.YawRate;
 
+    internal (double Inner, double Outer) Margins244(RacingLineGeometry audit, SpatialBike36 shape, State s)
+    {
+        var parts = shape.Parts(geometry, Footprint(s));
+        Span<MechanicalCapsule> projected = stackalloc MechanicalCapsule[parts.Length];
+        for (int i=0; i<parts.Length; i++) projected[i]=parts[i].Project();
+        return Strip?.Clearance(projected) ?? audit.ShapedMargins(projected);
+    }
+
     internal (double Boundary, double Outer, double Ground) Clearance(RacingLineGeometry audit, SpatialBike36 shape, State s)
     {
         var pose = Footprint(s);
