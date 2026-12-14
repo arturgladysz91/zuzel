@@ -37,6 +37,7 @@ internal static partial class Study191
         researchRepository202=Directory.Exists(Path.Combine(workspace,"tools/speedway-h26"))?workspace:Path.Combine(workspace,"work/zuzel");
         Directory.CreateDirectory(output);
         switch(mode){
+            case "accel-244": Study244(workspace,output,args.Skip(3).ToArray()); break;
             case "dynamic-243": Study243(workspace,output,args.Skip(3).ToArray()); break;
             case "recovery-242": Study242(workspace,output,args.Skip(3).ToArray()); break;
             case "minimal-241": Study241(workspace,output,args.Skip(3).ToArray()); break;
